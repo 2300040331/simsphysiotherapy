@@ -239,7 +239,7 @@ export default function App() {
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
               {/* Left Narrative Column */}
-              <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
+              <div className="relative lg:col-span-6 flex flex-col justify-between space-y-8 rounded-2xl border border-[#C9A452]/35 bg-gradient-to-br from-[#261A12] via-[#1F140E] to-[#160E09] p-6 sm:p-8 lg:p-9 shadow-xl">
                 <div className="space-y-5">
                   <div className="flex items-center gap-3.5">
                     <span className="w-12 h-12 rounded-xl bg-white p-1 border border-[#C9A452]/60 shadow-md shrink-0 animate-float-gentle">
@@ -274,7 +274,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => handleOpenEnquiry()}
-                      className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-[#C9A452] text-[#0F3D24] text-sm font-semibold hover:bg-[#E8D49E] active:scale-[0.98] transition-all duration-150 cursor-pointer whitespace-nowrap shadow-md"
+                      className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg bg-[#C9A452] text-[#261A12] text-sm font-semibold hover:bg-[#E8D49E] active:scale-[0.98] transition-all duration-150 cursor-pointer whitespace-nowrap shadow-md"
                     >
                       Admissions Enquiry
                       <ArrowRight className="w-4 h-4" />
@@ -364,7 +364,7 @@ export default function App() {
           </div>
 
           {/* Full-Width 4-Column Proof Strip */}
-          <div className="border-t border-[#C9A452]/25 bg-[#082415]/80">
+          <div className="border-t border-[#C9A452]/30 bg-gradient-to-r from-[#261A12] via-[#1F140E] to-[#261A12]">
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-7">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
                 {KEY_METRICS.map((m) => (

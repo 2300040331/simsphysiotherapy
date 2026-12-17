@@ -197,7 +197,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenEnquiry}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#0F3D24] text-[#FAF8F3] text-xs font-semibold tracking-wide hover:bg-[#0D3520] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer border border-[#C9A452]/35"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#C9A452] text-[#261A12] text-xs font-semibold tracking-wide hover:bg-[#E8D49E] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer border border-[#261A12]/20 shadow-sm"
           >
             Apply Now
           </button>
@@ -241,7 +241,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileOpen(false);
                 onOpenEnquiry();
               }}
-              className="w-full py-3 px-4 rounded-lg bg-[#C9A452] text-[#0F3D24] text-sm font-semibold text-center cursor-pointer"
+              className="w-full py-3 px-4 rounded-lg bg-[#261A12] text-[#E8D49E] text-sm font-semibold text-center cursor-pointer border border-[#C9A452]/45"
             >
               Admissions Enquiry
             </button>

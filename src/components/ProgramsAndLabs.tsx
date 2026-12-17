@@ -38,7 +38,7 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
       {/* SECTION 4: ACADEMIC PROGRAMS (BPT & MPT) */}
       <section
         id="programs"
-        className="py-20 sm:py-28 bg-gradient-to-b from-[#0F3D24] to-[#0D3520] text-[#FAF8F3] relative overflow-hidden"
+        className="py-20 sm:py-28 bg-gradient-to-b from-[#0F3D24] via-[#0D3520] to-[#261A12] text-[#FAF8F3] relative overflow-hidden"
       >
         <div
           aria-hidden="true"
@@ -428,13 +428,21 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {MOUS.slice(0, 6).map((mou, idx) => (
                 <Reveal key={mou.partner} delay={idx * 70}>
-                  <TiltCard className="h-full rounded-2xl bg-[#FAF8F3] border border-[#0F3D24]/12 p-6 flex flex-col justify-between">
+                  <TiltCard
+                    className={`h-full rounded-2xl border p-6 flex flex-col justify-between transition-colors ${
+                      idx % 2 === 0
+                        ? 'bg-gradient-to-br from-[#261A12] to-[#1A110B] border-[#C9A452]/40 text-[#FAF8F3]'
+                        : 'bg-[#FAF8F3] border-[#0F3D24]/12 text-[#14251C]'
+                    }`}
+                  >
                     <div>
-                      <p className="text-xs font-medium text-[#9A7A2F] mb-2">{mou.type}</p>
-                      <h3 className="font-serif text-2xl font-semibold text-[#0F3D24] mb-3">
+                      <p className={`text-xs font-medium mb-2 ${idx % 2 === 0 ? 'text-[#E8D49E]' : 'text-[#9A7A2F]'}`}>
+                        {mou.type}
+                      </p>
+                      <h3 className={`font-serif text-2xl font-semibold mb-3 ${idx % 2 === 0 ? 'text-[#FAF8F3]' : 'text-[#0F3D24]'}`}>
                         {mou.partner}
                       </h3>
-                      <p className="text-sm text-[#14251C]/80 leading-relaxed">
+                      <p className={`text-sm leading-relaxed ${idx % 2 === 0 ? 'text-[#FAF8F3]/80' : 'text-[#14251C]/80'}`}>
                         {mou.description}
                       </p>
                     </div>

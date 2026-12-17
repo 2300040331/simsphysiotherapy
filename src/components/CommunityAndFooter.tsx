@@ -259,7 +259,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
       {/* SECTION 8: ADMISSIONS CRITERIA & INTERACTIVE ELIGIBILITY ESTIMATOR */}
       <section
         id="admissions"
-        className="py-20 sm:py-28 bg-gradient-to-br from-[#0F3D24] via-[#0D3520] to-[#082415] text-[#FAF8F3]"
+        className="py-20 sm:py-28 bg-gradient-to-br from-[#0F3D24] via-[#0D3520] to-[#261A12] text-[#FAF8F3]"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -569,13 +569,13 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {TESTIMONIALS.map((t, idx) => (
                 <Reveal key={t.name} delay={idx * 80}>
-                  <div className="h-full rounded-2xl bg-[#FAF8F3] border border-[#0F3D24]/12 p-7 flex flex-col justify-between">
-                    <p className="font-serif text-lg sm:text-xl italic text-[#14251C] leading-relaxed">
+                  <div className={`h-full rounded-2xl border p-7 flex flex-col justify-between ${idx === 1 ? 'bg-gradient-to-br from-[#261A12] to-[#1A110B] border-[#C9A452]/40 text-[#FAF8F3]' : 'bg-[#FAF8F3] border-[#0F3D24]/12 text-[#14251C]'}`}>
+                    <p className="font-serif text-lg sm:text-xl italic leading-relaxed">
                       “{t.quote}”
                     </p>
-                    <div className="mt-6 pt-4 border-t border-[#0F3D24]/10">
-                      <p className="font-semibold text-sm text-[#0F3D24]">{t.name}</p>
-                      <p className="text-xs text-[#43564B] mt-0.5">{t.batch}</p>
+                    <div className={`mt-6 pt-4 border-t ${idx === 1 ? 'border-[#C9A452]/30' : 'border-[#0F3D24]/10'}`}>
+                      <p className={`font-semibold text-sm ${idx === 1 ? 'text-[#E8D49E]' : 'text-[#0F3D24]'}`}>{t.name}</p>
+                      <p className={`text-xs mt-0.5 ${idx === 1 ? 'text-[#FAF8F3]/70' : 'text-[#43564B]'}`}>{t.batch}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -657,21 +657,21 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
               </div>
 
               <div className="space-y-4 pt-2">
-                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-[#0F3D24]/12">
-                  <MapPin className="w-5 h-5 text-[#0F3D24] mt-0.5 shrink-0" />
+                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-gradient-to-br from-[#261A12] to-[#1A110B] border border-[#C9A452]/35">
+                  <MapPin className="w-5 h-5 text-[#E8D49E] mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-xs font-semibold text-[#9A7A2F]">Campus Address</p>
-                    <p className="text-sm text-[#14251C] mt-0.5 leading-relaxed">
+                    <p className="text-xs font-semibold text-[#E8D49E]">Campus Address</p>
+                    <p className="text-sm text-[#FAF8F3] mt-0.5 leading-relaxed">
                       {CONTACT_INFO.address}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-[#0F3D24]/12">
-                  <Phone className="w-5 h-5 text-[#0F3D24] mt-0.5 shrink-0" />
+                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-gradient-to-br from-[#0F3D24] to-[#0D3520] border border-[#C9A452]/35">
+                  <Phone className="w-5 h-5 text-[#E8D49E] mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-xs font-semibold text-[#9A7A2F]">Telephone & Admissions</p>
-                    <p className="text-sm text-[#14251C] mt-0.5 tabular-nums">
+                    <p className="text-xs font-semibold text-[#E8D49E]">Telephone & Admissions</p>
+                    <p className="text-sm text-[#FAF8F3] mt-0.5 tabular-nums">
                       {CONTACT_INFO.phones.join(' · ')}
                     </p>
                   </div>
@@ -837,68 +837,42 @@ export const SiteFooter: React.FC<{ onNavigate: (page: PageId) => void }> = ({
   const navCol2 = ALL_PAGES.slice(7);
 
   return (
-    <footer className="bg-[#0D3520] text-[#FAF8F3] border-t border-[#C9A452]/25">
+    <footer className="bg-gradient-to-br from-[#261A12] via-[#1F140E] to-[#160E09] text-[#FAF8F3] border-t border-[#C9A452]/35">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-4 space-y-4">
             <div className="flex items-center gap-3.5">
               <span className="w-12 h-12 rounded-xl bg-white p-1 border border-[#C9A452]/50 shrink-0">
-                <SafeImage
-                  src={SIMS_CREST_LOGO}
-                  alt="SIMS Group of Institutions Crest"
-                  className="w-full h-full object-contain"
-                />
+                <SafeImage src={SIMS_CREST_LOGO} alt="SIMS Group of Institutions Crest" className="w-full h-full object-contain" />
               </span>
               <div>
-                <p className="font-serif text-2xl font-semibold text-[#FAF8F3]">
-                  SIMS College of Physiotherapy
-                </p>
-                <p className="text-xs text-[#E8D49E]">
-                  First Physiotherapy College in Andhra Pradesh · Est. 1996
-                </p>
+                <p className="font-serif text-2xl font-semibold text-[#FAF8F3]">SIMS College of Physiotherapy</p>
+                <p className="text-xs text-[#E8D49E]">First Physiotherapy College in Andhra Pradesh · Est. 1996</p>
               </div>
             </div>
-            <p className="text-sm text-[#FAF8F3]/75 leading-relaxed max-w-md">
-              {CONTACT_INFO.address}
-            </p>
+            <p className="text-sm text-[#FAF8F3]/75 leading-relaxed max-w-md">{CONTACT_INFO.address}</p>
           </div>
 
           <div className="md:col-span-2 space-y-2 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">
-              Academics
-            </p>
-            {navCol1.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => onNavigate(p.id)}
-                className="block text-left text-[#FAF8F3]/80 hover:text-[#E8D49E] transition-colors cursor-pointer"
-              >
-                {p.shortLabel}
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">Academics</p>
+            {navCol1.map((page) => (
+              <button key={page.id} type="button" onClick={() => onNavigate(page.id)} className="block text-left text-[#FAF8F3]/80 hover:text-[#E8D49E] transition-colors cursor-pointer">
+                {page.shortLabel}
               </button>
             ))}
           </div>
 
           <div className="md:col-span-3 space-y-2 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">
-              Research & Campus
-            </p>
-            {navCol2.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => onNavigate(p.id)}
-                className="block text-left text-[#FAF8F3]/80 hover:text-[#E8D49E] transition-colors cursor-pointer"
-              >
-                {p.label}
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">Research & Campus</p>
+            {navCol2.map((page) => (
+              <button key={page.id} type="button" onClick={() => onNavigate(page.id)} className="block text-left text-[#FAF8F3]/80 hover:text-[#E8D49E] transition-colors cursor-pointer">
+                {page.label}
               </button>
             ))}
           </div>
 
           <div className="md:col-span-3 space-y-2.5 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">
-              Contact & Desk
-            </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">Contact & Desk</p>
             <p className="text-[#FAF8F3]/85 tabular-nums">Tel: {CONTACT_INFO.phones[0]}</p>
             <p className="text-[#FAF8F3]/85 tabular-nums">Mobile: {CONTACT_INFO.phones[1]}</p>
             <p className="text-[#FAF8F3]/85 tabular-nums">Fax: {CONTACT_INFO.fax}</p>
