@@ -1,0 +1,6 @@
+{
+  "name": "SIMS College of Physiotherapy",
+  "description": "Established in 1996 as the first physiotherapy college in Andhra Pradesh, SIMS College of Physiotherapy offers BPT, MPT, advanced rehabilitation labs, research, and global placements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
