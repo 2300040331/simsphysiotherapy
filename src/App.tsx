@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
+  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   GraduationCap,
@@ -8,9 +9,11 @@ import {
 } from 'lucide-react';
 import {
   ABOUT_TABS,
+  ALL_PAGES,
   FOUNDER_DATA,
   HERO_SLIDES,
   KEY_METRICS,
+  PageId,
   SIMS_CREST_LOGO,
 } from './data/simsData';
 import {
@@ -24,9 +27,35 @@ import {
 import { Navbar } from './components/Navbar';
 import { AdmissionsModal } from './components/AdmissionsModal';
 import { ProgramsAndLabs } from './components/ProgramsAndLabs';
-import { CommunityAndFooter } from './components/CommunityAndFooter';
+import { CommunityAndFooter, SiteFooter } from './components/CommunityAndFooter';
+import {
+  AboutPage,
+  AdmissionsPage,
+  InfrastructurePage,
+  MousPage,
+  ProgramsPage,
+  ResultsPage,
+} from './components/AboutAndAcademicsPages';
+import {
+  AlumniPage,
+  ContactPage,
+  NewsPage,
+  OutreachPage,
+  PlacementsPage,
+  ResearchPage,
+} from './components/CampusAndOutreachPages';
+
+const VALID_PAGES = new Set<string>(ALL_PAGES.map((p) => p.id));
+
+function readPageFromHash(): PageId {
+  if (typeof window === 'undefined') return 'home';
+  const raw = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+  if (VALID_PAGES.has(raw)) return raw as PageId;
+  return 'home';
+}
 
 export default function App() {
+  const [activePage, setActivePage] = useState<PageId>(() => readPageFromHash());
   const [heroIndex, setHeroIndex] = useState(0);
   const [activeAboutTab, setActiveAboutTab] = useState(ABOUT_TABS[0].id);
 
@@ -40,13 +69,33 @@ export default function App() {
   const [lightboxImages, setLightboxImages] = useState<LightboxImage[]>([]);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  // Auto-advance hero slides smoothly
+  // Sync browser Back/Forward with hash routing
   useEffect(() => {
+    const onHashChange = () => {
+      setActivePage(readPageFromHash());
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  // Auto-advance hero slides smoothly on Home
+  useEffect(() => {
+    if (activePage !== 'home') return;
     const timer = window.setInterval(() => {
       setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 6500);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [activePage]);
+
+  const handleNavigate = (page: PageId) => {
+    setActivePage(page);
+    const nextHash = page === 'home' ? '#/' : `#/${page}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const currentSlide = HERO_SLIDES[heroIndex];
   const currentAbout =
@@ -64,12 +113,119 @@ export default function App() {
     setLightboxIndex(index);
   };
 
-  return (
-    <div id="top" className="min-h-screen bg-[#FAF8F3] text-[#14251C] flex flex-col">
-      <ScrollProgressBar />
-      <Navbar onOpenEnquiry={() => handleOpenEnquiry()} />
+  const renderPageContent = () => {
+    if (activePage === 'about') {
+      return (
+        <AboutPage
+          onNavigate={handleNavigate}
+          onOpenEnquiry={handleOpenEnquiry}
+          onOpenLightbox={handleOpenLightbox}
+        />
+      );
+    }
+    if (activePage === 'programs') {
+      return (
+        <ProgramsPage
+          onNavigate={handleNavigate}
+          onOpenEnquiry={handleOpenEnquiry}
+          onOpenLightbox={handleOpenLightbox}
+        />
+      );
+    }
+    if (activePage === 'infrastructure') {
+      return (
+        <InfrastructurePage
+          onNavigate={handleNavigate}
+          onOpenEnquiry={handleOpenEnquiry}
+          onOpenLightbox={handleOpenLightbox}
+        />
+      );
+    }
+    if (activePage === 'admissions') {
+      return (
+        <AdmissionsPage
+          onNavigate={handleNavigate}
+          onOpenEnquiry={handleOpenEnquiry}
+          onOpenLightbox={handleOpenLightbox}
+        />
+      );
+    }
+    if (activePage === 'results') {
+      return (
+        <ResultsPage
+          onNavigate={handleNavigate}
+          onOpenEnquiry={handleOpenEnquiry}
+          onOpenLightbox={handleOpenLightbox}
+        />
+      );
+    }
+    if (activePage === 'placements') {
+      return (
+        <PlacementsPage
+          onNavigate={handleNavigate}
+          onOpenEnquiry={handleOpenEnquiry}
+          onOpenLightbox={handleOpenLightbox}
+        />
+      );
+    }
+    if (activePage === 'mous') {
+      return (
+        <MousPage
+          onNavigate={handleNavigate}
+          onOpenEnquiry={handleOpenEnquiry}
+          onOpenLightbox={handleOpenLightbox}
+        />
+      );
+    }
+    if (activePage === 'research') {
+      return (
+        <ResearchPage
+          onNavigate={handleNavigate}
+          onOpenEnquiry={handleOpenEnquiry}
+          onOpenLightbox={handleOpenLightbox}
+        />
+      );
+    }
+    if (activePage === 'news') {
+      return (
+        <NewsPage
+          onNavigate={handleNavigate}
+          onOpenEnquiry={handleOpenEnquiry}
+          onOpenLightbox={handleOpenLightbox}
+        />
+      );
+    }
+    if (activePage === 'outreach') {
+      return (
+        <OutreachPage
+          onNavigate={handleNavigate}
+          onOpenEnquiry={handleOpenEnquiry}
+          onOpenLightbox={handleOpenLightbox}
+        />
+      );
+    }
+    if (activePage === 'alumni') {
+      return (
+        <AlumniPage
+          onNavigate={handleNavigate}
+          onOpenEnquiry={handleOpenEnquiry}
+          onOpenLightbox={handleOpenLightbox}
+        />
+      );
+    }
+    if (activePage === 'contact') {
+      return (
+        <ContactPage
+          onNavigate={handleNavigate}
+          onOpenEnquiry={handleOpenEnquiry}
+          onOpenLightbox={handleOpenLightbox}
+        />
+      );
+    }
 
-      <main className="flex-1">
+    // HOME PAGE
+    return (
+      <>
         {/* SECTION 1: CINEMATIC HERO & INSTITUTIONAL PROOF STRIP */}
         <section className="relative bg-gradient-to-br from-[#0F3D24] via-[#0D3520] to-[#082415] text-[#FAF8F3] overflow-hidden">
           <div
@@ -124,12 +280,13 @@ export default function App() {
                       <ArrowRight className="w-4 h-4" />
                     </button>
 
-                    <a
-                      href={currentSlide.ctaTarget}
-                      className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-[#C9A452]/45 text-[#E8D49E] text-sm font-medium hover:bg-[#C9A452]/12 transition-colors whitespace-nowrap"
+                    <button
+                      type="button"
+                      onClick={() => handleNavigate(currentSlide.ctaPage)}
+                      className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-[#C9A452]/45 text-[#E8D49E] text-sm font-medium hover:bg-[#C9A452]/12 transition-colors whitespace-nowrap cursor-pointer"
                     >
                       {currentSlide.ctaLabel}
-                    </a>
+                    </button>
                   </div>
 
                   {/* Hero Slide Controls */}
@@ -333,6 +490,16 @@ export default function App() {
                       {para}
                     </p>
                   ))}
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={() => handleNavigate('about')}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0F3D24] text-[#FAF8F3] text-xs font-semibold hover:bg-[#0D3520] transition-colors cursor-pointer"
+                    >
+                      More About Us & Quality Policy
+                      <ArrowUpRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               </Reveal>
             </div>
@@ -408,16 +575,33 @@ export default function App() {
 
         {/* SECTIONS 4, 5, 6: PROGRAMS, LABS, MOUS, RESEARCH & PLACEMENTS */}
         <ProgramsAndLabs
+          onNavigate={handleNavigate}
           onOpenEnquiry={handleOpenEnquiry}
           onOpenLightbox={handleOpenLightbox}
         />
 
-        {/* SECTIONS 7, 8, 9, 10, 11: APPROVALS, LEADERSHIP, ADMISSIONS, NEWS, FAQS, CONTACT & FOOTER */}
+        {/* SECTIONS 7, 8, 9, 10, 11: APPROVALS, LEADERSHIP, ADMISSIONS, NEWS, FAQS, CONTACT */}
         <CommunityAndFooter
+          onNavigate={handleNavigate}
           onOpenEnquiry={handleOpenEnquiry}
           onOpenLightbox={handleOpenLightbox}
         />
-      </main>
+      </>
+    );
+  };
+
+  return (
+    <div id="top" className="min-h-screen bg-[#FAF8F3] text-[#14251C] flex flex-col">
+      <ScrollProgressBar />
+      <Navbar
+        activePage={activePage}
+        onNavigate={handleNavigate}
+        onOpenEnquiry={() => handleOpenEnquiry()}
+      />
+
+      <main className="flex-1">{renderPageContent()}</main>
+
+      <SiteFooter onNavigate={handleNavigate} />
 
       {/* PERSISTENT ADMISSIONS ENQUIRY BUTTON */}
       <button

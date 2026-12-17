@@ -9,12 +9,14 @@ import {
   Phone,
 } from 'lucide-react';
 import {
+  ALL_PAGES,
   APPROVALS,
   CONTACT_INFO,
   FAQS,
   LEADERSHIP_TEAM,
   NEWS_EVENTS,
   NewsItem,
+  PageId,
   SIMS_CREST_LOGO,
   SISTER_INSTITUTIONS,
   TESTIMONIALS,
@@ -22,11 +24,13 @@ import {
 import { LightboxImage, Reveal, SafeImage, TiltCard } from './MotionPrimitives';
 
 interface CommunityAndFooterProps {
+  onNavigate: (page: PageId) => void;
   onOpenEnquiry: (programLabel?: string) => void;
   onOpenLightbox: (images: LightboxImage[], index: number) => void;
 }
 
 export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
+  onNavigate,
   onOpenEnquiry,
   onOpenLightbox,
 }) => {
@@ -259,16 +263,26 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="max-w-3xl mb-12">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E8D49E] mb-3">
-                Admission Criteria · Dr. YSR University of Health Sciences
-              </p>
-              <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#FAF8F3] leading-tight">
-                Admissions & Eligibility Criteria
-              </h2>
-              <p className="mt-4 text-base text-[#FAF8F3]/80 leading-relaxed">
-                SIMS College of Physiotherapy follows the admission and eligibility norms prescribed by Dr. YSR University of Health Sciences (Dr. YSRUHS).
-              </p>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div className="max-w-3xl">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E8D49E] mb-3">
+                  Admission Criteria · Dr. YSR University of Health Sciences
+                </p>
+                <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#FAF8F3] leading-tight">
+                  Admissions & Eligibility Criteria
+                </h2>
+                <p className="mt-4 text-base text-[#FAF8F3]/80 leading-relaxed">
+                  SIMS College of Physiotherapy follows the admission and eligibility norms prescribed by Dr. YSR University of Health Sciences (Dr. YSRUHS).
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('admissions')}
+                className="self-start inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#C9A452] text-[#0F3D24] text-xs font-semibold hover:bg-[#E8D49E] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Full Admissions Page
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
             </div>
           </Reveal>
 
@@ -445,7 +459,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                 </h2>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {['All', '2026 Highlights', 'Workshops & CMEs', 'Community Outreach & NSS'].map(
                   (cat) => {
                     const active = newsFilter === cat;
@@ -465,6 +479,22 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                     );
                   }
                 )}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('news')}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C9A452] text-[#0F3D24] text-xs font-semibold hover:bg-[#E8D49E] transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  View All 83 Events
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('outreach')}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#0F3D24]/25 text-[#0F3D24] text-xs font-semibold hover:bg-[#0F3D24] hover:text-[#FAF8F3] transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  21 Outreach Programs
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
               </div>
             </div>
           </Reveal>
@@ -550,6 +580,16 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                   </div>
                 </Reveal>
               ))}
+            </div>
+            <div className="mt-8 text-center">
+              <button
+                type="button"
+                onClick={() => onNavigate('alumni')}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#0F3D24]/25 text-xs font-semibold text-[#0F3D24] hover:bg-[#0F3D24] hover:text-[#FAF8F3] transition-colors cursor-pointer"
+              >
+                Explore Alumni Network & Connect
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
 
@@ -646,6 +686,15 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                     </p>
                   </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contact')}
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#0F3D24] hover:text-[#9A7A2F] cursor-pointer pt-1"
+                >
+                  Open Interactive Campus Map & Location Page
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
               </div>
             </Reveal>
 
@@ -774,72 +823,95 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
           </div>
         </div>
       </section>
+    </>
+  );
+};
 
-      {/* QUIET INSTITUTIONAL FOOTER */}
-      <footer className="bg-[#0D3520] text-[#FAF8F3] border-t border-[#C9A452]/25">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-            <div className="md:col-span-5 space-y-4">
-              <div className="flex items-center gap-3.5">
-                <span className="w-12 h-12 rounded-xl bg-white p-1 border border-[#C9A452]/50 shrink-0">
-                  <SafeImage
-                    src={SIMS_CREST_LOGO}
-                    alt="SIMS Group of Institutions Crest"
-                    className="w-full h-full object-contain"
-                  />
-                </span>
-                <div>
-                  <p className="font-serif text-2xl font-semibold text-[#FAF8F3]">
-                    SIMS College of Physiotherapy
-                  </p>
-                  <p className="text-xs text-[#E8D49E]">
-                    First Physiotherapy College in Andhra Pradesh · Est. 1996
-                  </p>
-                </div>
+/* ============================================================================
+   QUIET INSTITUTIONAL FOOTER — COMPLETE 13-PAGE DIRECTORY FOR ALL VIEWS
+   ============================================================================ */
+export const SiteFooter: React.FC<{ onNavigate: (page: PageId) => void }> = ({
+  onNavigate,
+}) => {
+  const navCol1 = ALL_PAGES.slice(0, 7);
+  const navCol2 = ALL_PAGES.slice(7);
+
+  return (
+    <footer className="bg-[#0D3520] text-[#FAF8F3] border-t border-[#C9A452]/25">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+          <div className="md:col-span-4 space-y-4">
+            <div className="flex items-center gap-3.5">
+              <span className="w-12 h-12 rounded-xl bg-white p-1 border border-[#C9A452]/50 shrink-0">
+                <SafeImage
+                  src={SIMS_CREST_LOGO}
+                  alt="SIMS Group of Institutions Crest"
+                  className="w-full h-full object-contain"
+                />
+              </span>
+              <div>
+                <p className="font-serif text-2xl font-semibold text-[#FAF8F3]">
+                  SIMS College of Physiotherapy
+                </p>
+                <p className="text-xs text-[#E8D49E]">
+                  First Physiotherapy College in Andhra Pradesh · Est. 1996
+                </p>
               </div>
-              <p className="text-sm text-[#FAF8F3]/75 leading-relaxed max-w-md">
-                {CONTACT_INFO.address}
-              </p>
             </div>
-
-            <div className="md:col-span-3 space-y-2.5 text-sm">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">
-                Quick Navigation
-              </p>
-              <a href="#about" className="block text-[#FAF8F3]/80 hover:text-[#E8D49E] transition-colors">
-                About SIMS
-              </a>
-              <a href="#programs" className="block text-[#FAF8F3]/80 hover:text-[#E8D49E] transition-colors">
-                BPT & MPT Programs
-              </a>
-              <a href="#facilities" className="block text-[#FAF8F3]/80 hover:text-[#E8D49E] transition-colors">
-                Clinical Facilities
-              </a>
-              <a href="#admissions" className="block text-[#FAF8F3]/80 hover:text-[#E8D49E] transition-colors">
-                Admission Criteria
-              </a>
-              <a href="#news" className="block text-[#FAF8F3]/80 hover:text-[#E8D49E] transition-colors">
-                News & Outreach
-              </a>
-            </div>
-
-            <div className="md:col-span-4 space-y-2.5 text-sm">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">
-                Contact & Desk
-              </p>
-              <p className="text-[#FAF8F3]/85 tabular-nums">Tel: {CONTACT_INFO.phones[0]}</p>
-              <p className="text-[#FAF8F3]/85 tabular-nums">Mobile: {CONTACT_INFO.phones[1]}</p>
-              <p className="text-[#FAF8F3]/85">Email: {CONTACT_INFO.emails[0]}</p>
-              <p className="text-[#FAF8F3]/85">Group: {CONTACT_INFO.emails[1]}</p>
-            </div>
+            <p className="text-sm text-[#FAF8F3]/75 leading-relaxed max-w-md">
+              {CONTACT_INFO.address}
+            </p>
           </div>
 
-          <div className="mt-12 pt-6 border-t border-[#C9A452]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E8D49E]/80">
-            <p>© 2026 SIMS College of Physiotherapy · SIMS Group of Institutions. All Rights Reserved.</p>
-            <p>Affiliated to Dr. YSR University of Health Sciences, Andhra Pradesh</p>
+          <div className="md:col-span-2 space-y-2 text-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">
+              Academics
+            </p>
+            {navCol1.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => onNavigate(p.id)}
+                className="block text-left text-[#FAF8F3]/80 hover:text-[#E8D49E] transition-colors cursor-pointer"
+              >
+                {p.shortLabel}
+              </button>
+            ))}
+          </div>
+
+          <div className="md:col-span-3 space-y-2 text-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">
+              Research & Campus
+            </p>
+            {navCol2.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => onNavigate(p.id)}
+                className="block text-left text-[#FAF8F3]/80 hover:text-[#E8D49E] transition-colors cursor-pointer"
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="md:col-span-3 space-y-2.5 text-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">
+              Contact & Desk
+            </p>
+            <p className="text-[#FAF8F3]/85 tabular-nums">Tel: {CONTACT_INFO.phones[0]}</p>
+            <p className="text-[#FAF8F3]/85 tabular-nums">Mobile: {CONTACT_INFO.phones[1]}</p>
+            <p className="text-[#FAF8F3]/85 tabular-nums">Fax: {CONTACT_INFO.fax}</p>
+            <p className="text-[#FAF8F3]/85">{CONTACT_INFO.emails[0]}</p>
+            <p className="text-[#FAF8F3]/85">{CONTACT_INFO.emails[1]}</p>
           </div>
         </div>
-      </footer>
-    </>
+
+        <div className="mt-12 pt-6 border-t border-[#C9A452]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E8D49E]/80">
+          <p>© 2026 SIMS College of Physiotherapy · SIMS Group of Institutions. All Rights Reserved.</p>
+          <p>Affiliated to Dr. YSR University of Health Sciences, Andhra Pradesh</p>
+        </div>
+      </div>
+    </footer>
   );
 };

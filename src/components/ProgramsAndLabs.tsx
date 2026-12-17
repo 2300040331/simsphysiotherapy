@@ -6,17 +6,22 @@ import {
   FACILITIES,
   GLOBAL_DESTINATIONS,
   MOUS,
+  NIRF_DISCLOSURES,
   PLACEMENT_PARTNERS,
+  PageId,
   PROGRAMS,
+  QUICK_EXPLORE_CARDS,
 } from '../data/simsData';
 import { LightboxImage, Reveal, SafeImage, TiltCard } from './MotionPrimitives';
 
 interface ProgramsAndLabsProps {
+  onNavigate: (page: PageId) => void;
   onOpenEnquiry: (programLabel?: string) => void;
   onOpenLightbox: (images: LightboxImage[], index: number) => void;
 }
 
 export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
+  onNavigate,
   onOpenEnquiry,
   onOpenLightbox,
 }) => {
@@ -165,6 +170,15 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
 
                 <button
                   type="button"
+                  onClick={() => onNavigate('programs')}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#C9A452]/40 text-[#E8D49E] text-sm font-medium hover:bg-[#C9A452]/10 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  Full Program Details
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => setShowDistinctions((v) => !v)}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#C9A452]/40 text-[#E8D49E] text-sm font-medium hover:bg-[#C9A452]/10 transition-colors cursor-pointer whitespace-nowrap"
                 >
@@ -209,15 +223,25 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
                     Official academic distinction records and sanctioned intake / IPR disclosures.
                   </p>
                 </div>
-                <a
-                  href="https://www.physiotherapy.simscollege.ac.in/images/1a3a018a8de49574820eef48891162f8.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#C9A452]/15 border border-[#C9A452]/40 text-xs font-semibold text-[#E8D49E] hover:bg-[#C9A452] hover:text-[#0F3D24] transition-colors whitespace-nowrap"
-                >
-                  View NIRF Report PDF
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={NIRF_DISCLOSURES.driveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#C9A452]/15 border border-[#C9A452]/40 text-xs font-semibold text-[#E8D49E] hover:bg-[#C9A452] hover:text-[#0F3D24] transition-colors whitespace-nowrap"
+                  >
+                    View NIRF Disclosure
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('results')}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#C9A452] text-xs font-semibold text-[#0F3D24] hover:bg-[#E8D49E] transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    All Results & NIRF Page
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -246,18 +270,57 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
       <section id="facilities" className="py-20 sm:py-28 bg-[#FAF8F3]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0F3D24]/70 mb-3">
-                Clinical & Academic Infrastructure
-              </p>
-              <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#0F3D24] leading-tight">
-                State-First Rehabilitation Labs & Learning Spaces
-              </h2>
-              <p className="mt-4 text-base text-[#14251C]/80 leading-relaxed">
-                From Andhra Pradesh’s first Electrotherapy Lab with portable Pheezee EMG and D-Trac segmental traction to our body-weight support gait trainer, OPD clinic, Anatomy Museum, and Central Library.
-              </p>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="max-w-3xl">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0F3D24]/70 mb-3">
+                  Clinical & Academic Infrastructure
+                </p>
+                <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#0F3D24] leading-tight">
+                  State-First Rehabilitation Labs & Learning Spaces
+                </h2>
+                <p className="mt-4 text-base text-[#14251C]/80 leading-relaxed">
+                  From Andhra Pradesh’s first Electrotherapy Lab with portable Pheezee EMG and D-Trac segmental traction to our body-weight support gait trainer, OPD clinic, Anatomy Museum, and Central Library.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('infrastructure')}
+                className="self-start inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#0F3D24] text-[#FAF8F3] text-xs font-semibold hover:bg-[#0D3520] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Full Infrastructure Page
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
             </div>
           </Reveal>
+
+          {/* Curious to know more? Quick Explore Cards synced from Home */}
+          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            {QUICK_EXPLORE_CARDS.map((card) => (
+              <button
+                key={card.title}
+                type="button"
+                onClick={() => onNavigate(card.page)}
+                className="group p-4 rounded-xl bg-white border border-[#0F3D24]/12 hover:border-[#C9A452] text-left transition-all cursor-pointer flex flex-col justify-between gap-3"
+              >
+                <div className="flex items-center justify-between">
+                  {card.iconSrc ? (
+                    <span className="w-8 h-8 rounded-lg bg-[#FAF8F3] p-1 border border-[#0F3D24]/10 flex items-center justify-center">
+                      <SafeImage src={card.iconSrc} alt={card.title} className="w-full h-full object-contain" />
+                    </span>
+                  ) : (
+                    <span className="w-8 h-8 rounded-lg bg-[#0F3D24] text-[#E8D49E] text-[10px] font-bold flex items-center justify-center">
+                      NIRF
+                    </span>
+                  )}
+                  <ArrowUpRight className="w-4 h-4 text-[#0F3D24]/40 group-hover:text-[#0F3D24] transition-colors" />
+                </div>
+                <div>
+                  <p className="font-serif text-lg font-semibold text-[#0F3D24] leading-tight">{card.title}</p>
+                  <p className="text-[11px] text-[#43564B] mt-0.5">{card.subtitle}</p>
+                </div>
+              </button>
+            ))}
+          </div>
 
           {/* Facility Filter Tabs */}
           <div className="mt-10 flex flex-wrap gap-2 border-b border-[#0F3D24]/12 pb-4">
@@ -346,14 +409,24 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
                     Global & National MoUs
                   </h2>
                 </div>
-                <p className="text-sm text-[#43564B] max-w-md">
-                  Constructive clinical and innovation partnerships giving students international exposure, entrepreneurship support, and specialty externships.
-                </p>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                  <p className="text-sm text-[#43564B] max-w-md">
+                    Constructive clinical and innovation partnerships giving students international exposure, entrepreneurship support, and specialty externships.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('mous')}
+                    className="self-start inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#0F3D24]/25 text-xs font-semibold text-[#0F3D24] hover:bg-[#0F3D24] hover:text-[#FAF8F3] transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    All MoUs
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-              {MOUS.map((mou, idx) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {MOUS.slice(0, 6).map((mou, idx) => (
                 <Reveal key={mou.partner} delay={idx * 70}>
                   <TiltCard className="h-full rounded-2xl bg-[#FAF8F3] border border-[#0F3D24]/12 p-6 flex flex-col justify-between">
                     <div>
@@ -383,13 +456,21 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
               <p className="text-sm sm:text-base text-[#14251C]/80 leading-relaxed">
                 Faculty and students actively publish diversified research across Diabetes Mellitus, Hypertension, Cancer, Women’s Health, Obesity, Manual Therapy, Sports Injuries, Hand Rehabilitation, Stroke, and Pulmonary Rehabilitation.
               </p>
-              <div className="p-5 rounded-2xl bg-[#0F3D24] text-[#FAF8F3] space-y-2">
+              <div className="p-5 rounded-2xl bg-[#0F3D24] text-[#FAF8F3] space-y-3">
                 <p className="text-xs uppercase tracking-[0.16em] text-[#E8D49E] font-semibold">
                   Career Development Centre Outcomes
                 </p>
                 <p className="text-sm leading-relaxed text-[#FAF8F3]/90">
                   Over the past 5 years, <span className="font-semibold text-[#E8D49E] tabular-nums">~150 graduates</span> secured clinical placements across premier Indian hospitals and <span className="font-semibold text-[#E8D49E] tabular-nums">~100 graduates</span> gained admission to Masters programs abroad.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('research')}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E8D49E] hover:underline cursor-pointer"
+                >
+                  Explore Full Research & CPD Page
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
               </div>
             </Reveal>
 
@@ -446,6 +527,14 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
                 <p className="mt-3 text-sm text-[#FAF8F3]/80 leading-relaxed">
                   Our graduates practice physiotherapy and clinical rehabilitation across India’s leading corporate hospital groups and 10+ international healthcare destinations.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('placements')}
+                  className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#C9A452] text-[#0F3D24] text-xs font-semibold hover:bg-[#E8D49E] transition-colors cursor-pointer"
+                >
+                  Placements & Career Assistance
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
               </div>
               <div className="space-y-4">
                 <div>
