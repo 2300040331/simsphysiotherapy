@@ -1,6 +1,6 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
-import { ALL_PAGES, PAGE_BANNERS, PageId } from '../data/simsData';
+import { PAGE_BANNERS, PageId } from '../data/simsData';
 import { SafeImage } from './MotionPrimitives';
 
 interface PageSubHeaderProps {
@@ -8,7 +8,6 @@ interface PageSubHeaderProps {
   kicker: string;
   title: string;
   subtitle: string;
-  onNavigate: (page: PageId) => void;
 }
 
 export const PageSubHeader: React.FC<PageSubHeaderProps> = ({
@@ -16,7 +15,6 @@ export const PageSubHeader: React.FC<PageSubHeaderProps> = ({
   kicker,
   title,
   subtitle,
-  onNavigate,
 }) => {
   const bannerImage = PAGE_BANNERS[pageId];
 
@@ -31,13 +29,7 @@ export const PageSubHeader: React.FC<PageSubHeaderProps> = ({
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#E8D49E]/85 mb-6">
-          <button
-            type="button"
-            onClick={() => onNavigate('home')}
-            className="hover:text-[#FAF8F3] transition-colors cursor-pointer"
-          >
-            Home
-          </button>
+          <span>SIMS</span>
           <ChevronRight className="w-3.5 h-3.5 opacity-60" />
           <span className="font-semibold text-[#FAF8F3]">{title}</span>
         </nav>
@@ -56,36 +48,17 @@ export const PageSubHeader: React.FC<PageSubHeaderProps> = ({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-[#C9A452]/35 bg-[#071D11] shadow-xl">
+            <div className="group relative aspect-[16/9] rounded-2xl overflow-hidden border border-[#C9A452]/35 bg-[#071D11] shadow-xl">
               <SafeImage
                 src={bannerImage}
                 alt={title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#3D281C]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300" />
+              <span className="absolute bottom-4 left-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 transition-all duration-300 font-serif text-xl text-[#FAF8F3]">
+                {title}
+              </span>
             </div>
-          </div>
-        </div>
-
-        {/* Cross-page Directory Strip */}
-        <div className="mt-10 pt-6 border-t border-[#C9A452]/20">
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            {ALL_PAGES.filter((p) => p.id !== 'home').map((p) => {
-              const active = p.id === pageId;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => onNavigate(p.id)}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#C9A452] text-[#0F3D24]'
-                      : 'bg-[#082415]/70 text-[#E8D49E]/85 hover:bg-[#082415] hover:text-[#FAF8F3] border border-[#C9A452]/20'
-                  }`}
-                >
-                  {p.shortLabel}
-                </button>
-              );
-            })}
           </div>
         </div>
       </div>

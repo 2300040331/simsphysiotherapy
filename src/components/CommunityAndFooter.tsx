@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { EligibilityChecker } from './InstitutionDetails';
+import { AlumniVoices } from './AlumniVoices';
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -9,7 +11,6 @@ import {
   Phone,
 } from 'lucide-react';
 import {
-  ALL_PAGES,
   APPROVALS,
   CONTACT_INFO,
   FAQS,
@@ -19,7 +20,6 @@ import {
   PageId,
   SIMS_CREST_LOGO,
   SISTER_INSTITUTIONS,
-  TESTIMONIALS,
 } from '../data/simsData';
 import { LightboxImage, Reveal, SafeImage, TiltCard } from './MotionPrimitives';
 
@@ -34,21 +34,6 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
   onOpenEnquiry,
   onOpenLightbox,
 }) => {
-  // Admissions quick eligibility checker state
-  const [eligProgram, setEligProgram] = useState<'bpt' | 'mpt'>('bpt');
-  const [eligCategory, setEligCategory] = useState<'general' | 'reserved'>('general');
-  const [eligMarks, setEligMarks] = useState(65);
-
-  const requiredPercent =
-    eligProgram === 'bpt'
-      ? eligCategory === 'general'
-        ? 50
-        : 40
-      : eligCategory === 'general'
-      ? 55
-      : 50;
-  const isEligible = eligMarks >= requiredPercent;
-
   // News & Outreach filter
   const [newsFilter, setNewsFilter] = useState<string>('All');
   const filteredNews =
@@ -118,11 +103,12 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
         </div>
 
         {/* Dual-track GPU Marquee of all 9 Official Logos */}
-        <div className="marquee-container relative py-4 border-y border-[#0F3D24]/10 bg-white/70">
+        <div aria-label="SIMS accreditations and academic partners" className="marquee-container relative py-4 border-y border-[#0F3D24]/10 bg-white/70">
           <div className="animate-marquee flex items-center gap-6 px-3">
             {[...APPROVALS, ...APPROVALS].map((ap, i) => (
               <div
                 key={`${ap.shortName}-${i}`}
+                aria-hidden={i >= APPROVALS.length}
                 className="flex items-center gap-4 px-5 py-3.5 rounded-xl bg-[#FAF8F3] border border-[#0F3D24]/12 shrink-0 min-w-[240px]"
               >
                 <div className="w-12 h-12 rounded-lg bg-white p-1 border border-[#0F3D24]/10 flex items-center justify-center shrink-0">
@@ -236,13 +222,14 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                     href={inst.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group block h-full p-5 rounded-xl bg-white border border-[#0F3D24]/12 hover:border-[#C9A452] hover:shadow-md transition-all duration-200"
+                    className="group color-card institution-card block h-full p-5 rounded-xl"
+                    data-tone={idx % 4}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-xs font-semibold text-[#9A7A2F] tabular-nums">
+                      <span className="color-card-badge tabular-nums">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <ArrowUpRight className="w-4 h-4 text-[#0F3D24]/40 group-hover:text-[#0F3D24] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                      <ArrowUpRight className="color-card-arrow h-5 w-5" />
                     </div>
                     <h3 className="font-serif text-xl font-semibold text-[#0F3D24] mt-3 group-hover:text-[#0D3520]">
                       {inst.name}
@@ -259,20 +246,20 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
       {/* SECTION 8: ADMISSIONS CRITERIA & INTERACTIVE ELIGIBILITY ESTIMATOR */}
       <section
         id="admissions"
-        className="py-20 sm:py-28 bg-gradient-to-br from-[#0F3D24] via-[#0D3520] to-[#261A12] text-[#FAF8F3]"
+        className="py-20 sm:py-28 bg-gradient-to-br from-[#0F3D24] via-[#0D3520] to-[#3D281C] text-[#FAF8F3]"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-3xl">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E8D49E] mb-3">
-                  Admission Criteria · Dr. YSR University of Health Sciences
+                  Admission Criteria · Dr. NTR University of Health Sciences
                 </p>
                 <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#FAF8F3] leading-tight">
                   Admissions & Eligibility Criteria
                 </h2>
                 <p className="mt-4 text-base text-[#FAF8F3]/80 leading-relaxed">
-                  SIMS College of Physiotherapy follows the admission and eligibility norms prescribed by Dr. YSR University of Health Sciences (Dr. YSRUHS).
+                  SIMS College of Physiotherapy follows the admission and eligibility norms prescribed by Dr. NTR University of Health Sciences (Dr. NTRUHS).
                 </p>
               </div>
               <button
@@ -296,13 +283,11 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                       BPT Admission Eligibility
                     </h3>
                     <span className="text-xs font-semibold text-[#E8D49E] tabular-nums">
-                      10+2 · PCB / Vocational PT
+                      10+2 · Bi.PC
                     </span>
                   </div>
                   <p className="text-sm text-[#FAF8F3]/85 leading-relaxed">
-                    Candidates must have passed the 10+2 qualifying examination with English, Physics, Chemistry, and Biology (Botany & Zoology), or Vocational Physiotherapy at the 10+2 level. Applicants must pass individually in Physics, Chemistry, Biology, and English and obtain at least{' '}
-                    <span className="font-semibold text-[#E8D49E] tabular-nums">50% aggregate marks</span> in Physics, Chemistry, and Biology (minimum{' '}
-                    <span className="font-semibold text-[#E8D49E] tabular-nums">40% marks</span> for SC/ST/OBC categories).
+                    BPT requires 10+2 with Bi.PC. The program includes 4 years of academic study and 1 year of clinical internship.
                   </p>
                 </div>
               </Reveal>
@@ -314,133 +299,17 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                       MPT Admission Eligibility
                     </h3>
                     <span className="text-xs font-semibold text-[#E8D49E] tabular-nums">
-                      BPT Degree · Age Limit Norm
+                      BPT Degree · 55% Minimum
                     </span>
                   </div>
                   <p className="text-sm text-[#FAF8F3]/85 leading-relaxed">
-                    Candidates must hold a BPT degree from any recognized university with a minimum of{' '}
-                    <span className="font-semibold text-[#E8D49E] tabular-nums">55% aggregate marks</span> (with 5% relaxation for SC/ST candidates). Applicants should not have completed{' '}
-                    <span className="font-semibold text-[#E8D49E] tabular-nums">45 years of age</span> as on 31st December of the admission year (maximum age limit of{' '}
-                    <span className="font-semibold text-[#E8D49E] tabular-nums">48 years</span> for SC and ST categories).
+                    MPT is a 2-year program. Applicants must hold a BPT degree with a minimum of 55%.
                   </p>
                 </div>
               </Reveal>
             </div>
 
-            {/* Interactive Quick Eligibility Checker */}
-            <Reveal delay={140} className="lg:col-span-5">
-              <div className="rounded-2xl bg-[#FAF8F3] text-[#14251C] p-6 sm:p-8 border border-[#C9A452]/50 shadow-xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A7A2F]">
-                  Interactive Quick Check
-                </p>
-                <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F3D24] mt-1">
-                  Check Your Eligibility
-                </h3>
-
-                <div className="mt-6 space-y-5">
-                  <div>
-                    <span className="block text-xs font-semibold text-[#14251C] mb-2">
-                      Target Program
-                    </span>
-                    <div className="grid grid-cols-2 gap-2">
-                      {(['bpt', 'mpt'] as const).map((p) => (
-                        <button
-                          key={p}
-                          type="button"
-                          onClick={() => setEligProgram(p)}
-                          className={`py-2.5 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                            eligProgram === p
-                              ? 'bg-[#0F3D24] text-[#FAF8F3]'
-                              : 'bg-[#EDE8DC] text-[#14251C] hover:bg-[#E2DBCB]'
-                          }`}
-                        >
-                          {p === 'bpt' ? 'BPT (10+2 PCB)' : 'MPT (BPT Grad)'}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <span className="block text-xs font-semibold text-[#14251C] mb-2">
-                      Reservation Category
-                    </span>
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setEligCategory('general')}
-                        className={`py-2.5 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                          eligCategory === 'general'
-                            ? 'bg-[#0F3D24] text-[#FAF8F3]'
-                            : 'bg-[#EDE8DC] text-[#14251C] hover:bg-[#E2DBCB]'
-                        }`}
-                      >
-                        General / OC
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setEligCategory('reserved')}
-                        className={`py-2.5 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                          eligCategory === 'reserved'
-                            ? 'bg-[#0F3D24] text-[#FAF8F3]'
-                            : 'bg-[#EDE8DC] text-[#14251C] hover:bg-[#E2DBCB]'
-                        }`}
-                      >
-                        {eligProgram === 'bpt' ? 'SC / ST / OBC' : 'SC / ST'}
-                      </button>
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-semibold mb-2">
-                      <label htmlFor="elig-slider">
-                        {eligProgram === 'bpt' ? '10+2 PCB Aggregate %' : 'BPT Degree Aggregate %'}
-                      </label>
-                      <span className="text-[#0F3D24] text-sm tabular-nums">{eligMarks}%</span>
-                    </div>
-                    <input
-                      id="elig-slider"
-                      type="range"
-                      min={30}
-                      max={100}
-                      value={eligMarks}
-                      onChange={(e) => setEligMarks(Number(e.target.value))}
-                      className="w-full accent-[#0F3D24] cursor-pointer"
-                    />
-                  </div>
-
-                  <div
-                    className={`p-4 rounded-xl border text-sm ${
-                      isEligible
-                        ? 'bg-[#0F3D24]/8 border-[#0F3D24]/25 text-[#0F3D24]'
-                        : 'bg-amber-50 border-amber-200 text-amber-900'
-                    }`}
-                  >
-                    <p className="font-semibold">
-                      {isEligible
-                        ? `Eligible for ${eligProgram.toUpperCase()} Admission`
-                        : `Minimum ${requiredPercent}% Required`}
-                    </p>
-                    <p className="text-xs mt-1 opacity-85 tabular-nums">
-                      Dr. YSRUHS threshold for selected profile: {requiredPercent}% aggregate.
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenEnquiry(
-                        eligProgram === 'bpt'
-                          ? 'BPT — Bachelor of Physiotherapy (4½ Years)'
-                          : 'MPT in Orthopaedics (2 Years)'
-                      )
-                    }
-                    className="w-full py-3 px-5 rounded-lg bg-[#0F3D24] text-[#FAF8F3] text-sm font-semibold hover:bg-[#0D3520] transition-colors cursor-pointer"
-                  >
-                    Proceed to Admissions Enquiry
-                  </button>
-                </div>
-              </div>
-            </Reveal>
+            <EligibilityChecker onEnquire={onOpenEnquiry} />
           </div>
         </div>
       </section>
@@ -566,21 +435,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {TESTIMONIALS.map((t, idx) => (
-                <Reveal key={t.name} delay={idx * 80}>
-                  <div className={`h-full rounded-2xl border p-7 flex flex-col justify-between ${idx === 1 ? 'bg-gradient-to-br from-[#261A12] to-[#1A110B] border-[#C9A452]/40 text-[#FAF8F3]' : 'bg-[#FAF8F3] border-[#0F3D24]/12 text-[#14251C]'}`}>
-                    <p className="font-serif text-lg sm:text-xl italic leading-relaxed">
-                      “{t.quote}”
-                    </p>
-                    <div className={`mt-6 pt-4 border-t ${idx === 1 ? 'border-[#C9A452]/30' : 'border-[#0F3D24]/10'}`}>
-                      <p className={`font-semibold text-sm ${idx === 1 ? 'text-[#E8D49E]' : 'text-[#0F3D24]'}`}>{t.name}</p>
-                      <p className={`text-xs mt-0.5 ${idx === 1 ? 'text-[#FAF8F3]/70' : 'text-[#43564B]'}`}>{t.batch}</p>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <AlumniVoices />
             <div className="mt-8 text-center">
               <button
                 type="button"
@@ -657,7 +512,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
               </div>
 
               <div className="space-y-4 pt-2">
-                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-gradient-to-br from-[#261A12] to-[#1A110B] border border-[#C9A452]/35">
+                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-gradient-to-br from-[#3D281C] to-[#362317] border border-[#C9A452]/35">
                   <MapPin className="w-5 h-5 text-[#E8D49E] mt-0.5 shrink-0" />
                   <div>
                     <p className="text-xs font-semibold text-[#E8D49E]">Campus Address</p>
@@ -790,7 +645,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                           type="tel"
                           value={cPhone}
                           onChange={(e) => setCPhone(e.target.value)}
-                          placeholder="+91 98495 03803"
+                          placeholder="+91 95814 64444"
                           className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF8F3] border border-[#0F3D24]/20 text-sm focus:border-[#0F3D24] focus:outline-none"
                         />
                       </div>
@@ -830,17 +685,12 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
 /* ============================================================================
    QUIET INSTITUTIONAL FOOTER — COMPLETE 13-PAGE DIRECTORY FOR ALL VIEWS
    ============================================================================ */
-export const SiteFooter: React.FC<{ onNavigate: (page: PageId) => void }> = ({
-  onNavigate,
-}) => {
-  const navCol1 = ALL_PAGES.slice(0, 7);
-  const navCol2 = ALL_PAGES.slice(7);
-
+export const SiteFooter: React.FC = () => {
   return (
-    <footer className="bg-gradient-to-br from-[#261A12] via-[#1F140E] to-[#160E09] text-[#FAF8F3] border-t border-[#C9A452]/35">
+    <footer className="bg-gradient-to-br from-[#3D281C] via-[#492F20] to-[#291A12] text-[#FAF8F3] border-t border-[#C9A452]/35">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          <div className="md:col-span-4 space-y-4">
+          <div className="md:col-span-7 space-y-4">
             <div className="flex items-center gap-3.5">
               <span className="w-12 h-12 rounded-xl bg-white p-1 border border-[#C9A452]/50 shrink-0">
                 <SafeImage src={SIMS_CREST_LOGO} alt="SIMS Group of Institutions Crest" className="w-full h-full object-contain" />
@@ -853,29 +703,11 @@ export const SiteFooter: React.FC<{ onNavigate: (page: PageId) => void }> = ({
             <p className="text-sm text-[#FAF8F3]/75 leading-relaxed max-w-md">{CONTACT_INFO.address}</p>
           </div>
 
-          <div className="md:col-span-2 space-y-2 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">Academics</p>
-            {navCol1.map((page) => (
-              <button key={page.id} type="button" onClick={() => onNavigate(page.id)} className="block text-left text-[#FAF8F3]/80 hover:text-[#E8D49E] transition-colors cursor-pointer">
-                {page.shortLabel}
-              </button>
-            ))}
-          </div>
-
-          <div className="md:col-span-3 space-y-2 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">Research & Campus</p>
-            {navCol2.map((page) => (
-              <button key={page.id} type="button" onClick={() => onNavigate(page.id)} className="block text-left text-[#FAF8F3]/80 hover:text-[#E8D49E] transition-colors cursor-pointer">
-                {page.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="md:col-span-3 space-y-2.5 text-sm">
+          <div className="md:col-span-5 space-y-2.5 text-sm">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">Contact & Desk</p>
-            <p className="text-[#FAF8F3]/85 tabular-nums">Tel: {CONTACT_INFO.phones[0]}</p>
+            <p className="text-[#FAF8F3]/85 tabular-nums">Mobile: {CONTACT_INFO.phones[0]}</p>
             <p className="text-[#FAF8F3]/85 tabular-nums">Mobile: {CONTACT_INFO.phones[1]}</p>
-            <p className="text-[#FAF8F3]/85 tabular-nums">Fax: {CONTACT_INFO.fax}</p>
+            <p className="text-[#FAF8F3]/85 tabular-nums">Mobile: {CONTACT_INFO.phones[2]}</p>
             <p className="text-[#FAF8F3]/85">{CONTACT_INFO.emails[0]}</p>
             <p className="text-[#FAF8F3]/85">{CONTACT_INFO.emails[1]}</p>
           </div>
@@ -883,7 +715,7 @@ export const SiteFooter: React.FC<{ onNavigate: (page: PageId) => void }> = ({
 
         <div className="mt-12 pt-6 border-t border-[#C9A452]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E8D49E]/80">
           <p>© 2026 SIMS College of Physiotherapy · SIMS Group of Institutions. All Rights Reserved.</p>
-          <p>Affiliated to Dr. YSR University of Health Sciences, Andhra Pradesh</p>
+          <p>Affiliated to Dr. NTR University of Health Sciences, Andhra Pradesh</p>
         </div>
       </div>
     </footer>

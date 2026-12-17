@@ -25,7 +25,7 @@ export const ALL_PAGES: PageDirectoryItem[] = [
   { id: 'about', label: 'About Us', shortLabel: 'About Us', description: 'Heritage since 1996, Vision, Mission & Quality Policy' },
   { id: 'programs', label: 'Programs (BPT & MPT)', shortLabel: 'Programs', description: 'Undergraduate & Postgraduate Physiotherapy degrees' },
   { id: 'infrastructure', label: 'Infrastructure', shortLabel: 'Infrastructure', description: 'OPD, Electrotherapy, Gait Lab, Anatomy & Library' },
-  { id: 'admissions', label: 'Admission Criteria', shortLabel: 'Admissions', description: 'Dr. YSRUHS eligibility norms & quick checker' },
+  { id: 'admissions', label: 'Admission Criteria', shortLabel: 'Admissions', description: 'Dr. NTRUHS eligibility norms & quick checker' },
   { id: 'results', label: 'Results & NIRF', shortLabel: 'Results', description: 'University academic distinctions & NIRF disclosures' },
   { id: 'placements', label: 'Placements & Career', shortLabel: 'Placements', description: 'Hospital recruiters, global outcomes & Career Assistance' },
   { id: 'mous', label: "MoU's & Partnerships", shortLabel: "MoU's", description: 'ISO 9001:2008, NOI Australia, UCHVAS, IIT Bombay & ANU' },
@@ -42,6 +42,8 @@ export interface HeroSlide {
   title: string;
   subtitle: string;
   image: string;
+  imageCaption: string;
+  titleAccent: string;
   ctaLabel: string;
   ctaPage: PageId;
 }
@@ -61,6 +63,46 @@ export interface ProgramItem {
   image: string;
   secondaryImage: string;
 }
+
+export const INSTITUTION_DETAILS = {
+  about: 'A premier institution committed to excellence in physiotherapy education, clinical training & research. Affiliated to Dr. NTR University of Health Sciences, Vijayawada. SIMS has been shaping competent and compassionate physiotherapy professionals for over three decades.',
+  why: [
+    'Three decades of academic excellence.',
+    'Clinical & practical hands-on learning opportunities.',
+    'Advanced laboratories as per NCAHP guidelines.',
+    'Member institute of CPD UK & Strategic collaboration with IIT-Bombay.',
+    'Academic & Professional growth.',
+    'Global Alumni Network.',
+  ],
+  emergingSpecialties: ['Obstetrics and Gynaecology', 'Paediatrics', 'Oncology', 'Community Based Rehabilitation'],
+  clinical: [
+    'Hands-on training at renowned hospitals including Government General Hospital, Guntur.',
+    'Ramesh Multi Speciality & Super Speciality Hospital, Guntur.',
+    'KIMS Srikara Super Speciality Hospital, Guntur.',
+    'Our own Physiotherapy Out Patient Department with 50+ patients per day.',
+    'SIMS Child Development Centre (CDC) with about 4–6 patients daily.',
+  ],
+  infrastructure: [
+    'Smart classrooms for UG & PG programs.',
+    'Fully equipped Anatomy and Physiology labs.',
+    'Advanced Electrotherapy & Exercise Therapy labs.',
+    'Musculo-Skeletal & Sports lab.',
+    'Paediatrics lab.',
+    'Well stocked library.',
+  ],
+  careers: [
+    'Clinical therapist in private physiotherapy clinics',
+    'Consultant physiotherapist in Multi-speciality & Super Speciality hospitals',
+    'Strength & conditioning expert',
+    'Women’s health specialist',
+    'Geriatric rehabilitation expert',
+    'Ergonomics consultant',
+    'Oncology rehabilitation expert',
+    'Expert physiotherapy consultant in speciality clinics, including stroke, spine, robotic rehabilitation, hydrotherapy and kinesiology clinics',
+    'Tutor, Assistant Professor, Associate Professor or Professor',
+    'Academic Dean',
+  ],
+};
 
 export interface FacilityItem {
   id: string;
@@ -133,8 +175,10 @@ export const HERO_SLIDES: HeroSlide[] = [
     id: 'excellence',
     kicker: 'Established 1996 · First Physiotherapy College in Andhra Pradesh',
     title: 'Transforming Lives through Physiotherapy Excellence',
+    titleAccent: 'Excellence',
     subtitle: 'Empowering Movement, Restoring Hope — Three decades of clinical mastery, evidence-based education, and compassionate healthcare leadership in Guntur.',
     image: '/assets/sims/physio/2e2073250ba8e87bf91ef6cc9c256a06.jpg',
+    imageCaption: 'B.R. Prasad Block, SIMS College of Physiotherapy',
     ctaLabel: 'Explore Programs',
     ctaPage: 'programs',
   },
@@ -142,8 +186,10 @@ export const HERO_SLIDES: HeroSlide[] = [
     id: 'mpt',
     kicker: 'Postgraduate Mastery · First College in AP to Introduce MPT',
     title: 'Elevate Your Career with a Master of Physiotherapy',
+    titleAccent: 'Master of Physiotherapy',
     subtitle: 'Two-year specialized clinical and research training across Orthopaedics, Neurology, Cardiovascular & Pulmonary Sciences, and Sports Medicine.',
     image: '/assets/sims/physio/8fab98807f994b494ad943853468f7bd.jpg',
+    imageCaption: 'Advanced Postgraduate Clinical Practice',
     ctaLabel: 'View MPT Specialties',
     ctaPage: 'programs',
   },
@@ -151,17 +197,21 @@ export const HERO_SLIDES: HeroSlide[] = [
     id: 'clinical',
     kicker: 'Clinical Training from Year 2 · SAAP & UCHVAS Partnerships',
     title: 'Hands-On Rehabilitation & Diagnostic Precision',
+    titleAccent: 'Diagnostic Precision',
     subtitle: 'Equipped with state-first Pheezee portable EMG, Low-Level Laser Therapy, Long Wave Diathermy, D-Trac segmental traction, and Body-Support Gait Trainers.',
     image: '/assets/sims/physio/95aa9a63acf7ca36c73e92c44aa67b6f.jpg',
+    imageCaption: 'Hands-On Rehabilitation & Patient Care',
     ctaLabel: 'Tour Infrastructure',
     ctaPage: 'infrastructure',
   },
   {
     id: 'nirf',
-    kicker: 'Institutional Transparency · Dr. YSRUHS Affiliated',
+    kicker: 'Institutional Transparency · Dr. NTRUHS Affiliated',
     title: 'Academic Distinction, Research & Global Placements',
+    titleAccent: 'Global Placements',
     subtitle: 'NIRF sanctioned intake, IPR & consultancy initiatives, sustainable living practices, and 250+ graduates placed in premier hospitals and global Masters programs.',
-    image: '/assets/sims/main/1756784457ab1_0000_APPU4101.jpg',
+    image: '/assets/sims/physio/331fbc39108e340e802752f10aa3cf81.jpeg',
+    imageCaption: 'Graduation Day · Building Global Careers',
     ctaLabel: 'Results & NIRF',
     ctaPage: 'results',
   },
@@ -169,9 +219,9 @@ export const HERO_SLIDES: HeroSlide[] = [
 
 export const KEY_METRICS = [
   { value: 1996, suffix: '', label: 'Established in Guntur', detail: 'First Physiotherapy College in AP', isYear: true },
-  { value: 2500, suffix: '+', label: 'Outreach Beneficiaries', detail: 'Rural & urban rehabilitation camps', isYear: false },
-  { value: 150, suffix: '+', label: 'Hospital Placements', detail: 'Top corporate networks (past 5 yrs)', isYear: false },
-  { value: 100, suffix: '+', label: 'Global MS Admissions', detail: 'USA, UK, Canada, Australia & UAE', isYear: false },
+  { value: 50, suffix: '+', label: 'Daily OPD Patients', detail: 'SIMS Physiotherapy Out Patient Department', isYear: false },
+  { value: 4, suffix: '–6', label: 'Daily CDC Patients', detail: 'Approximately, at the Child Development Centre', isYear: false },
+  { value: 2, suffix: ' Years', label: 'MPT Program', detail: 'Postgraduate physiotherapy study', isYear: false },
 ];
 
 export const ABOUT_TABS = [
@@ -182,6 +232,7 @@ export const ABOUT_TABS = [
     heading: 'Three Decades of Flag-Bearing Physiotherapy Education',
     image: '/assets/sims/physio/c9244dd0be8d10cbfaf3887640b8befb.png',
     paragraphs: [
+      INSTITUTION_DETAILS.about,
       'SIMS College of Physiotherapy is a value-based, vibrant, innovative, and experienced educational institution established almost three decades ago. The college had a modest beginning in the year 1996, making it the first physiotherapy college in Andhra Pradesh and has always been a flag bearer of physiotherapy education since then.',
       'The reputation of SIMS College of Physiotherapy is renowned for its excellence in academics and in providing the essential support to each of its students at every level. In all these years, the institution is termed successful not only in achieving academic excellence but also in inculcating values-based education—transforming students into world-class professionals and responsible citizens who can withstand real-time life challenges.',
     ],
@@ -225,7 +276,7 @@ export const QUALITY_POLICY = {
   title: 'Quality Policy & Institutional Objectives',
   isoNote: 'ISO 9001:2008 Certified Quality Management Standards',
   objectives: [
-    'Maintain the highest academic standards aligned with Dr. YSR University of Health Sciences (Dr. YSRUHS) and Indian Association of Physiotherapists (IAP) guidelines.',
+    'Maintain the highest academic standards aligned with Dr. NTR University of Health Sciences (Dr. NTRUHS) and Indian Association of Physiotherapists (IAP) guidelines.',
     'Provide supervised clinical exposure starting from the 2nd year of BPT across hospitals, SAAP sports arenas, UCHVAS transitional care, geriatric homes, and oncology centers.',
     'Advance evidence-based physiotherapy research, IPR awareness, and continuous professional development (CPD) through workshops, CMEs, and global MoUs.',
     'Serve rural and underprivileged communities across Guntur district through structured NSS drives, health screenings, and preventive rehabilitation camps.',
@@ -246,13 +297,14 @@ export const FOUNDER_DATA = {
 export const PROGRAMS: ProgramItem[] = [
   {
     id: 'bpt',
-    code: 'Undergraduate · 4½ Years',
+    code: 'Undergraduate · 5 Years',
     title: 'Bachelor of Physiotherapy (BPT)',
-    duration: '4 Years Academic + 6 Months Compulsory Rotatory Internship',
+    duration: '4 Years Academic + 1 Year of Clinical Internship',
     tagLine: 'Clinical training starts from the 2nd year across hospitals, sports academies, and community setups.',
     summary: 'We take pride in offering the Bachelor of Physiotherapy (BPT) Degree delivered with the aim to transform aspiring students into skilled, ethical physiotherapy professionals. Getting a Bachelor Degree from SIMS is a comprehensive and rewarding clinical endeavor.',
     highlights: [
-      '4½ years total duration including final 6 months compulsory rotatory internship',
+      '4 years of academic study followed by 1 year of clinical internship',
+      'Eligibility: 10+2 with Bi.PC',
       'Early clinical training introduced right from the 2nd academic year',
       'Sports Physiotherapy postings at SAAP (Sports Authority of Andhra Pradesh)',
       'Advanced Transitional Care & Neuro-Rehabilitation at UCHVAS',
@@ -270,6 +322,7 @@ export const PROGRAMS: ProgramItem[] = [
     tagLine: 'First college in the state of Andhra Pradesh to introduce Masters in Physiotherapy.',
     summary: 'Focused on developing advanced clinical skills, theoretical understanding, and independent research capabilities to prepare graduates for leadership in clinical practice, hospital departments, academia, and international licensure.',
     highlights: [
+      'Eligibility: BPT with a minimum of 55%',
       'First college in Andhra Pradesh to introduce Masters in Physiotherapy',
       'Specialized clinical training across four core postgraduate tracks',
       'Research mentorship in lifestyle disorders, stroke, sports & manual therapy',
@@ -294,8 +347,8 @@ export const PROGRAMS: ProgramItem[] = [
         focus: 'On-field injury prevention, biomechanical screening, kinesiotaping, athletic return-to-play protocols & SAAP sports center exposure.',
       },
     ],
-    image: '/assets/sims/physio/3ecfbc9dab03fa3eba2bcb71bf9bf401.jpg',
-    secondaryImage: '/assets/sims/physio/477a108bb41baac3c8795cba44e3778b.png',
+    image: '/assets/sims/physio/477a108bb41baac3c8795cba44e3778b.png',
+    secondaryImage: '/assets/sims/physio/95aa9a63acf7ca36c73e92c44aa67b6f.jpg',
   },
 ];
 
@@ -412,12 +465,12 @@ export const FACILITIES: FacilityItem[] = [
   {
     id: 'anatomy',
     title: 'Anatomy & Physiology Labs',
-    kicker: 'Maintained Strictly as per Dr. YSRUHS Norms',
-    description: 'Besides Electrotherapy and Exercise Therapy, the Institute maintains a comprehensive Anatomy Museum and Human Physiology Lab built strictly in accordance with Dr. YSR University of Health Sciences (Dr. YSRUHS) norms.',
+    kicker: 'Maintained Strictly as per Dr. NTRUHS Norms',
+    description: 'Besides Electrotherapy and Exercise Therapy, the Institute maintains a comprehensive Anatomy Museum and Human Physiology Lab built strictly in accordance with Dr. NTR University of Health Sciences (Dr. NTRUHS) norms.',
     highlights: [
       'Anatomy Museum with osteology specimens & anatomical models',
       'Human Physiology & Spirometry Assessment Stations',
-      'Maintained strictly per Dr. YSRUHS university norms',
+      'Maintained strictly per Dr. NTRUHS university norms',
       '150-Seat Audio-Visual Conference & Seminar Hall',
     ],
     images: [
@@ -524,7 +577,7 @@ export const GLOBAL_DESTINATIONS = [
 
 export const APPROVALS: ApprovalItem[] = [
   { name: 'Indian Association of Physiotherapists', shortName: 'IAP', logo: '/assets/sims/main/1756786127INDIAN_ASSOCIATE_OF_PHYSIOTHERAPIST_LOGO.jpg' },
-  { name: 'Dr. NTR / YSR University of Health Sciences', shortName: 'Dr. YSRUHS', logo: '/assets/sims/main/1756786127NTR_UNIVERSITY_LOGO.png' },
+  { name: 'Dr. NTR University of Health Sciences', shortName: 'Dr. NTRUHS', logo: '/assets/sims/main/1756786127NTR_UNIVERSITY_LOGO.png' },
   { name: 'Government of Andhra Pradesh', shortName: 'AP State Govt', logo: '/assets/sims/main/1756786127AP_STATE_GOVERNMENT_LOGO.jpg' },
   { name: 'Acharya Nagarjuna University', shortName: 'ANU Guntur', logo: '/assets/sims/main/1756786127ANU_LOGO.jpg' },
   { name: 'All India Council for Technical Education', shortName: 'AICTE', logo: '/assets/sims/main/1756786127AICTE_LOGO.jpg' },
@@ -680,11 +733,11 @@ export const TESTIMONIALS: TestimonialItem[] = [
 export const FAQS: FaqItem[] = [
   {
     question: 'When was SIMS College of Physiotherapy established and which university is it affiliated to?',
-    answer: 'SIMS College of Physiotherapy was established in 1996, making it the first physiotherapy college in Andhra Pradesh. It is affiliated to Dr. YSR University of Health Sciences (Dr. YSRUHS) and forms part of the SIMS Group of Institutions founded in 1978.',
+    answer: 'SIMS College of Physiotherapy was established in 1996, making it the first physiotherapy college in Andhra Pradesh. It is affiliated to Dr. NTR University of Health Sciences (Dr. NTRUHS) and forms part of the SIMS Group of Institutions founded in 1978.',
   },
   {
     question: 'What is the duration and clinical training structure of the BPT program?',
-    answer: 'The Bachelor of Physiotherapy (BPT) spans 4½ years, including a compulsory 6-month rotatory internship. Students begin clinical exposure in their 2nd year across SAAP sports facilities, UCHVAS transitional care centers, geriatric homes, oncology rehab setups, and rural/urban screening camps.',
+    answer: 'The Bachelor of Physiotherapy (BPT) spans 5 years, comprising 4 years of academic study and 1 year of clinical internship. Students begin clinical exposure in their 2nd year across SAAP sports facilities, UCHVAS transitional care centers, geriatric homes, oncology rehab setups, and rural/urban screening camps.',
   },
   {
     question: 'What Master of Physiotherapy (MPT) specializations are offered?',
@@ -692,7 +745,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     question: 'What are the eligibility criteria for BPT and MPT admissions?',
-    answer: 'For BPT: 10+2 with English, Physics, Chemistry, and Biology (or Vocational Physiotherapy) with at least 50% aggregate in PCB (40% for SC/ST/OBC), passing each subject individually. For MPT: Recognized BPT degree with 55% aggregate (50% for SC/ST) and age under 45 years (48 years for SC/ST) as of December 31 of the admission year.',
+    answer: 'For BPT, applicants need 10+2 with Bi.PC. For the 2-year MPT program, applicants need a BPT degree with a minimum of 55%. Contact the college to confirm admission details.',
   },
   {
     question: 'Where are SIMS Physiotherapy graduates placed?',
@@ -703,7 +756,7 @@ export const FAQS: FaqItem[] = [
 export const CONTACT_INFO = {
   collegeName: 'SIMS College of Physiotherapy',
   address: '8F57+PFG, Guntur – Vijayawada Hwy, Mangaldas Nagar, Guntur, Andhra Pradesh 522509, India',
-  phones: ['+91 0863-2225201', '+91 98495 03803'],
+  phones: ['+91 95814 64444', '+91 98495 03803', '+91 97016 66633'],
   emails: ['physiotherapy@simscollege.ac.in', 'info@simscollege.ac.in'],
   fax: '+91 - 863 - 2321686',
   mapEmbedUrl:

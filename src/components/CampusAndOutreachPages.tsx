@@ -1,4 +1,6 @@
+import { AlumniVoices } from './AlumniVoices';
 import React, { useMemo, useState } from 'react';
+import { InstitutionDetails } from './InstitutionDetails';
 import {
   CheckCircle2,
   Globe,
@@ -16,7 +18,6 @@ import {
   PLACEMENT_PARTNERS,
   PageId,
   RESEARCH_DOMAINS,
-  TESTIMONIALS,
 } from '../data/simsData';
 import {
   PressCategory,
@@ -45,7 +46,6 @@ export const ResearchPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         kicker="Continuous Professional Development & Evidence-Based Practice"
         title="Research, Workshops & CMEs"
         subtitle="SIMS College of Physiotherapy integrates workshops, national conferences, and 150-seat Conference Hall CMEs directly into academic life."
-        onNavigate={onNavigate}
       />
 
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
@@ -105,7 +105,7 @@ export const ResearchPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                             {String(w.sl).padStart(2, '0')}
                           </td>
                           <td className="py-3.5 px-4 font-medium text-[#14251C]">{w.name}</td>
-                          <td className="py-3.5 px-4 text-[#43564B]">{w.resourcePerson}</td>
+                          <td className="py-3.5 px-4 text-[#43564B]"><span className="person-name">{w.resourcePerson}</span></td>
                           <td className="py-3.5 px-4 text-xs font-semibold text-[#0F3D24] whitespace-nowrap tabular-nums">
                             {w.date}
                           </td>
@@ -156,8 +156,9 @@ export const PlacementsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         kicker="SIMS Career Development Centre"
         title="Placements & Career Assistance"
         subtitle="Over the past 5 years, ~150 graduates have been placed across India’s premier hospitals and ~100 graduates admitted to Masters programs worldwide."
-        onNavigate={onNavigate}
       />
+
+      <InstitutionDetails onNavigate={onNavigate} focus="careers" />
 
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
@@ -286,7 +287,7 @@ export const PlacementsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98495 03803"
+                        placeholder="+91 95814 64444"
                         className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF8F3] border border-[#0F3D24]/20 text-sm focus:border-[#0F3D24] focus:outline-none"
                       />
                     </div>
@@ -423,7 +424,6 @@ export const NewsPage: React.FC<SharedPageProps> = ({
         kicker="Complete Campus Archive · 2020–2026"
         title="News, Events & Celebrations"
         subtitle={`Synced archive of all ${SYNCED_PRESS_EVENTS.length} campus events, workshops, convocation ceremonies, awareness rallies, and MoU signings with multi-photo galleries.`}
-        onNavigate={onNavigate}
       />
 
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
@@ -609,7 +609,6 @@ export const OutreachPage: React.FC<SharedPageProps> = ({
         kicker="2,500+ Rural & Underprivileged Beneficiaries"
         title="Community Outreach & NSS"
         subtitle="Offering health support, rehabilitation screenings, free medicines, menstrual hygiene education, and Poshan Mahan nutrition awareness to rural and underserved communities."
-        onNavigate={onNavigate}
       />
 
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
@@ -705,24 +704,11 @@ export const AlumniPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         kicker="SIMS Physiotherapy Alumni Network · Est. 1996"
         title="Alumni & Global Community"
         subtitle="Graduates from over 20 Indian states serving across India’s leading hospital networks and 10+ international healthcare destinations."
-        onNavigate={onNavigate}
       />
 
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t) => (
-              <div key={t.name} className="rounded-2xl bg-white border border-[#0F3D24]/12 p-7 flex flex-col justify-between">
-                <p className="font-serif text-lg italic text-[#14251C] leading-relaxed">
-                  “{t.quote}”
-                </p>
-                <div className="mt-6 pt-4 border-t border-[#0F3D24]/10">
-                  <p className="font-semibold text-sm text-[#0F3D24]">{t.name}</p>
-                  <p className="text-xs text-[#43564B] mt-0.5">{t.batch}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <AlumniVoices />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-6 space-y-5">
@@ -864,7 +850,6 @@ export const ContactPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         kicker="Mangaldas Nagar · Guntur, Andhra Pradesh"
         title="Contact Us & Campus Location"
         subtitle="Visit our campus on the Guntur–Vijayawada Highway or write to our Admissions Office and Clinical OPD Desk."
-        onNavigate={onNavigate}
       />
 
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
@@ -884,12 +869,9 @@ export const ContactPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
               <div className="flex items-start gap-3.5 p-5 rounded-xl bg-white border border-[#0F3D24]/12">
                 <Phone className="w-5 h-5 text-[#0F3D24] mt-0.5 shrink-0" />
                 <div>
-                  <p className="text-xs font-semibold text-[#9A7A2F]">Telephone & Fax</p>
+                  <p className="text-xs font-semibold text-[#9A7A2F]">Mobile Contacts</p>
                   <p className="text-sm text-[#14251C] mt-1 tabular-nums">
                     Phone: {CONTACT_INFO.phones.join(' · ')}
-                  </p>
-                  <p className="text-xs text-[#43564B] mt-1 tabular-nums">
-                    Fax: {CONTACT_INFO.fax}
                   </p>
                 </div>
               </div>

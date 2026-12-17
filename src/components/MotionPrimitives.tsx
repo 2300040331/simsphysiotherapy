@@ -88,7 +88,7 @@ interface CountUpProps {
 
 export const CountUp: React.FC<CountUpProps> = ({ target, suffix = '', isYear = false }) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(isYear ? target : 0);
+  const [display, setDisplay] = useState(0);
   const [started, setStarted] = useState(false);
   const reduced = useReducedMotion();
 
@@ -107,7 +107,7 @@ export const CountUp: React.FC<CountUpProps> = ({ target, suffix = '', isYear = 
           observer.unobserve(el);
         }
       },
-      { threshold: 0.4 }
+      { threshold: 0 }
     );
 
     observer.observe(el);
@@ -115,12 +115,17 @@ export const CountUp: React.FC<CountUpProps> = ({ target, suffix = '', isYear = 
   }, [reduced, started, target]);
 
   useEffect(() => {
-    if (!started || reduced) {
+    if (reduced) {
       setDisplay(target);
       return;
     }
+    if (!started) {
+      setDisplay(0);
+      return;
+    }
 
-    const startVal = isYear ? Math.max(1950, target - 30) : 0;
+    const startVal = 0;
+    setDisplay(startVal);
     const duration = 1200;
     const startTime = performance.now();
     let rafId = 0;
@@ -128,7 +133,7 @@ export const CountUp: React.FC<CountUpProps> = ({ target, suffix = '', isYear = 
     const tick = (now: number) => {
       const progress = Math.min((now - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      const current = Math.round(startVal + (target - startVal) * eased);
+      const current = progress >= 1 ? target : Math.round(startVal + (target - startVal) * eased);
       setDisplay(current);
       if (progress < 1) {
         rafId = requestAnimationFrame(tick);
@@ -143,8 +148,8 @@ export const CountUp: React.FC<CountUpProps> = ({ target, suffix = '', isYear = 
 
   return (
     <span ref={ref} className="tabular-nums">
-      {formatted}
-      {suffix}
+      <span aria-hidden="true">{formatted}{suffix}</span>
+      <span className="sr-only">{isYear ? target : target.toLocaleString('en-IN')}{suffix}</span>
     </span>
   );
 };
@@ -181,7 +186,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({ children, className = '' }) 
       ref={cardRef}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      className={`relative transition-transform duration-200 ease-out ${className}`}
+      className={`interactive-card relative transition-transform duration-200 ease-out ${className}`}
       style={{ transform, willChange: 'transform' }}
     >
       {!reduced && (
@@ -272,6 +277,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
     <img
       src={src}
       alt={alt}
+      title={alt || fallbackTitle}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

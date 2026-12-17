@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Check, ChevronDown, ExternalLink, Maximize2 } from 'lucide-react';
+import { EmergingSpecialties } from './InstitutionDetails';
+import { ArrowUpRight, Award, BookOpen, Building2, BriefcaseBusiness, Check, ChevronDown, ExternalLink, FileText, Maximize2 } from 'lucide-react';
 import {
   CPD_WORKSHOPS,
   DISTINCTION_RECORDS,
@@ -38,7 +39,7 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
       {/* SECTION 4: ACADEMIC PROGRAMS (BPT & MPT) */}
       <section
         id="programs"
-        className="py-20 sm:py-28 bg-gradient-to-b from-[#0F3D24] via-[#0D3520] to-[#261A12] text-[#FAF8F3] relative overflow-hidden"
+        className="py-20 sm:py-28 bg-gradient-to-b from-[#0F3D24] via-[#0D3520] to-[#3D281C] text-[#FAF8F3] relative overflow-hidden"
       >
         <div
           aria-hidden="true"
@@ -51,7 +52,7 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#C9A452]/25 pb-8">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E8D49E] mb-3">
-                  Academic Curriculum · Dr. YSRUHS Affiliated
+                  Academic Curriculum · Dr. NTRUHS Affiliated
                 </p>
                 <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#FAF8F3] leading-tight">
                   Our Physiotherapy Programs
@@ -62,7 +63,7 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
               <div
                 role="tablist"
                 aria-label="Select physiotherapy degree program"
-                className="inline-flex p-1 rounded-xl bg-[#082415] border border-[#C9A452]/25 self-start"
+                className="flex max-w-full flex-wrap p-1 rounded-xl bg-[#082415] border border-[#C9A452]/25 self-start"
               >
                 {PROGRAMS.map((prog) => {
                   const active = prog.id === selectedProgramId;
@@ -150,6 +151,7 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
                     </p>
                   </div>
                 )}
+                {activeProgram.id === 'mpt' && <EmergingSpecialties />}
               </div>
 
               <div className="pt-8 flex flex-wrap items-center gap-4">
@@ -159,7 +161,7 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
                     onOpenEnquiry(
                       activeProgram.id === 'mpt'
                         ? `${activeProgram.specialties?.[selectedSpecialtyIdx].name} (2 Years)`
-                        : 'BPT — Bachelor of Physiotherapy (4½ Years)'
+                        : 'BPT — Bachelor of Physiotherapy (5 Years)'
                     )
                   }
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#C9A452] text-[#0F3D24] text-sm font-semibold hover:bg-[#E8D49E] transition-colors cursor-pointer whitespace-nowrap"
@@ -295,24 +297,19 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
 
           {/* Curious to know more? Quick Explore Cards synced from Home */}
           <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-            {QUICK_EXPLORE_CARDS.map((card) => (
+            {QUICK_EXPLORE_CARDS.map((card, idx) => (
               <button
                 key={card.title}
                 type="button"
                 onClick={() => onNavigate(card.page)}
-                className="group p-4 rounded-xl bg-white border border-[#0F3D24]/12 hover:border-[#C9A452] text-left transition-all cursor-pointer flex flex-col justify-between gap-3"
+                className="group color-card quick-card p-4 rounded-xl text-left cursor-pointer flex flex-col justify-between gap-3"
+                data-tone={idx % 4}
               >
                 <div className="flex items-center justify-between">
-                  {card.iconSrc ? (
-                    <span className="w-8 h-8 rounded-lg bg-[#FAF8F3] p-1 border border-[#0F3D24]/10 flex items-center justify-center">
-                      <SafeImage src={card.iconSrc} alt={card.title} className="w-full h-full object-contain" />
-                    </span>
-                  ) : (
-                    <span className="w-8 h-8 rounded-lg bg-[#0F3D24] text-[#E8D49E] text-[10px] font-bold flex items-center justify-center">
-                      NIRF
-                    </span>
-                  )}
-                  <ArrowUpRight className="w-4 h-4 text-[#0F3D24]/40 group-hover:text-[#0F3D24] transition-colors" />
+                  <span className="color-card-icon" aria-hidden="true">
+                    {idx === 0 ? <Building2 size={20} /> : idx === 1 ? <Award size={20} /> : idx === 2 ? <BookOpen size={20} /> : idx === 3 ? <BriefcaseBusiness size={20} /> : <FileText size={20} />}
+                  </span>
+                  <ArrowUpRight className="color-card-arrow h-5 w-5" />
                 </div>
                 <div>
                   <p className="font-serif text-lg font-semibold text-[#0F3D24] leading-tight">{card.title}</p>
@@ -429,9 +426,9 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
               {MOUS.slice(0, 6).map((mou, idx) => (
                 <Reveal key={mou.partner} delay={idx * 70}>
                   <TiltCard
-                    className={`h-full rounded-2xl border p-6 flex flex-col justify-between transition-colors ${
+                    className={`mou-lift h-full rounded-2xl border p-6 flex flex-col justify-between transition-colors ${
                       idx % 2 === 0
-                        ? 'bg-gradient-to-br from-[#261A12] to-[#1A110B] border-[#C9A452]/40 text-[#FAF8F3]'
+                        ? 'bg-gradient-to-br from-[#3D281C] to-[#362317] border-[#C9A452]/40 text-[#FAF8F3]'
                         : 'bg-[#FAF8F3] border-[#0F3D24]/12 text-[#14251C]'
                     }`}
                   >
@@ -509,7 +506,7 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
                             {String(w.sl).padStart(2, '0')}
                           </td>
                           <td className="py-3 px-4 font-medium text-[#14251C]">{w.name}</td>
-                          <td className="py-3 px-4 text-[#43564B]">{w.resourcePerson}</td>
+                          <td className="py-3 px-4 text-[#43564B]"><span className="person-name">{w.resourcePerson}</span></td>
                           <td className="py-3 px-4 text-xs text-[#0F3D24] font-medium whitespace-nowrap tabular-nums">
                             {w.date}
                           </td>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { EligibilityChecker, EmergingSpecialties, InstitutionDetails } from './InstitutionDetails';
 import {
   ArrowUpRight,
   Award,
@@ -52,7 +53,6 @@ export const AboutPage: React.FC<SharedPageProps> = ({
         kicker="Established 1996 · First Physiotherapy College in Andhra Pradesh"
         title="About SIMS College of Physiotherapy"
         subtitle="Three decades of value-based education, clinical mentorship, and global physiotherapy vision in Guntur."
-        onNavigate={onNavigate}
       />
 
       {/* Interactive Narrative + All Four Pillars */}
@@ -174,7 +174,7 @@ export const AboutPage: React.FC<SharedPageProps> = ({
       </section>
 
       {/* Founder Message */}
-      <section className="py-16 sm:py-24 bg-[#261A12] text-[#FAF8F3] border-y border-[#C9A452]/25">
+      <section className="py-16 sm:py-24 bg-[#3D281C] text-[#FAF8F3] border-y border-[#C9A452]/25">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left">
             <div className="w-56 aspect-[3/4] rounded-2xl overflow-hidden border border-[#C9A452]/40 bg-[#120B07]">
@@ -292,10 +292,9 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
     <div>
       <PageSubHeader
         pageId="programs"
-        kicker="Dr. YSR University of Health Sciences Affiliated"
+        kicker="Dr. NTR University of Health Sciences Affiliated"
         title="Physiotherapy Degree Programs"
         subtitle="Undergraduate (BPT) with 2nd-year clinical training and Andhra Pradesh’s pioneer Postgraduate (MPT) program across four clinical specialties."
-        onNavigate={onNavigate}
       />
 
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
@@ -324,7 +323,7 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
               <div className="pt-3 flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={() => onOpenEnquiry('BPT — Bachelor of Physiotherapy (4½ Years)')}
+                  onClick={() => onOpenEnquiry('BPT — Bachelor of Physiotherapy (5 Years)')}
                   className="px-6 py-3 rounded-lg bg-[#0F3D24] text-[#FAF8F3] text-sm font-semibold hover:bg-[#0D3520] transition-colors cursor-pointer"
                 >
                   Apply / Enquire for BPT
@@ -427,6 +426,8 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
                   </div>
                 )}
 
+                <EmergingSpecialties />
+
                 <div className="pt-3 flex flex-wrap gap-3">
                   <button
                     type="button"
@@ -469,7 +470,7 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
                     <SafeImage
                       src={img.src}
                       alt={img.caption}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className={`w-full h-full ${i === 1 ? 'object-contain' : 'object-cover object-center'} transition-transform duration-500 group-hover:scale-[1.02]`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#081F12]/80 via-transparent to-transparent" />
                     <p className="absolute bottom-3 left-4 right-4 text-xs font-medium text-[#FAF8F3]">
@@ -505,9 +506,10 @@ export const InfrastructurePage: React.FC<SharedPageProps> = ({
         pageId="infrastructure"
         kicker="Clinical & Academic Infrastructure"
         title="OPD, State-First Labs & Central Library"
-        subtitle="Well-equipped Out-Patient Department, Andhra Pradesh’s first Electrotherapy Lab, Exercise Therapy & Gait Lab, Anatomy Museum & Physiology Labs per Dr. YSRUHS norms, and Central Library."
-        onNavigate={onNavigate}
+        subtitle="Well-equipped Out-Patient Department, Andhra Pradesh’s first Electrotherapy Lab, Exercise Therapy & Gait Lab, Anatomy Museum & Physiology Labs per Dr. NTRUHS norms, and Central Library."
       />
+
+      <InstitutionDetails onNavigate={onNavigate} focus="clinical" />
 
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -604,29 +606,15 @@ export const AdmissionsPage: React.FC<SharedPageProps> = ({
   onNavigate,
   onOpenEnquiry,
 }) => {
-  const [eligProgram, setEligProgram] = useState<'bpt' | 'mpt'>('bpt');
-  const [eligCategory, setEligCategory] = useState<'general' | 'reserved'>('general');
-  const [eligMarks, setEligMarks] = useState(65);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  const requiredPercent =
-    eligProgram === 'bpt'
-      ? eligCategory === 'general'
-        ? 50
-        : 40
-      : eligCategory === 'general'
-      ? 55
-      : 50;
-  const isEligible = eligMarks >= requiredPercent;
 
   return (
     <div>
       <PageSubHeader
         pageId="admissions"
-        kicker="Dr. YSR University of Health Sciences Norms"
+        kicker="Dr. NTR University of Health Sciences Norms"
         title="Admission Criteria & Eligibility"
-        subtitle="SIMS College of Physiotherapy follows the official admission and eligibility criteria prescribed by Dr. YSR University of Health Sciences (Dr. YSRUHS)."
-        onNavigate={onNavigate}
+        subtitle="SIMS College of Physiotherapy follows the official admission and eligibility criteria prescribed by Dr. NTR University of Health Sciences (Dr. NTRUHS)."
       />
 
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
@@ -635,13 +623,13 @@ export const AdmissionsPage: React.FC<SharedPageProps> = ({
             <div className="lg:col-span-7 space-y-6">
               <div className="rounded-2xl bg-white border border-[#0F3D24]/12 p-7 sm:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A7A2F] mb-2">
-                  Undergraduate · 10+2 / Vocational PT
+                  Undergraduate · 10+2 with Bi.PC
                 </p>
                 <h2 className="font-serif text-3xl font-semibold text-[#0F3D24] mb-3">
                   BPT Admission Eligibility
                 </h2>
                 <p className="text-sm sm:text-base text-[#14251C]/85 leading-relaxed">
-                  Candidates of all categories for admission into the Bachelor of Physiotherapy course should have passed the qualifying examination after 10+2 years of study with English, Physics, Chemistry, and Biology (Botany & Zoology), or Vocational Physiotherapy at the 10+2 level. Applicants must pass individually in Physics, Chemistry, Biology, and English and obtain at least <strong className="text-[#0F3D24]">50% aggregate marks</strong> in Physics, Chemistry, and Biology (<strong className="text-[#0F3D24]">40% minimum marks</strong> for SC/ST/OBC categories).
+                  Eligibility for BPT is 10+2 with Bi.PC (Biology, Physics and Chemistry). The program includes 4 years of academic study and 1 year of clinical internship.
                 </p>
               </div>
 
@@ -653,119 +641,12 @@ export const AdmissionsPage: React.FC<SharedPageProps> = ({
                   MPT Admission Eligibility
                 </h2>
                 <p className="text-sm sm:text-base text-[#14251C]/85 leading-relaxed">
-                  Candidates must have passed a recognized BPT degree from any recognized university with a minimum of <strong className="text-[#0F3D24]">55% aggregate marks</strong> (with <strong className="text-[#0F3D24]">5% relaxation</strong> for SC/ST candidates). Candidates should not have completed <strong className="text-[#0F3D24]">45 years of age</strong> as on 31st December of the year of admission (maximum age limit of <strong className="text-[#0F3D24]">48 years</strong> for SC and ST categories).
+                  Eligibility for the 2-year MPT program is a BPT degree with a minimum of 55%.
                 </p>
               </div>
             </div>
 
-            {/* Interactive Quick Eligibility Checker */}
-            <div className="lg:col-span-5 rounded-2xl bg-[#0F3D24] text-[#FAF8F3] p-7 sm:p-8 border border-[#C9A452]/35 shadow-xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E8D49E]">
-                Interactive Quick Check
-              </p>
-              <h3 className="font-serif text-3xl font-semibold text-[#FAF8F3] mt-1">
-                Verify Your Eligibility
-              </h3>
-
-              <div className="mt-6 space-y-5">
-                <div>
-                  <span className="block text-xs font-semibold text-[#E8D49E] mb-2">Target Program</span>
-                  <div className="grid grid-cols-2 gap-2">
-                    {(['bpt', 'mpt'] as const).map((p) => (
-                      <button
-                        key={p}
-                        type="button"
-                        onClick={() => setEligProgram(p)}
-                        className={`py-2.5 px-3 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
-                          eligProgram === p
-                            ? 'bg-[#C9A452] text-[#0F3D24]'
-                            : 'bg-[#082415] text-[#FAF8F3] hover:bg-[#0D3520]'
-                        }`}
-                      >
-                        {p === 'bpt' ? 'BPT (10+2 PCB)' : 'MPT (BPT Grad)'}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <span className="block text-xs font-semibold text-[#E8D49E] mb-2">Category</span>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setEligCategory('general')}
-                      className={`py-2.5 px-3 rounded-lg text-xs font-semibold cursor-pointer ${
-                        eligCategory === 'general'
-                          ? 'bg-[#C9A452] text-[#0F3D24]'
-                          : 'bg-[#082415] text-[#FAF8F3]'
-                      }`}
-                    >
-                      General / OC
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setEligCategory('reserved')}
-                      className={`py-2.5 px-3 rounded-lg text-xs font-semibold cursor-pointer ${
-                        eligCategory === 'reserved'
-                          ? 'bg-[#C9A452] text-[#0F3D24]'
-                          : 'bg-[#082415] text-[#FAF8F3]'
-                      }`}
-                    >
-                      {eligProgram === 'bpt' ? 'SC / ST / OBC' : 'SC / ST'}
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex justify-between text-xs font-semibold mb-2">
-                    <label htmlFor="adm-page-slider">
-                      {eligProgram === 'bpt' ? '10+2 PCB Aggregate %' : 'BPT Aggregate %'}
-                    </label>
-                    <span className="text-[#E8D49E] tabular-nums">{eligMarks}%</span>
-                  </div>
-                  <input
-                    id="adm-page-slider"
-                    type="range"
-                    min={30}
-                    max={100}
-                    value={eligMarks}
-                    onChange={(e) => setEligMarks(Number(e.target.value))}
-                    className="w-full accent-[#C9A452] cursor-pointer"
-                  />
-                </div>
-
-                <div
-                  className={`p-4 rounded-xl border text-sm ${
-                    isEligible
-                      ? 'bg-[#082415] border-[#C9A452]/50 text-[#E8D49E]'
-                      : 'bg-amber-950/60 border-amber-400/40 text-amber-200'
-                  }`}
-                >
-                  <p className="font-semibold">
-                    {isEligible
-                      ? `Eligible for ${eligProgram.toUpperCase()} Admission`
-                      : `Minimum ${requiredPercent}% Required`}
-                  </p>
-                  <p className="text-xs mt-1 opacity-85 tabular-nums">
-                    Dr. YSRUHS threshold: {requiredPercent}% aggregate.
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOpenEnquiry(
-                      eligProgram === 'bpt'
-                        ? 'BPT — Bachelor of Physiotherapy (4½ Years)'
-                        : 'MPT in Orthopaedics (2 Years)'
-                    )
-                  }
-                  className="w-full py-3 px-5 rounded-lg bg-[#C9A452] text-[#0F3D24] text-sm font-semibold hover:bg-[#E8D49E] transition-colors cursor-pointer"
-                >
-                  Submit Admissions Enquiry
-                </button>
-              </div>
-            </div>
+            <EligibilityChecker onEnquire={onOpenEnquiry} />
           </div>
 
           {/* Admissions FAQ */}
@@ -814,8 +695,7 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         pageId="results"
         kicker="Academic Distinctions & Institutional Disclosures"
         title="University Results & NIRF Records"
-        subtitle="Official Dr. YSRUHS University academic distinction records alongside NIRF sanctioned intake, IPR, consultancy, sustainability, and faculty disclosures."
-        onNavigate={onNavigate}
+        subtitle="Official Dr. NTRUHS University academic distinction records alongside NIRF sanctioned intake, IPR, consultancy, sustainability, and faculty disclosures."
       />
 
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
@@ -932,7 +812,6 @@ export const MousPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         kicker="ISO 9001:2008 Quality Standards & Strategic Alliances"
         title="MoU’s & Collaborations"
         subtitle="We believe in constructive partnerships and collaborations to provide the best possible exposure and diverse learning experience for our students."
-        onNavigate={onNavigate}
       />
 
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
@@ -940,7 +819,7 @@ export const MousPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {MOUS.map((mou, idx) => (
               <Reveal key={mou.partner} delay={idx * 60}>
-                <TiltCard className="h-full rounded-2xl bg-white border border-[#0F3D24]/12 p-7 flex flex-col justify-between">
+                <TiltCard className="mou-lift h-full rounded-2xl bg-white border border-[#0F3D24]/12 p-7 flex flex-col justify-between">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#9A7A2F] mb-2">
                       {mou.type}

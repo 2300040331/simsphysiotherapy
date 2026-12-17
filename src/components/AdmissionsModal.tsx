@@ -11,7 +11,7 @@ interface AdmissionsModalProps {
 
 export const AdmissionsModal: React.FC<AdmissionsModalProps> = ({
   isOpen,
-  defaultProgram = 'BPT — Bachelor of Physiotherapy (4½ Years)',
+  defaultProgram = 'BPT — Bachelor of Physiotherapy (5 Years)',
   onClose,
 }) => {
   const [fullName, setFullName] = useState('');
@@ -88,7 +88,7 @@ export const AdmissionsModal: React.FC<AdmissionsModalProps> = ({
             </span>
             <div>
               <p className="text-xs font-medium tracking-wider uppercase text-[#E8D49E]">
-                Dr. YSRUHS Affiliated · Est. 1996
+                Dr. NTRUHS Affiliated · Est. 1996
               </p>
               <h2 className="font-serif text-2xl font-semibold text-[#FAF8F3] leading-tight">
                 Admissions Enquiry
@@ -172,7 +172,7 @@ export const AdmissionsModal: React.FC<AdmissionsModalProps> = ({
                     required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 98495 03803"
+                    placeholder="+91 95814 64444"
                     className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#0F3D24]/20 text-sm text-[#14251C] focus:border-[#0F3D24] focus:outline-none"
                   />
                 </div>
@@ -218,8 +218,11 @@ export const AdmissionsModal: React.FC<AdmissionsModalProps> = ({
                   onChange={(e) => setProgram(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#0F3D24]/20 text-sm text-[#14251C] focus:border-[#0F3D24] focus:outline-none"
                 >
-                  <option value="BPT — Bachelor of Physiotherapy (4½ Years)">
-                    BPT — Bachelor of Physiotherapy (4½ Years)
+                  <option value="BPT — Bachelor of Physiotherapy (5 Years)">
+                    BPT — Bachelor of Physiotherapy (5 Years)
+                  </option>
+                  <option value="MPT — Master of Physiotherapy (2 Years)">
+                    MPT — Master of Physiotherapy (2 Years)
                   </option>
                   <option value="MPT in Orthopaedics (2 Years)">
                     MPT in Orthopaedics (2 Years)
@@ -252,7 +255,7 @@ export const AdmissionsModal: React.FC<AdmissionsModalProps> = ({
 
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-xs text-[#43564B]">
-                  Direct Desk: <span className="font-semibold text-[#0F3D24] tabular-nums">+91 0863-2225201</span>
+                  Direct Desk: <a href="tel:+919581464444" className="font-semibold text-[#0F3D24] tabular-nums">{CONTACT_INFO.phones[0]}</a>
                 </p>
                 <button
                   type="submit"
