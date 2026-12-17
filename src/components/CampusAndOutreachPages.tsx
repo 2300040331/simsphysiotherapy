@@ -1,6 +1,6 @@
 import { AlumniVoices } from './AlumniVoices';
 import React, { useMemo, useState } from 'react';
-import { InstitutionDetails } from './InstitutionDetails';
+import { CareerTimeline } from './CareerTimeline';
 import {
   CheckCircle2,
   Globe,
@@ -158,7 +158,7 @@ export const PlacementsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         subtitle="Over the past 5 years, ~150 graduates have been placed across India’s premier hospitals and ~100 graduates admitted to Masters programs worldwide."
       />
 
-      <InstitutionDetails onNavigate={onNavigate} focus="careers" />
+      <CareerTimeline />
 
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">

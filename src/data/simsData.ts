@@ -90,18 +90,6 @@ export const INSTITUTION_DETAILS = {
     'Paediatrics lab.',
     'Well stocked library.',
   ],
-  careers: [
-    'Clinical therapist in private physiotherapy clinics',
-    'Consultant physiotherapist in Multi-speciality & Super Speciality hospitals',
-    'Strength & conditioning expert',
-    'Women’s health specialist',
-    'Geriatric rehabilitation expert',
-    'Ergonomics consultant',
-    'Oncology rehabilitation expert',
-    'Expert physiotherapy consultant in speciality clinics, including stroke, spine, robotic rehabilitation, hydrotherapy and kinesiology clinics',
-    'Tutor, Assistant Professor, Associate Professor or Professor',
-    'Academic Dean',
-  ],
 };
 
 export interface FacilityItem {

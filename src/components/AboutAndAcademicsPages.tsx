@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { EligibilityChecker, EmergingSpecialties, InstitutionDetails } from './InstitutionDetails';
+import { EligibilityChecker, EmergingSpecialties, ClinicalFacilities } from './InstitutionDetails';
 import {
   ArrowUpRight,
   Award,
@@ -509,7 +509,7 @@ export const InfrastructurePage: React.FC<SharedPageProps> = ({
         subtitle="Well-equipped Out-Patient Department, Andhra Pradesh’s first Electrotherapy Lab, Exercise Therapy & Gait Lab, Anatomy Museum & Physiology Labs per Dr. NTRUHS norms, and Central Library."
       />
 
-      <InstitutionDetails onNavigate={onNavigate} focus="clinical" />
+      <ClinicalFacilities />
 
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">

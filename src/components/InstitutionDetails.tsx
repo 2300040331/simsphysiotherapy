@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Check } from 'lucide-react';
-import { INSTITUTION_DETAILS, PageId } from '../data/simsData';
+import { Check } from 'lucide-react';
+import { INSTITUTION_DETAILS } from '../data/simsData';
 
 export function EligibilityChecker({ onEnquire }: { onEnquire: (program: string) => void }) {
   const [program, setProgram] = useState<'bpt' | 'mpt'>('bpt');
@@ -53,28 +53,23 @@ export function EmergingSpecialties() {
   );
 }
 
-export function InstitutionDetails({ onNavigate, focus }: { onNavigate: (page: PageId) => void; focus?: 'clinical' | 'careers' }) {
+export function ClinicalFacilities() {
   const groups = [
-    { title: 'Clinical Exposure', items: INSTITUTION_DETAILS.clinical, page: 'infrastructure' as const },
-    { title: 'Infrastructure', items: INSTITUTION_DETAILS.infrastructure, page: 'infrastructure' as const },
-    { title: 'Career Pathways', items: INSTITUTION_DETAILS.careers, page: 'placements' as const },
+    { title: 'Clinical Exposure', items: INSTITUTION_DETAILS.clinical },
+    { title: 'Infrastructure', items: INSTITUTION_DETAILS.infrastructure },
   ];
   return (
     <section className="bg-[#FAF8F3] py-16 sm:py-24">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <p className="text-xs font-semibold uppercase tracking-widest text-[#80621F]">Student experience</p>
-        <h2 className="mt-2 font-serif text-4xl font-semibold text-[#0F3D24]">{focus === 'careers' ? 'Career Pathways' : focus === 'clinical' ? 'Clinical training and facilities' : 'From campus to career'}</h2>
-        <p className="mt-3 max-w-2xl text-[#43564B]">{focus === 'careers' ? 'After completing BPT or MPT, graduates can pursue opportunities in clinical practice and academia.' : 'Explore clinical training, campus facilities and career opportunities after BPT or MPT.'}</p>
-        <div className={`mt-9 grid gap-5 ${focus === 'careers' ? '' : focus === 'clinical' ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}>
-          {groups.filter((group) => !focus || (focus === 'careers' ? group.page === 'placements' : group.page === 'infrastructure')).map((group) => (
+        <h2 className="mt-2 font-serif text-4xl font-semibold text-[#0F3D24]">Clinical training and facilities</h2>
+        <div className="mt-9 grid gap-5 lg:grid-cols-2">
+          {groups.map((group) => (
             <article key={group.title} className="flex flex-col rounded-2xl border border-[#0F3D24]/15 bg-white p-6 transition hover:border-[#C9A452] hover:shadow-lg">
               <h3 className="font-serif text-2xl font-semibold text-[#0F3D24]">{group.title}</h3>
               <ul className="my-5 space-y-3">
                 {group.items.map((item) => <li key={item} className="flex gap-2 text-sm leading-relaxed text-[#43564B]"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#80621F]" />{item}</li>)}
               </ul>
-              {!focus && <button type="button" onClick={() => onNavigate(group.page)} className="mt-auto inline-flex items-center gap-2 self-start font-semibold text-[#0F3D24] hover:underline">
-                Explore {group.title} <ArrowUpRight size={16} />
-              </button>}
             </article>
           ))}
         </div>

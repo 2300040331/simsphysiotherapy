@@ -21,7 +21,7 @@ import {
 import { Navbar } from './components/Navbar';
 import { HomeHero } from './components/HomeHero';
 import { WhyChooseCarousel } from './components/WhyChooseCarousel';
-import { InstitutionDetails } from './components/InstitutionDetails';
+import { CareerTimeline } from './components/CareerTimeline';
 import { AdmissionsModal } from './components/AdmissionsModal';
 import { ProgramsAndLabs } from './components/ProgramsAndLabs';
 import { CommunityAndFooter, SiteFooter } from './components/CommunityAndFooter';
@@ -316,7 +316,7 @@ export default function App() {
           </div>
         </section>
 
-        <InstitutionDetails onNavigate={handleNavigate} />
+        <CareerTimeline />
 
         {/* SECTIONS 4, 5, 6: PROGRAMS, LABS, MOUS, RESEARCH & PLACEMENTS */}
         <ProgramsAndLabs
