@@ -8,8 +8,9 @@ import './CurvedImageCarousel.css';
 export interface CurvedGalleryItem {
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
+  year?: string;
   objectPosition?: string;
 }
 
@@ -17,10 +18,10 @@ const wrap = (n: number, length: number) => ((n % length) + length) % length;
 const around = (n: number, length: number) => wrap(n + length / 2, length) - length / 2;
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 
-function ArcCard({ item, slot, count, position, entrance, reduced, mobile, accessible, onOpen }: {
+function ArcCard({ item, slot, count, position, entrance, reduced, mobile, accessible, textOnly, onOpen }: {
   item: CurvedGalleryItem; slot: number; count: number; position: MotionValue<number>;
   entrance: MotionValue<number>; reduced: boolean; mobile: boolean; accessible: boolean;
-  onOpen: () => void;
+  textOnly: boolean; onOpen: () => void;
 }) {
   const emphasis = useMotionValue(0);
   const focus = useSpring(emphasis, { stiffness: 230, damping: 27, mass: .7 });
@@ -50,20 +51,22 @@ function ArcCard({ item, slot, count, position, entrance, reduced, mobile, acces
         onPointerLeave={() => emphasis.set(0)}
         onFocus={() => emphasis.set(1)} onBlur={() => emphasis.set(0)}
         onClick={onOpen}>
-        <SafeImage src={item.image} alt="" aria-hidden="true" loading="lazy" decoding="async"
-          className="curved-arc-photo" style={{ objectPosition: item.objectPosition || 'center' }} draggable={false} />
-        <span className="curved-arc-scrim" aria-hidden="true" />
+        {!textOnly && item.image && <SafeImage src={item.image} alt="" aria-hidden="true" loading="lazy" decoding="async"
+          className="curved-arc-photo" style={{ objectPosition: item.objectPosition || 'center' }} draggable={false} />}
+        {!textOnly && <span className="curved-arc-scrim" aria-hidden="true" />}
         <span className="curved-arc-card-caption">
+          {textOnly && item.year && <span className="curved-arc-year">{item.year}</span>}
           <span className="curved-arc-card-title">{item.title}</span>
-          <span className="curved-arc-explore" aria-hidden="true"><ArrowUpRight size={18} strokeWidth={1.8} /></span>
+          {textOnly && <span className="curved-arc-description">{item.description}</span>}
+          {!textOnly && <span className="curved-arc-explore" aria-hidden="true"><ArrowUpRight size={18} strokeWidth={1.8} /></span>}
         </span>
       </button>
     </motion.article>
   );
 }
 
-function GalleryDialog({ items, index, onNavigate, onClose }: {
-  items: CurvedGalleryItem[]; index: number; onNavigate: (i: number) => void; onClose: () => void;
+function GalleryDialog({ items, index, onNavigate, onClose, textOnly }: {
+  items: CurvedGalleryItem[]; index: number; onNavigate: (i: number) => void; onClose: () => void; textOnly: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useId();
@@ -95,22 +98,27 @@ function GalleryDialog({ items, index, onNavigate, onClose }: {
           <span>{String(index + 1).padStart(2,'0')} / {String(items.length).padStart(2,'0')}</span>
           <button type="button" autoFocus className="curved-dialog-control" aria-label="Close gallery" onClick={onClose}><X size={22} /></button>
         </div>
-        <div className="curved-dialog-photo">
-          <SafeImage key={item.image} src={item.image} alt={item.imageAlt} className="curved-dialog-image" />
+        {!textOnly && <div className="curved-dialog-photo">
+          {item.image && <SafeImage key={item.image} src={item.image} alt={item.imageAlt || ''} className="curved-dialog-image" />}
           <button type="button" className="curved-dialog-control curved-dialog-prev" aria-label="Previous highlight" onClick={() => onNavigate(wrap(index - 1, items.length))}><ChevronLeft size={25} /></button>
           <button type="button" className="curved-dialog-control curved-dialog-next" aria-label="Next highlight" onClick={() => onNavigate(wrap(index + 1, items.length))}><ChevronRight size={25} /></button>
-        </div>
+        </div>}
         <div className="curved-dialog-copy">
+          {textOnly && item.year && <span className="curved-arc-year">{item.year}</span>}
           <h3 id={title}>{item.title}</h3>
           <p>{item.description}</p>
-          <span className="curved-dialog-caption">{item.imageAlt}</span>
+          {!textOnly && <span className="curved-dialog-caption">{item.imageAlt}</span>}
+          {textOnly && <div className="curved-gallery-actions">
+            <button className="curved-dialog-control" aria-label="Previous milestone" onClick={() => onNavigate(wrap(index - 1, items.length))}><ChevronLeft size={22}/></button>
+            <button className="curved-dialog-control" aria-label="Next milestone" onClick={() => onNavigate(wrap(index + 1, items.length))}><ChevronRight size={22}/></button>
+          </div>}
         </div>
       </div>
     </dialog>, document.body,
   );
 }
 
-export function CurvedImageCarousel({ items, label }: { items: CurvedGalleryItem[]; label: string }) {
+export function CurvedImageCarousel({ items, label, textOnly = false }: { items: CurvedGalleryItem[]; label: string; textOnly?: boolean }) {
   const stage = useRef<HTMLDivElement>(null);
   const position = useMotionValue(0);
   const entrance = useMotionValue(0);
@@ -211,7 +219,7 @@ export function CurvedImageCarousel({ items, label }: { items: CurvedGalleryItem
   }
 
   return (
-    <div className="curved-gallery" role="region" aria-roledescription="carousel" aria-label={label}>
+    <div className={'curved-gallery' + (textOnly ? ' curved-gallery-text' : '')} role="region" aria-roledescription="carousel" aria-label={label}>
       <div className="curved-arc-clip">
         <div ref={stage} className="curved-arc-stage" tabIndex={0}
           aria-label={label + '. Swipe, drag or use the left and right arrow keys.'}
@@ -230,24 +238,27 @@ export function CurvedImageCarousel({ items, label }: { items: CurvedGalleryItem
             const diff = around(slot - activeSlot, count);
             const radius = mobile ? 1 : 3;
             const accessible = Math.abs(diff) <= radius && diff >= -Math.floor(items.length / 2) && diff < Math.ceil(items.length / 2);
-            return <ArcCard key={slot} {...{ item: items[index], slot, count, position, entrance, reduced, mobile, accessible }}
+            return <ArcCard key={slot} {...{ item: items[index], slot, count, position, entrance, reduced, mobile, accessible, textOnly }}
               onOpen={() => setSelected(index)} />;
           })}
         </div>
       </div>
-      <div className="curved-gallery-detail" aria-live="off">
+      {!textOnly && <div className="curved-gallery-detail" aria-live="off">
         <p>{items[active].description}</p>
-      </div>
+      </div>}
       <div className="curved-gallery-actions">
-        <motion.button type="button" className="curved-gallery-cta" onClick={() => setSelected(active)}
+        {textOnly ? <>
+          <button type="button" className="curved-gallery-pause" aria-label="Previous milestone" onClick={() => settle(Math.round(position.get()) - 1)}><ChevronLeft size={18}/></button>
+          <button type="button" className="curved-gallery-pause" aria-label="Next milestone" onClick={() => settle(Math.round(position.get()) + 1)}><ChevronRight size={18}/></button>
+        </> : <motion.button type="button" className="curved-gallery-cta" onClick={() => setSelected(active)}
           whileTap={reduced ? undefined : { scale: .97 }}>
           Explore Now <ArrowRight size={19} strokeWidth={1.8} />
-        </motion.button>
+        </motion.button>}
         {!reduced && <button type="button" className="curved-gallery-pause"
           aria-label={paused ? 'Resume gallery autoplay' : 'Pause gallery autoplay'} aria-pressed={paused}
           onClick={() => setPaused(p => !p)}>{paused ? <Play size={17}/> : <Pause size={17}/>}</button>}
       </div>
-      {selected !== null && <GalleryDialog items={items} index={selected} onNavigate={setSelected} onClose={() => setSelected(null)} />}
+      {selected !== null && <GalleryDialog items={items} index={selected} onNavigate={setSelected} onClose={() => setSelected(null)} textOnly={textOnly} />}
     </div>
   );
 }
