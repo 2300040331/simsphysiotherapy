@@ -1,14 +1,15 @@
 import { motion, useReducedMotion, useSpring } from 'framer-motion';
-import { FOUNDER_DATA as founder, FACILITIES, HERO_SLIDES } from '../data/simsData';
+import { FOUNDER_DATA as founder } from '../data/simsData';
 import './FounderMessage.css';
-import { CINEMATIC_EASE, CINEMATIC_VIEWPORT, GoldRule, Reveal, useMotionDistance } from './MotionPrimitives';
+import { CINEMATIC_EASE, CINEMATIC_VIEWPORT, useMotionDistance } from './MotionPrimitives';
 import { CurvedImageCarousel, type CurvedGalleryItem } from './CurvedImageCarousel';
 
 const items: CurvedGalleryItem[] = [
-  { title: '1978 · Founding Vision', description: 'Late Ln. B.R. Prasad’s undaunted dedication starting as an ITI Diesel Mechanic before founding Indian & Asian ITI.', image: founder.portrait, imageAlt: founder.name, objectPosition: '50% 25%' },
-  { title: 'Healthcare Expansion', description: 'Launching SIMS Nursing Institute as the foundational entry into healthcare education.', image: FACILITIES[0].images[1].src, imageAlt: 'Present-day healthcare education at SIMS', objectPosition: '44% 50%' },
-  { title: 'Multidisciplinary Legacy', description: 'Shaping competent professionals across Pharmacy, Physiotherapy, Nursing, Education & Life Sciences.', image: HERO_SLIDES[3].image, imageAlt: 'Present-day SIMS graduation ceremony' },
-  { title: 'Community Leadership', description: 'Serving as an active Lions Club leader and Vice Governor-elect, believing education is the truest foundation for a developed nation.', image: '/assets/sims/physio/17013016051.jpg', imageAlt: 'SIMS community health outreach' },
+  { year: '1978', title: 'Founding Vision', description: 'Late Ln. B.R. Prasad began as an ITI Diesel Mechanic before founding Indian and Asian ITI.' },
+  { title: 'Healthcare Expansion', description: 'He launched SIMS Nursing Institute, marking the group’s entry into healthcare education.' },
+  { year: '1996', title: 'Physiotherapy Education', description: 'SIMS College of Physiotherapy opened as the first physiotherapy college in Andhra Pradesh.' },
+  { title: 'Multidisciplinary Legacy', description: 'The group grew across Pharmacy, Physiotherapy, Nursing, Education and Life Sciences.' },
+  { title: 'Community Leadership', description: 'As a Lions Club leader and Vice Governor-elect, he believed education was the foundation of a developed nation.' },
 ];
 
 function Rivets() {
@@ -74,21 +75,15 @@ export function FounderMessage() {
               viewport={CINEMATIC_VIEWPORT} transition={{ duration: .45, ease: 'easeOut' }} />
             <motion.span initial={reduced ? false : { opacity: 0 }} whileInView={{ opacity: 1 }}
               viewport={CINEMATIC_VIEWPORT} transition={{ duration: .4 }}>
-              FOUNDER'S MESSAGE &amp; GUIDING PHILOSOPHY
+              Founder’s Journey
             </motion.span>
           </h2>
           <blockquote className="founder-quote mt-6 mb-2 font-serif text-2xl leading-[1.22] font-semibold text-[#F4E1AC] md:text-[clamp(1.85rem,2.7vw,2.55rem)]">
             {founder.quote}
           </blockquote>
+          <CurvedImageCarousel label="Founder’s Journey" items={items} textOnly />
         </motion.div>
       </div>
-      </div>
-      <div className="bg-ivory py-12 sm:py-16 text-forest">
-        <Reveal className="mx-auto max-w-[1280px] px-5 text-center">
-          <GoldRule className="mx-auto mb-3" />
-          <h2 className="font-serif text-4xl font-semibold sm:text-5xl">Founder’s <em className="font-medium text-gold">Journey</em></h2>
-        </Reveal>
-        <CurvedImageCarousel label="Founder’s Journey" items={items} />
       </div>
     </section>
   );
