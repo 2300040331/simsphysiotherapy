@@ -4,15 +4,8 @@
 }
 .careers button { cursor: pointer; }
 .careers button:focus-visible { outline: 3px solid #1A4331; outline-offset: 3px; }
-.career-controls button {
-  display:grid; place-items:center; border:1px solid #C5A85C;
-  width:42px; height:42px; border-radius:50%;
-}
-.career-controls svg { width:18px; }
-.career-controls button:hover:enabled { background:#C5A85C; color:#1A4331; }
-.career-controls button:disabled { opacity:.35; cursor:default; }
 .career-window {
-  overflow:auto; scrollbar-width:none; cursor:grab; user-select:none;
+  overflow:auto; scroll-behavior:auto; overflow-anchor:none; scrollbar-width:none; cursor:grab; user-select:none;
   margin:20px -12px 0;
 }
 .career-window:active { cursor:grabbing; }

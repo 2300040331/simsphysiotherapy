@@ -1,9 +1,10 @@
+import { motion, useInView, useTransform, useSpring, useScroll } from 'framer-motion';
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { SIMS_CREST_LOGO } from '../data/simsData';
 
 export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
+  const [reduced, setReduced] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReduced(mq.matches);
@@ -28,8 +29,8 @@ export const Reveal: React.FC<RevealProps> = ({
   direction = 'up',
 }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
   const reduced = useReducedMotion();
+  const [visible, setVisible] = useState(reduced);
 
   useEffect(() => {
     if (reduced) {
@@ -46,7 +47,7 @@ export const Reveal: React.FC<RevealProps> = ({
           observer.unobserve(el);
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0, rootMargin: '0px 0px -40px 0px' }
     );
 
     observer.observe(el);
@@ -68,11 +69,11 @@ export const Reveal: React.FC<RevealProps> = ({
       className={className}
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? 'translate3d(0, 0, 0)' : initialTransform,
+        transform: visible ? 'none' : initialTransform,
         transition: reduced
           ? 'none'
           : `opacity 680ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms, transform 680ms cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`,
-        willChange: 'transform, opacity',
+
       }}
     >
       {children}
@@ -86,159 +87,116 @@ interface CountUpProps {
   isYear?: boolean;
 }
 
-export const CountUp: React.FC<CountUpProps> = ({ target, suffix = '', isYear = false }) => {
+export function AnimatedCounter({target, suffix = '', isYear = false}: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(0);
-  const [started, setStarted] = useState(false);
+  const started = useInView(ref, {once:true, amount:.5});
   const reduced = useReducedMotion();
+  const value = isYear ? String(target) : target.toLocaleString('en-IN');
 
-  useEffect(() => {
-    if (reduced) {
-      setDisplay(target);
-      return;
-    }
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !started) {
-          setStarted(true);
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [reduced, started, target]);
-
-  useEffect(() => {
-    if (reduced) {
-      setDisplay(target);
-      return;
-    }
-    if (!started) {
-      setDisplay(0);
-      return;
-    }
-
-    const startVal = 0;
-    setDisplay(startVal);
-    const duration = 1200;
-    const startTime = performance.now();
-    let rafId = 0;
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const current = progress >= 1 ? target : Math.round(startVal + (target - startVal) * eased);
-      setDisplay(current);
-      if (progress < 1) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [started, target, isYear, reduced]);
-
-  const formatted = isYear ? String(display) : display.toLocaleString('en-IN');
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      <span aria-hidden="true">{formatted}{suffix}</span>
-      <span className="sr-only">{isYear ? target : target.toLocaleString('en-IN')}{suffix}</span>
-    </span>
-  );
-};
-
-interface TiltCardProps {
-  children: React.ReactNode;
-  className?: string;
+  // The actual digits remain selectable. Only the decorative strip above each digit rolls.
+  return <span ref={ref} className="tabular-nums whitespace-nowrap">
+    <span className="sr-only">{value}{suffix}</span>
+    <span aria-hidden="true">
+    {Array.from(value, (char, index) => {
+      if (reduced || !/\d/.test(char)) return char;
+      const strip = '0123456789'.slice(0, Number(char) || 10);
+      return <span key={index} className="digit-window">
+        <motion.span className="digit" data-roll={strip.split('').join('\n')}
+          initial={false} animate={{y:started ? '0%' : strip.length * 100 + '%'}}
+          transition={{duration:.95, delay:index*.075, ease:[.2,.7,.2,1]}}>{char}</motion.span>
+      </span>;
+    })}{suffix}</span>
+  </span>;
 }
 
-export const TiltCard: React.FC<TiltCardProps> = ({ children, className = '' }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [transform, setTransform] = useState('perspective(1000px) rotateX(0deg) rotateY(0deg)');
-  const [glow, setGlow] = useState({ x: 50, y: 50, active: false });
-  const reduced = useReducedMotion();
-
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reduced || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    const rotateY = (px - 0.5) * 6;
-    const rotateX = (0.5 - py) * 6;
-    setTransform(`perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`);
-    setGlow({ x: px * 100, y: py * 100, active: true });
-  };
-
-  const handleLeave = () => {
-    setTransform('perspective(1000px) rotateX(0deg) rotateY(0deg)');
-    setGlow((g) => ({ ...g, active: false }));
-  };
-
-  return (
-    <div
-      ref={cardRef}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      className={`interactive-card relative transition-transform duration-200 ease-out ${className}`}
-      style={{ transform, willChange: 'transform' }}
-    >
-      {!reduced && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
-          style={{
-            opacity: glow.active ? 1 : 0,
-            background: `radial-gradient(420px circle at ${glow.x}% ${glow.y}%, rgba(201, 164, 82, 0.14), transparent 60%)`,
-          }}
-        />
-      )}
-      {children}
-    </div>
-  );
+const spring = { stiffness: 230, damping: 26, mass: .65 };
+const desktop = typeof window === "undefined" ? null : window.matchMedia('(hover:hover) and (pointer:fine) and (min-width: 900px) and (prefers-reduced-motion:no-preference)');
+const subscribe = (callback: () => void) => {
+  desktop?.addEventListener('change', callback);
+  return () => desktop?.removeEventListener('change', callback);
 };
+const useDepth = () => React.useSyncExternalStore(subscribe, () => !!desktop?.matches, () => false);
 
-export const ScrollProgressBar: React.FC = () => {
-  const [progress, setProgress] = useState(0);
+export function usePointerPlane(range: number) {
+  const enabled = useDepth();
+  const x = useSpring(0, spring);
+  const y = useSpring(0, spring);
+  const reset = () => { x.set(0); y.set(0); };
+  function onPointerMove(e: Pick<PointerEvent, 'pointerType' | 'clientX' | 'clientY'> & {currentTarget: EventTarget | null}) {
+    if (!enabled || e.pointerType !== 'mouse') return;
+    if (!(e.currentTarget instanceof HTMLElement)) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const offset = (n: number) => range * Math.max(-1, Math.min(1, n * 2 - 1));
+    x.set(offset((e.clientX - rect.left) / rect.width));
+    y.set(offset((e.clientY - rect.top) / rect.height));
+  }
+  return { enabled, x, y, events: { onPointerMove, onPointerLeave: reset, onPointerCancel: reset } };
+}
 
+export function MagneticButton({children, className, ...props}: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  const { enabled, x, y, events } = usePointerPlane(4);
+  return <button {...props} {...events} className={'magnet ' + className}>
+    <motion.span className="inline-flex items-center gap-2" style={enabled ? {x,y} : {}}>{children}</motion.span>
+  </button>;
+}
+
+export function TiltCard({ children, className = '' }: React.PropsWithChildren<{className?: string}>) {
+  const { enabled, x, y, events } = usePointerPlane(4);
+  const rotateX = useTransform(y, n => -n);
+  const spotX = useTransform(x, [-4,4], ['-50%', '50%']);
+  const spotY = useTransform(y, [-4,4], ['-50%', '50%']);
+  return <motion.div {...events} className={'interactive-card relative ' + className}
+    style={enabled ? {transformPerspective:1200, rotateX, rotateY:x} : {}}>
+    {children}
+    {enabled && <span aria-hidden className="spotlight"><motion.span style={{x:spotX,y:spotY}} /></span>}
+  </motion.div>;
+}
+
+export function ParallaxFrame({children, hero = false}: React.PropsWithChildren<{hero?: boolean}>) {
+  const ref = useRef<HTMLDivElement>(null);
+  const enabled = useDepth();
+  return <div ref={ref} className="absolute inset-0 overflow-hidden">
+    {enabled ? <MovingImage target={ref} hero={hero}>{children}</MovingImage> : children}
+  </div>;
+}
+
+function MovingImage({target,hero,children}: React.PropsWithChildren<{target:React.RefObject<HTMLDivElement | null>,hero:boolean}>) {
+  const {scrollYProgress} = useScroll({target, offset:['start end','end start']});
+  const y = useTransform(scrollYProgress, [0,1], ['-6%','6%']);
+  const {x,y:vertical,events} = usePointerPlane(1.6);
+  const rotateX = useTransform(vertical, n => -n);
   useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
-      setProgress(pct);
-    };
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    if (!hero) return;
+    const stage = target.current?.closest('section');
+    if (!stage) return;
+    const move = (event: PointerEvent) => events.onPointerMove(event);
+    stage.addEventListener('pointermove',move);
+    stage.addEventListener('pointerleave',events.onPointerLeave);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(raf);
+      stage.removeEventListener('pointermove',move);
+      stage.removeEventListener('pointerleave',events.onPointerLeave);
     };
-  }, []);
+  }, [hero,target,x,vertical]);
+  return <motion.div className="absolute inset-0" style={{y,scale:1.16,transformPerspective:1200,
+    rotateX:hero ? rotateX : 0, rotateY:hero ? x : 0}}>{children}</motion.div>;
+}
 
-  return (
-    <div
-      aria-hidden="true"
-      className="fixed top-0 left-0 right-0 z-50 h-[2px] bg-transparent pointer-events-none"
-    >
-      <div
-        className="h-full bg-[#C9A452] origin-left"
-        style={{ transform: `scaleX(${progress})`, willChange: 'transform' }}
-      />
-    </div>
-  );
-};
+export function RevealText({children, delay=0}: React.PropsWithChildren<{delay?:number}>) {
+  return <span className="line-mask"><span style={{animationDelay:delay+'ms'}}>{children}</span></span>;
+}
+
+export function Pill({id, gold=false}: {id:string; gold?:boolean}) {
+  return <motion.span aria-hidden layoutId={id} transition={spring}
+    className={'absolute inset-0 -z-10 rounded-full ' + (gold ? 'bg-[#C5A85C]' : 'bg-[#1A4331]')} />;
+}
+
+export function ScrollProgressBar() {
+  const {scrollYProgress} = useScroll();
+  const smooth = useSpring(scrollYProgress, { stiffness:380, damping:40 });
+  const reduced = useReducedMotion();
+  return <motion.div aria-hidden className="fixed inset-x-0 top-0 z-[80] h-[3px] origin-left bg-[#C5A85C] pointer-events-none"
+    style={{scaleX: reduced ? scrollYProgress : smooth}} />;
+}
 
 interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   fallbackTitle?: string;
@@ -258,7 +216,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
       <div
         role="img"
         aria-label={alt || fallbackTitle || 'SIMS College of Physiotherapy'}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0F3D24] to-[#0D3520] text-[#E8D49E] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#1A4331] to-[#1A4331] text-[#E8D49E] p-6 text-center ${className}`}
       >
         <img
           src={SIMS_CREST_LOGO}
@@ -292,6 +250,7 @@ export interface LightboxImage {
 }
 
 interface LightboxModalProps {
+  clinical?: boolean;
   images: LightboxImage[];
   activeIndex: number | null;
   onClose: () => void;
@@ -299,6 +258,7 @@ interface LightboxModalProps {
 }
 
 export const LightboxModal: React.FC<LightboxModalProps> = ({
+  clinical,
   images,
   activeIndex,
   onClose,
@@ -315,15 +275,40 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [activeIndex, images.length, onClose, onNavigate]);
 
+  const dialog = useRef<HTMLDivElement>(null);
+  const open = activeIndex !== null;
+  useEffect(() => {
+    if (!open || !clinical || !dialog.current) return;
+    const previous = document.activeElement;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialog.current.querySelector('button')?.focus({preventScroll:true});
+    return () => {
+      document.body.style.overflow = overflow;
+      if (previous instanceof HTMLElement) previous.focus({preventScroll:true});
+    };
+  }, [open, clinical]);
+
   if (activeIndex === null || !images[activeIndex]) return null;
   const current = images[activeIndex];
 
   return (
     <div
+      ref={dialog}
+      data-clinical={clinical || undefined}
+      onKeyDown={e => {
+        if (!clinical || e.key !== 'Tab') return;
+        const buttons = e.currentTarget.querySelectorAll('button');
+        const first = buttons[0], last = buttons[buttons.length - 1];
+        if (e.target === (e.shiftKey ? first : last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
+      }}
       role="dialog"
       aria-modal="true"
       aria-label="Campus photo gallery viewer"
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-[#091F13]/92 backdrop-blur-md p-4 sm:p-8"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1A4331]/92 backdrop-blur-md p-4 sm:p-8"
       onClick={onClose}
     >
       <div
@@ -338,17 +323,18 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close gallery"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#C9A452]/40 text-[#FAF8F3] hover:bg-[#C9A452] hover:text-[#0F3D24] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#C5A85C]/40 text-[#FAF9F5] hover:bg-[#C5A85C] hover:text-[#1A4331] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="relative w-full overflow-hidden rounded-2xl border border-[#C9A452]/30 bg-[#0D3520] shadow-2xl">
+        <div className="relative w-full overflow-hidden rounded-2xl border border-[#C5A85C]/30 bg-[#1A4331] shadow-2xl">
           <SafeImage
+            key={current.src}
             src={current.src}
             alt={current.caption}
-            className="w-full max-h-[72vh] object-contain mx-auto bg-[#071A10]"
+            className="w-full max-h-[72vh] object-contain mx-auto bg-[#1A4331]"
           />
 
           {images.length > 1 && (
@@ -357,7 +343,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 type="button"
                 aria-label="Previous photo"
                 onClick={() => onNavigate((activeIndex - 1 + images.length) % images.length)}
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0F3D24]/85 border border-[#C9A452]/40 text-[#FAF8F3] flex items-center justify-center hover:bg-[#C9A452] hover:text-[#0F3D24] transition-colors cursor-pointer"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#1A4331]/85 border border-[#C5A85C]/40 text-[#FAF9F5] flex items-center justify-center hover:bg-[#C5A85C] hover:text-[#1A4331] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -365,7 +351,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 type="button"
                 aria-label="Next photo"
                 onClick={() => onNavigate((activeIndex + 1) % images.length)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#0F3D24]/85 border border-[#C9A452]/40 text-[#FAF8F3] flex items-center justify-center hover:bg-[#C9A452] hover:text-[#0F3D24] transition-colors cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#1A4331]/85 border border-[#C5A85C]/40 text-[#FAF9F5] flex items-center justify-center hover:bg-[#C5A85C] hover:text-[#1A4331] transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -373,7 +359,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           )}
         </div>
 
-        <p className="mt-4 text-center text-sm sm:text-base text-[#FAF8F3] font-medium max-w-2xl">
+        <p className="mt-4 text-center text-sm sm:text-base text-[#FAF9F5] font-medium max-w-2xl">
           {current.caption}
         </p>
       </div>

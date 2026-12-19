@@ -1,0 +1,37 @@
+.alumni-panel {
+  background: radial-gradient(ellipse at 72% 63%, rgb(197 168 92 / .12), transparent 45%),
+    radial-gradient(circle at 0 0, rgb(197 168 92 / .15), transparent 34%),
+    linear-gradient(135deg,#1A4331,#143325);
+  outline: 1px solid rgb(197 168 92 / .42);
+  outline-offset: -6px;
+}
+.marquee.hospital-track {
+  --gap: 10px;
+  --duration: 36s;
+  padding-block: 16px 20px;
+  mask-image: linear-gradient(to right,transparent,white 10%,white 90%,transparent);
+}
+.hub-map { container-type: inline-size; }
+.hub-light { filter: drop-shadow(0 0 7px #C5A85C) drop-shadow(0 0 3px #C5A85C); }
+.hub-ring {
+  fill: none;
+  stroke: #C5A85C;
+  stroke-width: 1.6;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hub-tags { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:10px; }
+.hub-tags button { min-height:40px; font-size:11px; }
+@container (min-width: 510px) {
+  .hub-tags { display:contents; }
+  .hub-tags button { position:absolute; min-height:clamp(24px,4.3cqw,32px); font-size:clamp(10px,1.65cqw,12px); }
+}
+@keyframes hub-ping { from { transform:scale(.75); opacity:1 } to { transform:scale(2); opacity:0 } }
+@keyframes hub-stream { to { stroke-dashoffset:-36 } }
+@media (prefers-reduced-motion:no-preference) {
+  .hub-ring { animation:hub-ping 2.8s ease-out infinite; }
+  .hub-flow { animation:hub-stream 1.2s linear infinite; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .marquee.hospital-track { mask-image:none; }
+}

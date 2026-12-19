@@ -1,5 +1,9 @@
+import { LeadershipGallery } from './LeadershipGallery';
+import { motion } from 'framer-motion';
+import { Pill } from './MotionPrimitives';
 import React, { useState } from 'react';
 import { EligibilityChecker } from './InstitutionDetails';
+import { Marquee } from './Marquee';
 import { AlumniVoices } from './AlumniVoices';
 import {
   ArrowUpRight,
@@ -14,7 +18,6 @@ import {
   APPROVALS,
   CONTACT_INFO,
   FAQS,
-  LEADERSHIP_TEAM,
   NEWS_EVENTS,
   NewsItem,
   PageId,
@@ -88,128 +91,57 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
   return (
     <>
       {/* SECTION 7: APPROVALS MARQUEE, SISTER INSTITUTIONS & LEADERSHIP */}
-      <section className="py-20 sm:py-28 bg-[#FAF8F3] overflow-hidden">
+      <section className="py-20 sm:py-28 bg-[#FAF9F5] overflow-hidden">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0F3D24]/70 mb-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1A4331]/70 mb-3">
                 Statutory Approvals & Affiliations
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A4331]">
                 Recognized by National & State Health Authorities
               </h2>
             </div>
           </Reveal>
         </div>
 
-        {/* Dual-track GPU Marquee of all 9 Official Logos */}
-        <div aria-label="SIMS accreditations and academic partners" className="marquee-container relative py-4 border-y border-[#0F3D24]/10 bg-white/70">
-          <div className="animate-marquee flex items-center gap-6 px-3">
-            {[...APPROVALS, ...APPROVALS].map((ap, i) => (
-              <div
-                key={`${ap.shortName}-${i}`}
-                aria-hidden={i >= APPROVALS.length}
-                className="flex items-center gap-4 px-5 py-3.5 rounded-xl bg-[#FAF8F3] border border-[#0F3D24]/12 shrink-0 min-w-[240px]"
-              >
-                <div className="w-12 h-12 rounded-lg bg-white p-1 border border-[#0F3D24]/10 flex items-center justify-center shrink-0">
-                  <SafeImage
-                    src={ap.logo}
-                    alt={ap.name}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-[#0F3D24]">{ap.shortName}</p>
-                  <p className="text-[11px] text-[#43564B] max-w-[160px] truncate">{ap.name}</p>
-                </div>
+        <Marquee continuous label="SIMS accreditations and academic partners" className="approval-marquee relative py-4 border-y border-[#1A4331]/10 bg-white/70">
+          {APPROVALS.map((ap) => (
+            <div
+              key={ap.shortName}
+              className="flex items-center gap-3 px-4 py-4 rounded-xl bg-[#FAF9F5] border border-[#1A4331]/12 w-[min(296px,88vw)]"
+            >
+              <div className="w-12 h-12 rounded-lg bg-white p-1 border border-[#1A4331]/10 flex items-center justify-center shrink-0">
+                <SafeImage
+                  src={ap.logo}
+                  alt={ap.name}
+                  className="w-full h-full object-contain"
+                />
               </div>
-            ))}
-          </div>
-        </div>
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-[#1A4331]">{ap.shortName}</p>
+                <p className="mt-0.5 text-xs leading-4 text-[#3D4440] whitespace-normal [overflow-wrap:anywhere]">{ap.name}</p>
+              </div>
+            </div>
+          ))}
+        </Marquee>
 
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 mt-20 space-y-20">
-          {/* Leadership & Graduation Stage */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <Reveal className="lg:col-span-6 space-y-6">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0F3D24]/70 mb-2">
-                  Academic & Institutional Leadership
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
-                  Guided by Seasoned Clinical & Educational Leaders
-                </h2>
-              </div>
-
-              <div className="space-y-4">
-                {LEADERSHIP_TEAM.map((leader) => (
-                  <div
-                    key={leader.name}
-                    className="p-5 rounded-2xl bg-white border border-[#0F3D24]/12"
-                  >
-                    <p className="text-xs font-semibold text-[#9A7A2F]">{leader.role}</p>
-                    <h3 className="font-serif text-2xl font-semibold text-[#0F3D24] mt-0.5">
-                      {leader.name}
-                    </h3>
-                    <p className="text-sm text-[#14251C]/80 mt-2 leading-relaxed">
-                      {leader.note}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-
-            <Reveal delay={100} className="lg:col-span-6">
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenLightbox(
-                    [
-                      {
-                        src: '/assets/sims/physio/331fbc39108e340e802752f10aa3cf81.jpeg',
-                        caption: 'Graduation Day 2026 — Leadership & Faculty Dignitaries at SIMS Institutions',
-                      },
-                    ],
-                    0
-                  )
-                }
-                className="group relative w-full rounded-2xl overflow-hidden border border-[#0F3D24]/15 bg-[#0F3D24] text-left cursor-pointer aspect-[4/3]"
-              >
-                <SafeImage
-                  src="/assets/sims/physio/331fbc39108e340e802752f10aa3cf81.jpeg"
-                  alt="Graduation Day 2026 Leadership and Faculty"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D3520]/90 via-transparent to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#E8D49E]">
-                      Convocation & Faculty Assembly
-                    </p>
-                    <p className="font-serif text-2xl font-semibold text-[#FAF8F3]">
-                      Graduation Day — 2026
-                    </p>
-                  </div>
-                  <span className="w-9 h-9 rounded-full bg-[#FAF8F3]/90 text-[#0F3D24] flex items-center justify-center shrink-0">
-                    <Maximize2 className="w-4 h-4" />
-                  </span>
-                </div>
-              </button>
-            </Reveal>
-          </div>
+          <LeadershipGallery onOpenLightbox={onOpenLightbox} />
 
           {/* SIMS Group of Institutions Directory */}
           <div>
             <Reveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0F3D24]/70 mb-2">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1A4331]/70 mb-2">
                     SIMS Group of Institutions · Since 1978
                   </p>
-                  <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
+                  <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A4331]">
                     Our Multidisciplinary Institutions
                   </h2>
                 </div>
-                <p className="text-sm text-[#43564B] max-w-md">
+                <p className="text-sm text-[#3D4440] max-w-md">
                   Eight specialized colleges cultivating excellence across Physiotherapy, Pharmacy, Nursing, Life Sciences, and Education.
                 </p>
               </div>
@@ -231,10 +163,10 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                       </span>
                       <ArrowUpRight className="color-card-arrow h-5 w-5" />
                     </div>
-                    <h3 className="font-serif text-xl font-semibold text-[#0F3D24] mt-3 group-hover:text-[#0D3520]">
+                    <h3 className="font-serif text-xl font-semibold text-[#1A4331] mt-3 group-hover:text-[#1A4331]">
                       {inst.name}
                     </h3>
-                    <p className="text-xs text-[#43564B] mt-1.5">{inst.focus}</p>
+                    <p className="text-xs text-[#3D4440] mt-1.5">{inst.focus}</p>
                   </a>
                 </Reveal>
               ))}
@@ -246,7 +178,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
       {/* SECTION 8: ADMISSIONS CRITERIA & INTERACTIVE ELIGIBILITY ESTIMATOR */}
       <section
         id="admissions"
-        className="py-20 sm:py-28 bg-gradient-to-br from-[#0F3D24] via-[#0D3520] to-[#3D281C] text-[#FAF8F3]"
+        className="py-20 sm:py-28 bg-gradient-to-br from-[#1A4331] via-[#1A4331] to-[#1A4331] text-[#FAF9F5]"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -255,17 +187,17 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E8D49E] mb-3">
                   Admission Criteria · Dr. NTR University of Health Sciences
                 </p>
-                <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#FAF8F3] leading-tight">
+                <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#FAF9F5] leading-tight">
                   Admissions & Eligibility Criteria
                 </h2>
-                <p className="mt-4 text-base text-[#FAF8F3]/80 leading-relaxed">
+                <p className="mt-4 text-base text-[#FAF9F5]/80 leading-relaxed">
                   SIMS College of Physiotherapy follows the admission and eligibility norms prescribed by Dr. NTR University of Health Sciences (Dr. NTRUHS).
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('admissions')}
-                className="self-start inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#C9A452] text-[#0F3D24] text-xs font-semibold hover:bg-[#E8D49E] transition-colors cursor-pointer whitespace-nowrap"
+                className="self-start inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#C5A85C] text-[#1A4331] text-xs font-semibold hover:bg-[#E8D49E] transition-colors cursor-pointer whitespace-nowrap"
               >
                 Full Admissions Page
                 <ArrowUpRight className="w-4 h-4" />
@@ -277,32 +209,32 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
             {/* Official Criteria Cards */}
             <div className="lg:col-span-7 space-y-6">
               <Reveal>
-                <div className="rounded-2xl bg-[#082415]/75 border border-[#C9A452]/25 p-6 sm:p-8">
+                <div className="rounded-2xl bg-[#1A4331]/75 border border-[#C5A85C]/25 p-6 sm:p-8">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#FAF8F3]">
+                    <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#FAF9F5]">
                       BPT Admission Eligibility
                     </h3>
                     <span className="text-xs font-semibold text-[#E8D49E] tabular-nums">
                       10+2 · Bi.PC
                     </span>
                   </div>
-                  <p className="text-sm text-[#FAF8F3]/85 leading-relaxed">
+                  <p className="text-sm text-[#FAF9F5]/85 leading-relaxed">
                     BPT requires 10+2 with Bi.PC. The program includes 4 years of academic study and 1 year of clinical internship.
                   </p>
                 </div>
               </Reveal>
 
               <Reveal delay={90}>
-                <div className="rounded-2xl bg-[#082415]/75 border border-[#C9A452]/25 p-6 sm:p-8">
+                <div className="rounded-2xl bg-[#1A4331]/75 border border-[#C5A85C]/25 p-6 sm:p-8">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#FAF8F3]">
+                    <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#FAF9F5]">
                       MPT Admission Eligibility
                     </h3>
                     <span className="text-xs font-semibold text-[#E8D49E] tabular-nums">
                       BPT Degree · 55% Minimum
                     </span>
                   </div>
-                  <p className="text-sm text-[#FAF8F3]/85 leading-relaxed">
+                  <p className="text-sm text-[#FAF9F5]/85 leading-relaxed">
                     MPT is a 2-year program. Applicants must hold a BPT degree with a minimum of 55%.
                   </p>
                 </div>
@@ -315,15 +247,15 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
       </section>
 
       {/* SECTION 9: LATEST NEWS, EVENTS & COMMUNITY OUTREACH */}
-      <section id="news" className="py-20 sm:py-28 bg-[#FAF8F3]">
+      <section id="news" className="py-20 sm:py-28 bg-[#FAF9F5]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0F3D24]/70 mb-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1A4331]/70 mb-2">
                   Campus Chronicles & NSS Outreach (2,500+ Beneficiaries)
                 </p>
-                <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#0F3D24]">
+                <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#1A4331]">
                   News, Events & Community Camps
                 </h2>
               </div>
@@ -339,8 +271,8 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                         onClick={() => setNewsFilter(cat)}
                         className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                           active
-                            ? 'bg-[#0F3D24] text-[#FAF8F3]'
-                            : 'bg-[#EFEBE0] text-[#14251C]/80 hover:bg-[#E4DEC9]'
+                            ? 'bg-[#1A4331] text-[#FAF9F5]'
+                            : 'bg-[#EFEBE0] text-[#3D4440]/80 hover:bg-[#E6E2D6]'
                         }`}
                       >
                         {cat}
@@ -351,7 +283,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('news')}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C9A452] text-[#0F3D24] text-xs font-semibold hover:bg-[#E8D49E] transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#C5A85C] text-[#1A4331] text-xs font-semibold hover:bg-[#E8D49E] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   View All 83 Events
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -359,7 +291,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('outreach')}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#0F3D24]/25 text-[#0F3D24] text-xs font-semibold hover:bg-[#0F3D24] hover:text-[#FAF8F3] transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#1A4331]/25 text-[#1A4331] text-xs font-semibold hover:bg-[#1A4331] hover:text-[#FAF9F5] transition-colors whitespace-nowrap cursor-pointer"
                 >
                   21 Outreach Programs
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -371,11 +303,11 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredNews.map((item, idx) => (
               <Reveal key={item.id} delay={(idx % 3) * 70}>
-                <TiltCard className="h-full rounded-2xl bg-white border border-[#0F3D24]/12 overflow-hidden flex flex-col">
+                <TiltCard className="h-full rounded-2xl bg-white border border-[#1A4331]/12 overflow-hidden flex flex-col">
                   <button
                     type="button"
                     onClick={() => handleOpenNewsGallery(item)}
-                    className="group relative aspect-[16/10] w-full overflow-hidden bg-[#0D3520] text-left cursor-pointer"
+                    className="group relative aspect-[16/10] w-full overflow-hidden bg-[#1A4331] text-left cursor-pointer"
                   >
                     <SafeImage
                       src={item.image}
@@ -383,22 +315,22 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
-                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FAF8F3]/90 text-[#0F3D24] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FAF9F5]/90 text-[#1A4331] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                       <Maximize2 className="w-4 h-4" />
                     </span>
                   </button>
 
                   <div className="p-6 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-2 text-xs text-[#43564B] mb-2">
-                        <span className="font-medium text-[#9A7A2F]">{item.category}</span>
+                      <div className="flex items-center gap-2 text-xs text-[#3D4440] mb-2">
+                        <span className="font-medium text-[#1A4331]">{item.category}</span>
                         <span aria-hidden="true">·</span>
                         <span className="tabular-nums">{item.dateLabel}</span>
                       </div>
-                      <h3 className="font-serif text-2xl font-semibold text-[#0F3D24] leading-snug">
+                      <h3 className="font-serif text-2xl font-semibold text-[#1A4331] leading-snug">
                         {item.title}
                       </h3>
-                      <p className="mt-2.5 text-sm text-[#14251C]/80 leading-relaxed">
+                      <p className="mt-2.5 text-sm text-[#3D4440]/80 leading-relaxed">
                         {item.summary}
                       </p>
                     </div>
@@ -406,7 +338,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                     <button
                       type="button"
                       onClick={() => handleOpenNewsGallery(item)}
-                      className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F3D24] hover:text-[#9A7A2F] transition-colors cursor-pointer self-start"
+                      className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A4331] hover:text-[#1A4331] transition-colors cursor-pointer self-start"
                     >
                       View Event Photos
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -420,16 +352,16 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
       </section>
 
       {/* SECTION 10: TESTIMONIALS & FAQS */}
-      <section className="py-20 sm:py-28 bg-[#F3EFE6] border-y border-[#0F3D24]/10">
+      <section className="py-20 sm:py-28 bg-[#FAF9F5] border-y border-[#1A4331]/10">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
           {/* Student Testimonials */}
           <div>
             <Reveal>
               <div className="text-center max-w-2xl mx-auto mb-12">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0F3D24]/70 mb-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1A4331]/70 mb-2">
                   Students from 20+ Indian States
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A4331]">
                   Student & Alumni Voices
                 </h2>
               </div>
@@ -440,7 +372,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('alumni')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#0F3D24]/25 text-xs font-semibold text-[#0F3D24] hover:bg-[#0F3D24] hover:text-[#FAF8F3] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#1A4331]/25 text-xs font-semibold text-[#1A4331] hover:bg-[#1A4331] hover:text-[#FAF9F5] transition-colors cursor-pointer"
               >
                 Explore Alumni Network & Connect
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -452,41 +384,41 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
           <div className="max-w-3xl mx-auto">
             <Reveal>
               <div className="text-center mb-10">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0F3D24]/70 mb-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1A4331]/70 mb-2">
                   Common Questions
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A4331]">
                   Frequently Asked Questions
                 </h2>
               </div>
             </Reveal>
 
-            <div className="divide-y divide-[#0F3D24]/12 rounded-2xl bg-[#FAF8F3] border border-[#0F3D24]/12 overflow-hidden">
+            <div className="divide-y divide-[#1A4331]/12 rounded-2xl bg-[#FAF9F5] border border-[#1A4331]/12 overflow-hidden">
               {FAQS.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
-                  <div key={faq.question}>
+                  <motion.div layout="position" transition={{type:"spring",stiffness:340,damping:32}} key={faq.question}>
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-[#0F3D24]/[0.03] transition-colors cursor-pointer"
+                      className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-[#1A4331]/[0.03] transition-colors cursor-pointer"
                     >
-                      <span className="font-serif text-xl font-semibold text-[#0F3D24]">
+                      <span className="font-serif text-xl font-semibold text-[#1A4331]">
                         {faq.question}
                       </span>
                       <ChevronDown
-                        className={`w-5 h-5 text-[#0F3D24] shrink-0 transition-transform duration-200 ${
+                        className={`w-5 h-5 text-[#1A4331] shrink-0 transition-transform duration-200 ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-6 pb-5 text-sm text-[#14251C]/85 leading-relaxed">
+                      <div className="answer px-6 pb-5 text-sm text-[#3D4440]/85 leading-relaxed">
                         {faq.answer}
                       </div>
                     )}
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
@@ -495,48 +427,48 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
       </section>
 
       {/* SECTION 11: CONTACT & LOCATION */}
-      <section id="contact" className="py-20 sm:py-28 bg-[#FAF8F3]">
+      <section id="contact" className="py-20 sm:py-28 bg-[#FAF9F5]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <Reveal className="lg:col-span-5 space-y-6">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0F3D24]/70 mb-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1A4331]/70 mb-2">
                   Visit or Write to Us
                 </p>
-                <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#0F3D24]">
+                <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#1A4331]">
                   Contact Campus
                 </h2>
-                <p className="mt-3 text-sm sm:text-base text-[#14251C]/80 leading-relaxed">
+                <p className="mt-3 text-sm sm:text-base text-[#3D4440]/80 leading-relaxed">
                   Reach our admissions office, clinical OPD desk, or administrative secretariat on the Guntur–Vijayawada Highway.
                 </p>
               </div>
 
               <div className="space-y-4 pt-2">
-                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-gradient-to-br from-[#3D281C] to-[#362317] border border-[#C9A452]/35">
+                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-gradient-to-br from-[#1A4331] to-[#1A4331] border border-[#C5A85C]/35">
                   <MapPin className="w-5 h-5 text-[#E8D49E] mt-0.5 shrink-0" />
                   <div>
                     <p className="text-xs font-semibold text-[#E8D49E]">Campus Address</p>
-                    <p className="text-sm text-[#FAF8F3] mt-0.5 leading-relaxed">
+                    <p className="text-sm text-[#FAF9F5] mt-0.5 leading-relaxed">
                       {CONTACT_INFO.address}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-gradient-to-br from-[#0F3D24] to-[#0D3520] border border-[#C9A452]/35">
+                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-gradient-to-br from-[#1A4331] to-[#1A4331] border border-[#C5A85C]/35">
                   <Phone className="w-5 h-5 text-[#E8D49E] mt-0.5 shrink-0" />
                   <div>
                     <p className="text-xs font-semibold text-[#E8D49E]">Telephone & Admissions</p>
-                    <p className="text-sm text-[#FAF8F3] mt-0.5 tabular-nums">
+                    <p className="text-sm text-[#FAF9F5] mt-0.5 tabular-nums">
                       {CONTACT_INFO.phones.join(' · ')}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-[#0F3D24]/12">
-                  <Mail className="w-5 h-5 text-[#0F3D24] mt-0.5 shrink-0" />
+                <div className="flex items-start gap-3.5 p-4 rounded-xl bg-white border border-[#1A4331]/12">
+                  <Mail className="w-5 h-5 text-[#1A4331] mt-0.5 shrink-0" />
                   <div>
-                    <p className="text-xs font-semibold text-[#9A7A2F]">Official Email</p>
-                    <p className="text-sm text-[#14251C] mt-0.5">
+                    <p className="text-xs font-semibold text-[#1A4331]">Official Email</p>
+                    <p className="text-sm text-[#3D4440] mt-0.5">
                       {CONTACT_INFO.emails.join(' · ')}
                     </p>
                   </div>
@@ -545,7 +477,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#0F3D24] hover:text-[#9A7A2F] cursor-pointer pt-1"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#1A4331] hover:text-[#1A4331] cursor-pointer pt-1"
                 >
                   Open Interactive Campus Map & Location Page
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -554,18 +486,18 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
             </Reveal>
 
             <Reveal delay={100} className="lg:col-span-7">
-              <div className="rounded-2xl bg-white border border-[#0F3D24]/12 p-6 sm:p-9">
-                <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#0F3D24] mb-6">
+              <div className="rounded-2xl bg-white border border-[#1A4331]/12 p-6 sm:p-9">
+                <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1A4331] mb-6">
                   Send Us A Message
                 </h3>
 
                 {cSent ? (
                   <div className="py-10 text-center space-y-3">
-                    <CheckCircle2 className="w-12 h-12 text-[#0F3D24] mx-auto" />
-                    <h4 className="font-serif text-2xl font-semibold text-[#0F3D24]">
+                    <CheckCircle2 className="w-12 h-12 text-[#1A4331] mx-auto" />
+                    <h4 className="font-serif text-2xl font-semibold text-[#1A4331]">
                       Message Sent Successfully
                     </h4>
-                    <p className="text-sm text-[#43564B] max-w-md mx-auto">
+                    <p className="text-sm text-[#3D4440] max-w-md mx-auto">
                       Thank you, {cFirst} {cLast}. Our campus desk will reply to {cEmail} shortly.
                     </p>
                     <button
@@ -578,7 +510,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                         setCPhone('');
                         setCMsg('');
                       }}
-                      className="mt-3 px-5 py-2.5 rounded-lg bg-[#0F3D24] text-[#FAF8F3] text-xs font-semibold cursor-pointer"
+                      className="mt-3 px-5 py-2.5 rounded-lg bg-[#1A4331] text-[#FAF9F5] text-xs font-semibold cursor-pointer"
                     >
                       Send Another Message
                     </button>
@@ -588,14 +520,14 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                     {cError && (
                       <div
                         role="alert"
-                        className="px-4 py-2.5 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs font-medium"
+                        className="px-4 py-2.5 rounded-lg bg-[#FAF9F5] border border-[#C5A85C] text-[#1A4331] text-xs font-medium"
                       >
                         {cError}
                       </div>
                     )}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="c-first" className="block text-xs font-semibold text-[#14251C] mb-1.5">
+                        <label htmlFor="c-first" className="block text-xs font-semibold text-[#3D4440] mb-1.5">
                           First Name *
                         </label>
                         <input
@@ -604,11 +536,11 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                           value={cFirst}
                           onChange={(e) => setCFirst(e.target.value)}
                           placeholder="First name"
-                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF8F3] border border-[#0F3D24]/20 text-sm focus:border-[#0F3D24] focus:outline-none"
+                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F5] border border-[#1A4331]/20 text-sm focus:border-[#1A4331] focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label htmlFor="c-last" className="block text-xs font-semibold text-[#14251C] mb-1.5">
+                        <label htmlFor="c-last" className="block text-xs font-semibold text-[#3D4440] mb-1.5">
                           Last Name *
                         </label>
                         <input
@@ -617,14 +549,14 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                           value={cLast}
                           onChange={(e) => setCLast(e.target.value)}
                           placeholder="Last name"
-                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF8F3] border border-[#0F3D24]/20 text-sm focus:border-[#0F3D24] focus:outline-none"
+                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F5] border border-[#1A4331]/20 text-sm focus:border-[#1A4331] focus:outline-none"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="c-email" className="block text-xs font-semibold text-[#14251C] mb-1.5">
+                        <label htmlFor="c-email" className="block text-xs font-semibold text-[#3D4440] mb-1.5">
                           Email *
                         </label>
                         <input
@@ -633,11 +565,11 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                           value={cEmail}
                           onChange={(e) => setCEmail(e.target.value)}
                           placeholder="you@example.com"
-                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF8F3] border border-[#0F3D24]/20 text-sm focus:border-[#0F3D24] focus:outline-none"
+                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F5] border border-[#1A4331]/20 text-sm focus:border-[#1A4331] focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label htmlFor="c-phone" className="block text-xs font-semibold text-[#14251C] mb-1.5">
+                        <label htmlFor="c-phone" className="block text-xs font-semibold text-[#3D4440] mb-1.5">
                           Phone Number *
                         </label>
                         <input
@@ -646,13 +578,13 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                           value={cPhone}
                           onChange={(e) => setCPhone(e.target.value)}
                           placeholder="+91 95814 64444"
-                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF8F3] border border-[#0F3D24]/20 text-sm focus:border-[#0F3D24] focus:outline-none"
+                          className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F5] border border-[#1A4331]/20 text-sm focus:border-[#1A4331] focus:outline-none"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label htmlFor="c-msg" className="block text-xs font-semibold text-[#14251C] mb-1.5">
+                      <label htmlFor="c-msg" className="block text-xs font-semibold text-[#3D4440] mb-1.5">
                         Message *
                       </label>
                       <textarea
@@ -661,13 +593,13 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                         value={cMsg}
                         onChange={(e) => setCMsg(e.target.value)}
                         placeholder="How can our faculty or admissions office assist you?"
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF8F3] border border-[#0F3D24]/20 text-sm focus:border-[#0F3D24] focus:outline-none resize-none"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F5] border border-[#1A4331]/20 text-sm focus:border-[#1A4331] focus:outline-none resize-none"
                       />
                     </div>
 
                     <button
                       type="submit"
-                      className="px-6 py-3 rounded-lg bg-[#0F3D24] text-[#FAF8F3] text-sm font-semibold hover:bg-[#0D3520] transition-colors cursor-pointer"
+                      className="px-6 py-3 rounded-lg bg-[#1A4331] text-[#FAF9F5] text-sm font-semibold hover:bg-[#1A4331] transition-colors cursor-pointer"
                     >
                       Send Message
                     </button>
@@ -687,33 +619,33 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
    ============================================================================ */
 export const SiteFooter: React.FC = () => {
   return (
-    <footer className="bg-gradient-to-br from-[#3D281C] via-[#492F20] to-[#291A12] text-[#FAF8F3] border-t border-[#C9A452]/35">
+    <footer className="bg-gradient-to-br from-[#1A4331] via-[#1A4331] to-[#1A4331] text-[#FAF9F5] border-t border-[#C5A85C]/35">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-7 space-y-4">
             <div className="flex items-center gap-3.5">
-              <span className="w-12 h-12 rounded-xl bg-white p-1 border border-[#C9A452]/50 shrink-0">
+              <span className="w-12 h-12 rounded-xl bg-white p-1 border border-[#C5A85C]/50 shrink-0">
                 <SafeImage src={SIMS_CREST_LOGO} alt="SIMS Group of Institutions Crest" className="w-full h-full object-contain" />
               </span>
               <div>
-                <p className="font-serif text-2xl font-semibold text-[#FAF8F3]">SIMS College of Physiotherapy</p>
+                <p className="font-serif text-2xl font-semibold text-[#FAF9F5]">SIMS College of Physiotherapy</p>
                 <p className="text-xs text-[#E8D49E]">First Physiotherapy College in Andhra Pradesh · Est. 1996</p>
               </div>
             </div>
-            <p className="text-sm text-[#FAF8F3]/75 leading-relaxed max-w-md">{CONTACT_INFO.address}</p>
+            <p className="text-sm text-[#FAF9F5]/75 leading-relaxed max-w-md">{CONTACT_INFO.address}</p>
           </div>
 
           <div className="md:col-span-5 space-y-2.5 text-sm">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8D49E] mb-3">Contact & Desk</p>
-            <p className="text-[#FAF8F3]/85 tabular-nums">Mobile: {CONTACT_INFO.phones[0]}</p>
-            <p className="text-[#FAF8F3]/85 tabular-nums">Mobile: {CONTACT_INFO.phones[1]}</p>
-            <p className="text-[#FAF8F3]/85 tabular-nums">Mobile: {CONTACT_INFO.phones[2]}</p>
-            <p className="text-[#FAF8F3]/85">{CONTACT_INFO.emails[0]}</p>
-            <p className="text-[#FAF8F3]/85">{CONTACT_INFO.emails[1]}</p>
+            <p className="text-[#FAF9F5]/85 tabular-nums">Mobile: {CONTACT_INFO.phones[0]}</p>
+            <p className="text-[#FAF9F5]/85 tabular-nums">Mobile: {CONTACT_INFO.phones[1]}</p>
+            <p className="text-[#FAF9F5]/85 tabular-nums">Mobile: {CONTACT_INFO.phones[2]}</p>
+            <p className="text-[#FAF9F5]/85">{CONTACT_INFO.emails[0]}</p>
+            <p className="text-[#FAF9F5]/85">{CONTACT_INFO.emails[1]}</p>
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[#C9A452]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E8D49E]/80">
+        <div className="mt-12 pt-6 border-t border-[#C5A85C]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E8D49E]/80">
           <p>© 2026 SIMS College of Physiotherapy · SIMS Group of Institutions. All Rights Reserved.</p>
           <p>Affiliated to Dr. NTR University of Health Sciences, Andhra Pradesh</p>
         </div>

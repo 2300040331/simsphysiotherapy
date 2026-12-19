@@ -1,3 +1,6 @@
+import { FounderMessage } from './FounderMessage';
+import { motion } from 'framer-motion';
+import { Pill } from './MotionPrimitives';
 import React, { useState } from 'react';
 import { EligibilityChecker, EmergingSpecialties, ClinicalFacilities } from './InstitutionDetails';
 import {
@@ -17,7 +20,6 @@ import {
   DISTINCTION_RECORDS,
   FACILITIES,
   FAQS,
-  FOUNDER_DATA,
   LEADERSHIP_TEAM,
   MOUS,
   NIRF_DISCLOSURES,
@@ -56,10 +58,10 @@ export const AboutPage: React.FC<SharedPageProps> = ({
       />
 
       {/* Interactive Narrative + All Four Pillars */}
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-16 sm:py-24 bg-[#FAF9F5]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           {/* Interactive Focus View */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <Reveal delay={70} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5">
               <button
                 type="button"
@@ -72,26 +74,26 @@ export const AboutPage: React.FC<SharedPageProps> = ({
                     ABOUT_TABS.findIndex((t) => t.id === currentTab.id)
                   )
                 }
-                className="group relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-[#0F3D24]/15 bg-[#0D3520] text-left cursor-pointer"
+                className="group relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-[#1A4331]/15 bg-[#1A4331] text-left cursor-pointer"
               >
                 <SafeImage
                   src={currentTab.image}
                   alt={currentTab.heading}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D3520]/80 via-transparent to-transparent" />
-                <span className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FAF8F3]/90 text-[#0F3D24] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1A4331]/80 via-transparent to-transparent" />
+                <span className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FAF9F5]/90 text-[#1A4331] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <Maximize2 className="w-4 h-4" />
                 </span>
                 <div className="absolute bottom-4 left-4 right-4">
                   <p className="text-xs font-semibold text-[#E8D49E]">{currentTab.index} · {currentTab.title}</p>
-                  <p className="font-serif text-xl font-semibold text-[#FAF8F3] mt-0.5">{currentTab.heading}</p>
+                  <p className="font-serif text-xl font-semibold text-[#FAF9F5] mt-0.5">{currentTab.heading}</p>
                 </div>
               </button>
             </div>
 
             <div className="lg:col-span-7 space-y-6">
-              <div className="flex flex-wrap gap-2 border-b border-[#0F3D24]/12 pb-3">
+              <div className="flex flex-wrap gap-2 border-b border-[#1A4331]/12 pb-3">
                 {ABOUT_TABS.map((tab) => {
                   const active = tab.id === activeTab;
                   return (
@@ -99,12 +101,8 @@ export const AboutPage: React.FC<SharedPageProps> = ({
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(tab.id)}
-                      className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                        active
-                          ? 'bg-[#0F3D24] text-[#FAF8F3]'
-                          : 'bg-[#F1EDE3] text-[#14251C]/80 hover:bg-[#E5DFCF]'
-                      }`}
-                    >
+                      aria-pressed={active} className={`switch-pill relative isolate rounded-full px-4 py-3 text-xs sm:text-sm font-semibold ${active ? "text-white" : "bg-[#F1EDE3] text-[#1A4331]"}`}>
+                      {active && <Pill id="tab" />}
                       {tab.index}. {tab.title}
                     </button>
                   );
@@ -112,141 +110,108 @@ export const AboutPage: React.FC<SharedPageProps> = ({
               </div>
 
               <div className="space-y-4">
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A4331]">
                   {currentTab.heading}
                 </h2>
                 {currentTab.paragraphs.map((p) => (
-                  <p key={p.slice(0, 28)} className="text-base text-[#14251C]/85 leading-relaxed max-w-prose">
+                  <p key={p.slice(0, 28)} className="text-base text-[#3D4440]/85 leading-relaxed max-w-prose">
                     {p}
                   </p>
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Complete 4-Chapter Editorial Breakdown */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 border-t border-[#0F3D24]/12">
+          <Reveal delay={70} className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 border-t border-[#1A4331]/12">
             {ABOUT_TABS.map((tab) => (
               <div
                 key={tab.id}
-                className="rounded-2xl bg-white border border-[#0F3D24]/12 p-7 space-y-3"
+                className="rounded-2xl bg-white border border-[#1A4331]/12 p-7 space-y-3"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A7A2F]">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1A4331]">
                   {tab.index} · {tab.title}
                 </p>
-                <h3 className="font-serif text-2xl font-semibold text-[#0F3D24]">
+                <h3 className="font-serif text-2xl font-semibold text-[#1A4331]">
                   {tab.heading}
                 </h3>
                 {tab.paragraphs.map((p) => (
-                  <p key={p.slice(0, 24)} className="text-sm text-[#14251C]/80 leading-relaxed">
+                  <p key={p.slice(0, 24)} className="text-sm text-[#3D4440]/80 leading-relaxed">
                     {p}
                   </p>
                 ))}
               </div>
             ))}
-          </div>
+          </Reveal>
 
           {/* Quality Policy & Objectives */}
-          <div className="rounded-2xl bg-[#0F3D24] text-[#FAF8F3] p-8 sm:p-10 border border-[#C9A452]/30">
+          <Reveal delay={70} className="rounded-2xl bg-[#1A4331] text-[#FAF9F5] p-8 sm:p-10 border border-[#C5A85C]/30">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-5 space-y-3">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E8D49E]">
                   {QUALITY_POLICY.isoNote}
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF8F3]">
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF9F5]">
                   {QUALITY_POLICY.title}
                 </h2>
-                <p className="text-sm text-[#FAF8F3]/80 leading-relaxed">
+                <p className="text-sm text-[#FAF9F5]/80 leading-relaxed">
                   SIMS College of Physiotherapy integrates statutory compliance, evidence-based clinical teaching, and community service into every academic year.
                 </p>
               </div>
               <ul className="lg:col-span-7 space-y-3">
                 {QUALITY_POLICY.objectives.map((obj) => (
-                  <li key={obj} className="flex items-start gap-3 text-sm text-[#FAF8F3]/90 leading-relaxed">
-                    <Check className="w-4 h-4 text-[#C9A452] mt-1 shrink-0" />
+                  <li key={obj} className="flex items-start gap-3 text-sm text-[#FAF9F5]/90 leading-relaxed">
+                    <Check className="w-4 h-4 text-[#C5A85C] mt-1 shrink-0" />
                     <span>{obj}</span>
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Founder Message */}
-      <section className="py-16 sm:py-24 bg-[#3D281C] text-[#FAF8F3] border-y border-[#C9A452]/25">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-4 flex flex-col items-center lg:items-start text-center lg:text-left">
-            <div className="w-56 aspect-[3/4] rounded-2xl overflow-hidden border border-[#C9A452]/40 bg-[#120B07]">
-              <SafeImage
-                src={FOUNDER_DATA.portrait}
-                alt={FOUNDER_DATA.name}
-                className="w-full h-full object-cover object-top"
-              />
-            </div>
-            <h3 className="font-serif text-2xl font-semibold text-[#E8D49E] mt-4">
-              {FOUNDER_DATA.name}
-            </h3>
-            <p className="text-xs text-[#FAF8F3]/75 mt-1">{FOUNDER_DATA.role}</p>
-          </div>
-
-          <div className="lg:col-span-8 space-y-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E8D49E]">
-              Founder’s Message & Guiding Legacy
-            </p>
-            <blockquote className="py-4 border-y border-[#C9A452]/25">
-              <p className="font-serif text-2xl sm:text-3xl italic text-[#FAF8F3] leading-snug">
-                “{FOUNDER_DATA.quote}”
-              </p>
-            </blockquote>
-            {FOUNDER_DATA.story.map((p) => (
-              <p key={p.slice(0, 24)} className="text-base text-[#FAF8F3]/85 leading-relaxed">
-                {p}
-              </p>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FounderMessage />
 
       {/* Leadership, Approvals & Sister Institutions */}
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-16 sm:py-24 bg-[#FAF9F5]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          <div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24] mb-8">
+          <Reveal delay={70}>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A4331] mb-8">
               Academic & Institutional Leadership
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {LEADERSHIP_TEAM.map((l) => (
-                <div key={l.name} className="p-6 rounded-2xl bg-white border border-[#0F3D24]/12">
-                  <p className="text-xs font-semibold text-[#9A7A2F]">{l.role}</p>
-                  <h3 className="font-serif text-2xl font-semibold text-[#0F3D24] mt-1">{l.name}</h3>
-                  <p className="text-sm text-[#14251C]/80 mt-2.5 leading-relaxed">{l.note}</p>
+                <div key={l.name} className="p-6 rounded-2xl bg-white border border-[#1A4331]/12">
+                  <p className="text-xs font-semibold text-[#1A4331]">{l.role}</p>
+                  <h3 className="font-serif text-2xl font-semibold text-[#1A4331] mt-1">{l.name}</h3>
+                  <p className="text-sm text-[#3D4440]/80 mt-2.5 leading-relaxed">{l.note}</p>
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          <div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24] mb-6">
+          <Reveal delay={70}>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A4331] mb-6">
               Statutory Approvals & Affiliations
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
               {APPROVALS.map((ap) => (
-                <div key={ap.shortName} className="p-4 rounded-xl bg-white border border-[#0F3D24]/12 flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-lg bg-[#FAF8F3] p-1 border border-[#0F3D24]/10 shrink-0">
+                <div key={ap.shortName} className="p-4 rounded-xl bg-white border border-[#1A4331]/12 flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-lg bg-[#FAF9F5] p-1 border border-[#1A4331]/10 shrink-0">
                     <SafeImage src={ap.logo} alt={ap.name} className="w-full h-full object-contain" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#0F3D24]">{ap.shortName}</p>
-                    <p className="text-[11px] text-[#43564B] truncate">{ap.name}</p>
+                    <p className="text-xs font-bold text-[#1A4331]">{ap.shortName}</p>
+                    <p className="text-[11px] text-[#3D4440] truncate">{ap.name}</p>
                   </div>
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          <div>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24] mb-6">
+          <Reveal delay={70}>
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A4331] mb-6">
               SIMS Group of Institutions (Est. 1978)
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -256,20 +221,20 @@ export const AboutPage: React.FC<SharedPageProps> = ({
                   href={inst.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group p-5 rounded-xl bg-white border border-[#0F3D24]/12 hover:border-[#C9A452] transition-all"
+                  className="group p-5 rounded-xl bg-white border border-[#1A4331]/12 hover:border-[#C5A85C] transition-all"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#9A7A2F] tabular-nums">
+                    <span className="text-xs font-semibold text-[#1A4331] tabular-nums">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-[#0F3D24]/45 group-hover:text-[#0F3D24]" />
+                    <ArrowUpRight className="w-4 h-4 text-[#1A4331]/45 group-hover:text-[#1A4331]" />
                   </div>
-                  <h3 className="font-serif text-xl font-semibold text-[#0F3D24] mt-2">{inst.name}</h3>
-                  <p className="text-xs text-[#43564B] mt-1">{inst.focus}</p>
+                  <h3 className="font-serif text-xl font-semibold text-[#1A4331] mt-2">{inst.name}</h3>
+                  <p className="text-xs text-[#3D4440] mt-1">{inst.focus}</p>
                 </a>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>
@@ -285,6 +250,13 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
   onOpenLightbox,
 }) => {
   const [selectedSpecialtyIdx, setSelectedSpecialtyIdx] = useState(0);
+  React.useEffect(() => {
+    const degree = window.location.hash.match(/^#\/programs\/(bpt|mpt)$/i)?.[1];
+    if (!degree) return;
+    const heading = document.getElementById('curriculum-' + degree.toLowerCase());
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, []);
   const bpt = PROGRAMS[0];
   const mpt = PROGRAMS[1];
 
@@ -297,24 +269,24 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
         subtitle="Undergraduate (BPT) with 2nd-year clinical training and Andhra Pradesh’s pioneer Postgraduate (MPT) program across four clinical specialties."
       />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-16 sm:py-24 bg-[#FAF9F5]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
           {/* BPT Section */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <Reveal delay={70} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A7A2F]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1A4331]">
                 {bpt.code} · {bpt.duration}
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
+              <h2 id="curriculum-bpt" tabIndex={-1} className="font-serif text-3xl sm:text-4xl font-semibold text-[#1A4331]">
                 {bpt.title}
               </h2>
-              <p className="text-base text-[#14251C]/85 leading-relaxed">{bpt.summary}</p>
-              <p className="text-sm font-medium text-[#0F3D24]">{bpt.tagLine}</p>
+              <p className="text-base text-[#3D4440]/85 leading-relaxed">{bpt.summary}</p>
+              <p className="text-sm font-medium text-[#1A4331]">{bpt.tagLine}</p>
 
               <ul className="space-y-2.5 pt-2">
                 {bpt.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-2.5 text-sm text-[#14251C]/85">
-                    <Check className="w-4 h-4 text-[#0F3D24] mt-0.5 shrink-0" />
+                  <li key={h} className="flex items-start gap-2.5 text-sm text-[#3D4440]/85">
+                    <Check className="w-4 h-4 text-[#1A4331] mt-0.5 shrink-0" />
                     <span>{h}</span>
                   </li>
                 ))}
@@ -324,14 +296,14 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenEnquiry('BPT — Bachelor of Physiotherapy (5 Years)')}
-                  className="px-6 py-3 rounded-lg bg-[#0F3D24] text-[#FAF8F3] text-sm font-semibold hover:bg-[#0D3520] transition-colors cursor-pointer"
+                  className="px-6 py-3 rounded-lg bg-[#1A4331] text-[#FAF9F5] text-sm font-semibold hover:bg-[#1A4331] transition-colors cursor-pointer"
                 >
                   Apply / Enquire for BPT
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('admissions')}
-                  className="px-5 py-3 rounded-lg border border-[#0F3D24]/25 text-[#0F3D24] text-sm font-semibold hover:bg-[#0F3D24]/5 transition-colors cursor-pointer"
+                  className="px-5 py-3 rounded-lg border border-[#1A4331]/25 text-[#1A4331] text-sm font-semibold hover:bg-[#1A4331]/5 transition-colors cursor-pointer"
                 >
                   Check BPT Eligibility
                 </button>
@@ -355,39 +327,39 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
                       i
                     )
                   }
-                  className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#0F3D24]/15 bg-[#0D3520] cursor-pointer text-left"
+                  className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#1A4331]/15 bg-[#1A4331] cursor-pointer text-left"
                 >
                   <SafeImage
                     src={img.src}
                     alt={img.caption}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0D3520]/80 via-transparent to-transparent" />
-                  <p className="absolute bottom-3 left-3 right-3 text-xs font-medium text-[#FAF8F3]">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1A4331]/80 via-transparent to-transparent" />
+                  <p className="absolute bottom-3 left-3 right-3 text-xs font-medium text-[#FAF9F5]">
                     {img.caption}
                   </p>
                 </button>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* MPT Section */}
-          <div className="rounded-2xl bg-[#0F3D24] text-[#FAF8F3] p-8 sm:p-12 border border-[#C9A452]/30">
+          <Reveal delay={70} className="rounded-2xl bg-[#1A4331] text-[#FAF9F5] p-8 sm:p-12 border border-[#C5A85C]/30">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7 space-y-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E8D49E]">
                   {mpt.code} · {mpt.duration}
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF8F3]">
+                <h2 id="curriculum-mpt" tabIndex={-1} className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF9F5]">
                   {mpt.title}
                 </h2>
-                <p className="text-base text-[#FAF8F3]/85 leading-relaxed">{mpt.summary}</p>
+                <p className="text-base text-[#FAF9F5]/85 leading-relaxed">{mpt.summary}</p>
                 <p className="text-sm font-medium text-[#E8D49E]">{mpt.tagLine}</p>
 
                 <ul className="space-y-2.5">
                   {mpt.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2.5 text-sm text-[#FAF8F3]/90">
-                      <Check className="w-4 h-4 text-[#C9A452] mt-0.5 shrink-0" />
+                    <li key={h} className="flex items-start gap-2.5 text-sm text-[#FAF9F5]/90">
+                      <Check className="w-4 h-4 text-[#C5A85C] mt-0.5 shrink-0" />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -408,8 +380,8 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
                             onClick={() => setSelectedSpecialtyIdx(idx)}
                             className={`text-left px-4 py-3 rounded-xl border transition-colors cursor-pointer ${
                               active
-                                ? 'bg-[#C9A452] text-[#0F3D24] border-[#C9A452] font-semibold'
-                                : 'bg-[#082415] border-[#C9A452]/25 text-[#E8D49E] hover:border-[#C9A452]/60'
+                                ? 'bg-[#C5A85C] text-[#1A4331] border-[#C5A85C] font-semibold'
+                                : 'bg-[#1A4331] border-[#C5A85C]/25 text-[#E8D49E] hover:border-[#C5A85C]/60'
                             }`}
                           >
                             <div className="text-xs font-semibold">{spec.name}</div>
@@ -417,7 +389,7 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
                         );
                       })}
                     </div>
-                    <p className="mt-3 text-sm text-[#FAF8F3]/85 bg-[#082415] border border-[#C9A452]/25 rounded-xl p-4 leading-relaxed">
+                    <p className="mt-3 text-sm text-[#FAF9F5]/85 bg-[#1A4331] border border-[#C5A85C]/25 rounded-xl p-4 leading-relaxed">
                       <span className="font-semibold text-[#E8D49E]">
                         {mpt.specialties[selectedSpecialtyIdx].name}:{' '}
                       </span>
@@ -434,14 +406,14 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
                     onClick={() =>
                       onOpenEnquiry(`${mpt.specialties?.[selectedSpecialtyIdx].name} (2 Years)`)
                     }
-                    className="px-6 py-3 rounded-lg bg-[#C9A452] text-[#0F3D24] text-sm font-semibold hover:bg-[#E8D49E] transition-colors cursor-pointer"
+                    className="px-6 py-3 rounded-lg bg-[#C5A85C] text-[#1A4331] text-sm font-semibold hover:bg-[#E8D49E] transition-colors cursor-pointer"
                   >
                     Enquire for {mpt.specialties?.[selectedSpecialtyIdx].name}
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigate('results')}
-                    className="px-5 py-3 rounded-lg border border-[#C9A452]/40 text-[#E8D49E] text-sm font-semibold hover:bg-[#C9A452]/12 transition-colors cursor-pointer"
+                    className="px-5 py-3 rounded-lg border border-[#C5A85C]/40 text-[#E8D49E] text-sm font-semibold hover:bg-[#C5A85C]/12 transition-colors cursor-pointer"
                   >
                     View University Distinctions
                   </button>
@@ -465,22 +437,22 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
                         i
                       )
                     }
-                    className="group relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-[#C9A452]/30 bg-[#082415] text-left cursor-pointer"
+                    className="group relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-[#C5A85C]/30 bg-[#1A4331] text-left cursor-pointer"
                   >
                     <SafeImage
                       src={img.src}
                       alt={img.caption}
                       className={`w-full h-full ${i === 1 ? 'object-contain' : 'object-cover object-center'} transition-transform duration-500 group-hover:scale-[1.02]`}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#081F12]/80 via-transparent to-transparent" />
-                    <p className="absolute bottom-3 left-4 right-4 text-xs font-medium text-[#FAF8F3]">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#1A4331]/80 via-transparent to-transparent" />
+                    <p className="absolute bottom-3 left-4 right-4 text-xs font-medium text-[#FAF9F5]">
                       {img.caption}
                     </p>
                   </button>
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>
@@ -511,18 +483,15 @@ export const InfrastructurePage: React.FC<SharedPageProps> = ({
 
       <ClinicalFacilities />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-16 sm:py-24 bg-[#FAF9F5]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap gap-2 border-b border-[#0F3D24]/12 pb-5 mb-12">
+          <Reveal delay={70} className="flex flex-wrap gap-2 border-b border-[#1A4331]/12 pb-5 mb-12">
             <button
               type="button"
               onClick={() => setSelectedId('all')}
-              className={`px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                selectedId === 'all'
-                  ? 'bg-[#0F3D24] text-[#FAF8F3]'
-                  : 'bg-[#F1EDE3] text-[#14251C]/80 hover:bg-[#E5DFCF]'
-              }`}
-            >
+              aria-pressed={selectedId === 'all'}
+                className={`switch-pill relative isolate rounded-full px-4 py-3 text-xs sm:text-sm font-semibold ${selectedId === 'all' ? 'text-white' : 'bg-[#F1EDE3] text-[#1A4331]'}`}>
+                {selectedId === 'all' && <Pill id="infrastructure" />}
               All Facilities (5)
             </button>
             {FACILITIES.map((f) => (
@@ -530,37 +499,34 @@ export const InfrastructurePage: React.FC<SharedPageProps> = ({
                 key={f.id}
                 type="button"
                 onClick={() => setSelectedId(f.id)}
-                className={`px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                  selectedId === f.id
-                    ? 'bg-[#0F3D24] text-[#FAF8F3]'
-                    : 'bg-[#F1EDE3] text-[#14251C]/80 hover:bg-[#E5DFCF]'
-                }`}
-              >
+                aria-pressed={selectedId === f.id}
+                className={`switch-pill relative isolate rounded-full px-4 py-3 text-xs sm:text-sm font-semibold ${selectedId === f.id ? 'text-white' : 'bg-[#F1EDE3] text-[#1A4331]'}`}>
+                {selectedId === f.id && <Pill id="infrastructure" />}
                 {f.title}
               </button>
             ))}
-          </div>
+          </Reveal>
 
-          <div className="space-y-16">
+          <Reveal delay={70} className="space-y-16">
             {shown.map((fac) => (
               <div
                 key={fac.id}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-14 border-b border-[#0F3D24]/10 last:border-b-0"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-14 border-b border-[#1A4331]/10 last:border-b-0"
               >
                 <div className="lg:col-span-5 space-y-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9A7A2F]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1A4331]">
                     {fac.kicker}
                   </p>
-                  <h2 className="font-serif text-3xl font-semibold text-[#0F3D24]">
+                  <h2 className="font-serif text-3xl font-semibold text-[#1A4331]">
                     {fac.title}
                   </h2>
-                  <p className="text-sm sm:text-base text-[#14251C]/85 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#3D4440]/85 leading-relaxed">
                     {fac.description}
                   </p>
                   <ul className="space-y-2 pt-2">
                     {fac.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2.5 text-sm text-[#14251C]">
-                        <Check className="w-4 h-4 text-[#0F3D24] mt-0.5 shrink-0" />
+                      <li key={h} className="flex items-start gap-2.5 text-sm text-[#3D4440]">
+                        <Check className="w-4 h-4 text-[#1A4331] mt-0.5 shrink-0" />
                         <span>{h}</span>
                       </li>
                     ))}
@@ -573,18 +539,18 @@ export const InfrastructurePage: React.FC<SharedPageProps> = ({
                       key={img.src}
                       type="button"
                       onClick={() => onOpenLightbox(fac.images, idx)}
-                      className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#0F3D24]/12 bg-white text-left cursor-pointer"
+                      className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#1A4331]/12 bg-white text-left cursor-pointer"
                     >
                       <SafeImage
                         src={img.src}
                         alt={img.caption}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0D3520]/85 via-transparent to-transparent opacity-85 group-hover:opacity-100 transition-opacity" />
-                      <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FAF8F3]/90 text-[#0F3D24] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#1A4331]/85 via-transparent to-transparent opacity-85 group-hover:opacity-100 transition-opacity" />
+                      <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FAF9F5]/90 text-[#1A4331] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                         <Maximize2 className="w-4 h-4" />
                       </span>
-                      <p className="absolute bottom-3 left-3.5 right-3.5 text-xs font-medium text-[#FAF8F3]">
+                      <p className="absolute bottom-3 left-3.5 right-3.5 text-xs font-medium text-[#FAF9F5]">
                         {img.caption}
                       </p>
                     </button>
@@ -592,7 +558,7 @@ export const InfrastructurePage: React.FC<SharedPageProps> = ({
                 </div>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>
@@ -617,68 +583,68 @@ export const AdmissionsPage: React.FC<SharedPageProps> = ({
         subtitle="SIMS College of Physiotherapy follows the official admission and eligibility criteria prescribed by Dr. NTR University of Health Sciences (Dr. NTRUHS)."
       />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-16 sm:py-24 bg-[#FAF9F5]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <Reveal delay={70} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-6">
-              <div className="rounded-2xl bg-white border border-[#0F3D24]/12 p-7 sm:p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A7A2F] mb-2">
+              <div className="rounded-2xl bg-white border border-[#1A4331]/12 p-7 sm:p-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1A4331] mb-2">
                   Undergraduate · 10+2 with Bi.PC
                 </p>
-                <h2 className="font-serif text-3xl font-semibold text-[#0F3D24] mb-3">
+                <h2 className="font-serif text-3xl font-semibold text-[#1A4331] mb-3">
                   BPT Admission Eligibility
                 </h2>
-                <p className="text-sm sm:text-base text-[#14251C]/85 leading-relaxed">
+                <p className="text-sm sm:text-base text-[#3D4440]/85 leading-relaxed">
                   Eligibility for BPT is 10+2 with Bi.PC (Biology, Physics and Chemistry). The program includes 4 years of academic study and 1 year of clinical internship.
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-white border border-[#0F3D24]/12 p-7 sm:p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A7A2F] mb-2">
+              <div className="rounded-2xl bg-white border border-[#1A4331]/12 p-7 sm:p-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#1A4331] mb-2">
                   Postgraduate · BPT Degree Holders
                 </p>
-                <h2 className="font-serif text-3xl font-semibold text-[#0F3D24] mb-3">
+                <h2 className="font-serif text-3xl font-semibold text-[#1A4331] mb-3">
                   MPT Admission Eligibility
                 </h2>
-                <p className="text-sm sm:text-base text-[#14251C]/85 leading-relaxed">
+                <p className="text-sm sm:text-base text-[#3D4440]/85 leading-relaxed">
                   Eligibility for the 2-year MPT program is a BPT degree with a minimum of 55%.
                 </p>
               </div>
             </div>
 
             <EligibilityChecker onEnquire={onOpenEnquiry} />
-          </div>
+          </Reveal>
 
           {/* Admissions FAQ */}
-          <div className="max-w-3xl mx-auto">
-            <h2 className="font-serif text-3xl font-semibold text-[#0F3D24] text-center mb-8">
+          <Reveal delay={70} className="max-w-3xl mx-auto">
+            <h2 className="font-serif text-3xl font-semibold text-[#1A4331] text-center mb-8">
               Admissions Frequently Asked Questions
             </h2>
-            <div className="divide-y divide-[#0F3D24]/12 rounded-2xl bg-white border border-[#0F3D24]/12 overflow-hidden">
+            <div className="divide-y divide-[#1A4331]/12 rounded-2xl bg-white border border-[#1A4331]/12 overflow-hidden">
               {FAQS.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
-                  <div key={faq.question}>
+                  <motion.div layout="position" transition={{type:"spring",stiffness:340,damping:32}} key={faq.question}>
                     <button
                       type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-[#0F3D24]/[0.03] cursor-pointer"
+                      aria-expanded={isOpen} onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-[#1A4331]/[0.03] cursor-pointer"
                     >
-                      <span className="font-serif text-xl font-semibold text-[#0F3D24]">
+                      <span className="font-serif text-xl font-semibold text-[#1A4331]">
                         {faq.question}
                       </span>
-                      <ChevronDown className={`w-5 h-5 text-[#0F3D24] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                      <ChevronDown className={`w-5 h-5 text-[#1A4331] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                     </button>
                     {isOpen && (
-                      <div className="px-6 pb-5 text-sm text-[#14251C]/85 leading-relaxed">
+                      <div className="answer px-6 pb-5 text-sm text-[#3D4440]/85 leading-relaxed">
                         {faq.answer}
                       </div>
                     )}
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>
@@ -698,11 +664,11 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         subtitle="Official Dr. NTRUHS University academic distinction records alongside NIRF sanctioned intake, IPR, consultancy, sustainability, and faculty disclosures."
       />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-16 sm:py-24 bg-[#FAF9F5]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           {/* University Distinctions Table (results.php) */}
-          <div className="rounded-2xl bg-white border border-[#0F3D24]/12 overflow-hidden">
-            <div className="px-6 py-5 bg-[#0F3D24] text-[#FAF8F3] flex items-center justify-between gap-4">
+          <Reveal delay={70} className="rounded-2xl bg-white border border-[#1A4331]/12 overflow-hidden">
+            <div className="px-6 py-5 bg-[#1A4331] text-[#FAF9F5] flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <Award className="w-5 h-5 text-[#E8D49E]" />
                 <h2 className="font-serif text-2xl font-semibold">
@@ -717,29 +683,29 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#0F3D24]/12 bg-[#F6F3EC] text-xs font-semibold text-[#43564B]">
+                  <tr className="border-b border-[#1A4331]/12 bg-[#FAF9F5] text-xs font-semibold text-[#3D4440]">
                     <th className="py-3.5 px-6 w-20">Sl. No.</th>
                     <th className="py-3.5 px-6">Academic Year</th>
                     <th className="py-3.5 px-6">Document Title</th>
                     <th className="py-3.5 px-6 text-right">View / Download</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#0F3D24]/10 text-sm">
+                <tbody className="divide-y divide-[#1A4331]/10 text-sm">
                   {DISTINCTION_RECORDS.map((rec, i) => (
-                    <tr key={rec.year} className="hover:bg-[#FAF8F3]">
-                      <td className="py-4 px-6 text-xs text-[#43564B] tabular-nums">
+                    <tr key={rec.year} className="hover:bg-[#FAF9F5]">
+                      <td className="py-4 px-6 text-xs text-[#3D4440] tabular-nums">
                         {String(i + 1).padStart(2, '0')}
                       </td>
-                      <td className="py-4 px-6 font-semibold text-[#0F3D24] tabular-nums">
+                      <td className="py-4 px-6 font-semibold text-[#1A4331] tabular-nums">
                         {rec.year}
                       </td>
-                      <td className="py-4 px-6 text-[#14251C]">{rec.title}</td>
+                      <td className="py-4 px-6 text-[#3D4440]">{rec.title}</td>
                       <td className="py-4 px-6 text-right">
                         <a
                           href={rec.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0F3D24] text-[#FAF8F3] text-xs font-semibold hover:bg-[#0D3520] transition-colors whitespace-nowrap"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1A4331] text-[#FAF9F5] text-xs font-semibold hover:bg-[#1A4331] transition-colors whitespace-nowrap"
                         >
                           <FileText className="w-3.5 h-3.5" />
                           Download PDF
@@ -751,22 +717,22 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                 </tbody>
               </table>
             </div>
-          </div>
+          </Reveal>
 
           {/* NIRF Institutional Disclosures */}
-          <div className="rounded-2xl bg-[#0D3520] text-[#FAF8F3] p-8 sm:p-10 border border-[#C9A452]/30">
+          <Reveal delay={70} className="rounded-2xl bg-[#1A4331] text-[#FAF9F5] p-8 sm:p-10 border border-[#C5A85C]/30">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E8D49E]">
                   National Institutional Ranking Framework (NIRF)
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF8F3]">
+                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF9F5]">
                   Sanctioned Intake, Research, Sustainability & Faculty Disclosures
                 </h2>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                   {NIRF_DISCLOSURES.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-[#FAF8F3]/85">
-                      <Check className="w-4 h-4 text-[#C9A452] mt-0.5 shrink-0" />
+                    <li key={item} className="flex items-start gap-2 text-sm text-[#FAF9F5]/85">
+                      <Check className="w-4 h-4 text-[#C5A85C] mt-0.5 shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -778,7 +744,7 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                   href={NIRF_DISCLOSURES.driveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between gap-3 px-6 py-4 rounded-xl bg-[#C9A452] text-[#0F3D24] text-sm font-semibold hover:bg-[#E8D49E] transition-colors"
+                  className="inline-flex items-center justify-between gap-3 px-6 py-4 rounded-xl bg-[#C5A85C] text-[#1A4331] text-sm font-semibold hover:bg-[#E8D49E] transition-colors"
                 >
                   <span>Open Official NIRF Disclosure (Drive)</span>
                   <ExternalLink className="w-4 h-4 shrink-0" />
@@ -787,14 +753,14 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                   href={NIRF_DISCLOSURES.pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between gap-3 px-6 py-4 rounded-xl bg-[#082415] border border-[#C9A452]/35 text-[#E8D49E] text-sm font-semibold hover:bg-[#0F3D24] transition-colors"
+                  className="inline-flex items-center justify-between gap-3 px-6 py-4 rounded-xl bg-[#1A4331] border border-[#C5A85C]/35 text-[#E8D49E] text-sm font-semibold hover:bg-[#1A4331] transition-colors"
                 >
                   <span>View Institutional NIRF Report PDF</span>
                   <ExternalLink className="w-4 h-4 shrink-0" />
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>
@@ -814,38 +780,38 @@ export const MousPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         subtitle="We believe in constructive partnerships and collaborations to provide the best possible exposure and diverse learning experience for our students."
       />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-16 sm:py-24 bg-[#FAF9F5]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Reveal delay={70} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {MOUS.map((mou, idx) => (
               <Reveal key={mou.partner} delay={idx * 60}>
-                <TiltCard className="mou-lift h-full rounded-2xl bg-white border border-[#0F3D24]/12 p-7 flex flex-col justify-between">
+                <TiltCard className="mou-lift h-full rounded-2xl bg-white border border-[#1A4331]/12 p-7 flex flex-col justify-between">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#9A7A2F] mb-2">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#1A4331] mb-2">
                       {mou.type}
                     </p>
-                    <h2 className="font-serif text-2xl font-semibold text-[#0F3D24] mb-3">
+                    <h2 className="font-serif text-2xl font-semibold text-[#1A4331] mb-3">
                       {mou.partner}
                     </h2>
-                    <p className="text-sm text-[#14251C]/80 leading-relaxed">
+                    <p className="text-sm text-[#3D4440]/80 leading-relaxed">
                       {mou.description}
                     </p>
                   </div>
                 </TiltCard>
               </Reveal>
             ))}
-          </div>
+          </Reveal>
 
-          <div className="rounded-2xl bg-[#F3EFE6] border border-[#0F3D24]/12 p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <Reveal delay={70} className="rounded-2xl bg-[#FAF9F5] border border-[#1A4331]/12 p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
-              <span className="w-12 h-12 rounded-xl bg-white p-1 border border-[#C9A452]/50 shrink-0">
+              <span className="w-12 h-12 rounded-xl bg-white p-1 border border-[#C5A85C]/50 shrink-0">
                 <SafeImage src={SIMS_CREST_LOGO} alt="SIMS Crest" className="w-full h-full object-contain" />
               </span>
               <div>
-                <h3 className="font-serif text-2xl font-semibold text-[#0F3D24]">
+                <h3 className="font-serif text-2xl font-semibold text-[#1A4331]">
                   Explore MoU Signing Ceremonies & CPD Workshops
                 </h3>
-                <p className="text-sm text-[#43564B] mt-1">
+                <p className="text-sm text-[#3D4440] mt-1">
                   View event photographs from IIT Bombay, Lifespark Technologies, ANU Sports MoU, and NOI Australia CPD workshops.
                 </p>
               </div>
@@ -854,19 +820,19 @@ export const MousPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
               <button
                 type="button"
                 onClick={() => onNavigate('research')}
-                className="px-5 py-2.5 rounded-lg bg-[#0F3D24] text-[#FAF8F3] text-xs font-semibold cursor-pointer"
+                className="px-5 py-2.5 rounded-lg bg-[#1A4331] text-[#FAF9F5] text-xs font-semibold cursor-pointer"
               >
                 Research & CPD
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('news')}
-                className="px-5 py-2.5 rounded-lg border border-[#0F3D24]/25 text-[#0F3D24] text-xs font-semibold cursor-pointer"
+                className="px-5 py-2.5 rounded-lg border border-[#1A4331]/25 text-[#1A4331] text-xs font-semibold cursor-pointer"
               >
                 View Event Photos
               </button>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>

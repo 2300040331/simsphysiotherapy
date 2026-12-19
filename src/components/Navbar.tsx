@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { ChevronDown, Mail, Menu, Phone, X } from 'lucide-react';
 import { ALL_PAGES, CONTACT_INFO, PageId, SIMS_CREST_LOGO } from '../data/simsData';
-import { SafeImage } from './MotionPrimitives';
+import { motion } from 'framer-motion';
+import { MagneticButton, SafeImage } from './MotionPrimitives';
 
 interface NavbarProps {
   activePage: PageId;
@@ -68,32 +69,20 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate,
   onOpenEnquiry,
 }) => {
-  const [scrolled, setScrolled] = useState(false);
+  const [hovered, hover] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   const handleSelectPage = (page: PageId) => {
     setOpenDropdown(null);
+    hover(null);
     setMobileOpen(false);
     onNavigate(page);
   };
 
   return (
-    <header
-      className={`sticky top-0 z-40 transition-colors duration-200 ${
-        scrolled
-          ? 'bg-[#FAF8F3]/95 backdrop-blur-md border-b border-[#0F3D24]/12 shadow-sm'
-          : 'bg-[#FAF8F3]/92 backdrop-blur-sm border-b border-[#0F3D24]/8'
-      }`}
-    >
-      <div className="bg-[#0F3D24] text-[#FAF8F3] border-b border-[#C9A452]/40">
+    <>
+      <div className="bg-[#1A4331] text-[#FAF9F5] border-b border-[#C5A85C]/40">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 min-h-9 py-1.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-[11px] sm:text-xs">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Phone className="w-3.5 h-3.5 text-[#E8D49E]" />
@@ -106,27 +95,31 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 lg:gap-8">
+    <header
+      onKeyDown={e => { if (e.key === "Escape") { setOpenDropdown(null); setMobileOpen(false); } }}
+      className="sticky top-0 z-[45] w-full rounded-none bg-ivory"
+    >
+      <div className="nav-bar max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 xl:gap-8">
         {/* Zone 1: Single-line Brand Wordmark + Attached Crest Logo */}
         <button
           type="button"
           onClick={() => handleSelectPage('home')}
           className="inline-flex min-w-0 items-center gap-2 sm:gap-3 group cursor-pointer text-left"
         >
-          <span className="w-10 h-10 rounded-lg bg-white border border-[#C9A452]/50 p-0.5 flex items-center justify-center shadow-xs shrink-0 overflow-hidden transition-transform duration-200 group-hover:scale-105">
+          <span className="w-10 h-10 rounded-lg bg-white border border-[#C5A85C]/50 p-0.5 flex items-center justify-center shadow-xs shrink-0 overflow-hidden transition-transform duration-200 group-hover:scale-105">
             <SafeImage
               src={SIMS_CREST_LOGO}
               alt="SIMS Group of Institutions Crest"
               className="w-full h-full object-contain"
             />
           </span>
-          <span className="font-serif text-lg leading-tight sm:text-[22px] font-semibold tracking-tight text-[#0F3D24] lg:whitespace-nowrap">
+          <span className="font-serif text-lg leading-tight sm:text-[22px] font-semibold tracking-tight text-[#1A4331] xl:whitespace-nowrap">
               SIMS College of Physiotherapy
           </span>
         </button>
 
         {/* Zone 2: 5 Concise Single-Line Navigation Links with Accessible Sub-Page Menus */}
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 lg:gap-7">
+        <nav onMouseLeave={() => hover(null)} aria-label="Primary" className="hidden lg:flex items-center gap-6 xl:gap-7">
           {NAV_GROUPS.map((group) => {
             const isActive = group.matchPages.includes(activePage);
             const hasSub = Boolean(group.subItems && group.subItems.length > 0);
@@ -136,17 +129,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               <div
                 key={group.label}
                 className="relative"
-                onMouseEnter={() => hasSub && setOpenDropdown(group.label)}
-                onMouseLeave={() => hasSub && setOpenDropdown(null)}
+                onMouseEnter={() => { hover(group.label); if (hasSub) setOpenDropdown(group.label); }}
+                onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpenDropdown(null); }}
+                onMouseLeave={e => { if (!e.currentTarget.contains(document.activeElement)) setOpenDropdown(null); }}
               >
+                {(hovered ? hovered === group.label : isActive) && <motion.span layoutId="nav-line" className="absolute bottom-0 inset-x-0 h-0.5 bg-[#C5A85C]" />}
                 <div className="inline-flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => handleSelectPage(group.target)}
-                    className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-[#C9A452] after:origin-left after:transition-transform after:duration-200 ${
+                    className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-[#C5A85C] after:origin-left after:transition-transform after:duration-200 ${
                       isActive
-                        ? 'text-[#0F3D24] font-semibold after:scale-x-100'
-                        : 'text-[#14251C]/85 hover:text-[#0F3D24] after:scale-x-0 hover:after:scale-x-100'
+                        ? 'text-[#1A4331] font-semibold after:scale-x-100'
+                        : 'text-[#3D4440]/85 hover:text-[#1A4331] after:scale-x-0 hover:after:scale-x-100'
                     }`}
                   >
                     {group.label}
@@ -159,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       onClick={() =>
                         setOpenDropdown(isOpen ? null : group.label)
                       }
-                      className="p-0.5 text-[#14251C]/60 hover:text-[#0F3D24] cursor-pointer"
+                      className="p-0.5 text-[#3D4440]/85 hover:text-[#1A4331] cursor-pointer"
                     >
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-150 ${
@@ -172,7 +167,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                 {hasSub && isOpen && (
                   <div className="absolute left-0 top-full pt-2 w-72 z-50">
-                    <div className="rounded-xl bg-[#FAF8F3] border border-[#0F3D24]/15 shadow-xl p-2 space-y-1">
+                    <div className="rounded-xl bg-[#FAF9F5] border border-[#1A4331]/15 shadow-xl p-2 space-y-1">
                       {group.subItems!.map((sub) => {
                         const subActive = activePage === sub.page;
                         return (
@@ -182,14 +177,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                             onClick={() => handleSelectPage(sub.page)}
                             className={`w-full text-left px-3.5 py-2.5 rounded-lg transition-colors cursor-pointer ${
                               subActive
-                                ? 'bg-[#0F3D24] text-[#FAF8F3]'
-                                : 'hover:bg-[#0F3D24]/6 text-[#14251C]'
+                                ? 'bg-[#1A4331] text-[#FAF9F5]'
+                                : 'hover:bg-[#1A4331]/6 text-[#3D4440]'
                             }`}
                           >
                             <div className="text-xs font-semibold">{sub.label}</div>
                             <div
                               className={`text-[11px] mt-0.5 leading-snug ${
-                                subActive ? 'text-[#E8D49E]' : 'text-[#43564B]'
+                                subActive ? 'text-[#E8D49E]' : 'text-[#3D4440]'
                               }`}
                             >
                               {sub.description}
@@ -207,20 +202,20 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Zone 3: 1 Primary Action + Mobile Menu Trigger */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
+          <MagneticButton
             type="button"
             onClick={onOpenEnquiry}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#C9A452] text-[#3D281C] text-xs font-semibold tracking-wide hover:bg-[#E8D49E] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer border border-[#3D281C]/20 shadow-sm"
+            className="relative hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#C5A85C] text-[#1A4331] text-xs font-semibold tracking-wide hover:bg-[#E8D49E] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer border border-[#1A4331]/20 shadow-sm"
           >
             Apply Now
-          </button>
+          </MagneticButton>
 
           <button
             type="button"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#0F3D24]/15 text-[#0F3D24] hover:bg-[#0F3D24]/5 transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#1A4331]/15 text-[#1A4331] hover:bg-[#1A4331]/5 transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -229,7 +224,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Navigation Drawer — Complete 13-Page Synced Directory */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#0F3D24]/10 bg-[#FAF8F3] px-4 py-4 max-h-[80vh] overflow-y-auto space-y-1">
+        <div className="lg:hidden border-t border-[#1A4331]/10 bg-[#FAF9F5] px-4 py-4 max-h-[80vh] overflow-y-auto space-y-1">
           {ALL_PAGES.map((item) => {
             const active = activePage === item.id;
             return (
@@ -239,8 +234,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => handleSelectPage(item.id)}
                 className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0F3D24] text-[#FAF8F3]'
-                    : 'text-[#14251C] hover:bg-[#0F3D24]/6 hover:text-[#0F3D24]'
+                    ? 'bg-[#1A4331] text-[#FAF9F5]'
+                    : 'text-[#3D4440] hover:bg-[#1A4331]/6 hover:text-[#1A4331]'
                 }`}
               >
                 {item.label}
@@ -254,7 +249,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileOpen(false);
                 onOpenEnquiry();
               }}
-              className="w-full py-3 px-4 rounded-lg bg-[#3D281C] text-[#E8D49E] text-sm font-semibold text-center cursor-pointer border border-[#C9A452]/45"
+              className="w-full py-3 px-4 rounded-lg bg-[#1A4331] text-[#E8D49E] text-sm font-semibold text-center cursor-pointer border border-[#C5A85C]/45"
             >
               Admissions Enquiry
             </button>
@@ -262,5 +257,6 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       )}
     </header>
+    </>
   );
 };

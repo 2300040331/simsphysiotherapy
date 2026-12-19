@@ -1,7 +1,7 @@
 import React from 'react';
 import { ChevronRight } from 'lucide-react';
 import { PAGE_BANNERS, PageId } from '../data/simsData';
-import { SafeImage } from './MotionPrimitives';
+import { RevealText, ParallaxFrame, SafeImage } from './MotionPrimitives';
 
 interface PageSubHeaderProps {
   pageId: Exclude<PageId, 'home'>;
@@ -19,11 +19,11 @@ export const PageSubHeader: React.FC<PageSubHeaderProps> = ({
   const bannerImage = PAGE_BANNERS[pageId];
 
   return (
-    <section className="relative bg-gradient-to-br from-[#0F3D24] via-[#0D3520] to-[#082415] text-[#FAF8F3] border-b border-[#C9A452]/25 overflow-hidden">
+    <section className="relative bg-gradient-to-br from-[#1A4331] via-[#1A4331] to-[#1A4331] text-[#FAF9F5] border-b border-[#C5A85C]/25 overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-20 right-0 w-[420px] h-[420px] rounded-full opacity-15 blur-3xl"
-        style={{ background: 'radial-gradient(circle, #C9A452 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, #C5A85C 0%, transparent 70%)' }}
       />
 
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative">
@@ -31,7 +31,7 @@ export const PageSubHeader: React.FC<PageSubHeaderProps> = ({
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#E8D49E]/85 mb-6">
           <span>SIMS</span>
           <ChevronRight className="w-3.5 h-3.5 opacity-60" />
-          <span className="font-semibold text-[#FAF8F3]">{title}</span>
+          <span className="font-semibold text-[#FAF9F5]">{title}</span>
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -39,23 +39,23 @@ export const PageSubHeader: React.FC<PageSubHeaderProps> = ({
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E8D49E]">
               {kicker}
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#FAF8F3] leading-tight">
-              {title}
+            <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#FAF9F5] leading-tight">
+              <RevealText>{title}</RevealText>
             </h1>
-            <p className="text-base text-[#FAF8F3]/85 leading-relaxed max-w-2xl">
+            <p className="text-base text-[#FAF9F5]/85 leading-relaxed max-w-2xl">
               {subtitle}
             </p>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="group relative aspect-[16/9] rounded-2xl overflow-hidden border border-[#C9A452]/35 bg-[#071D11] shadow-xl">
-              <SafeImage
+            <div className="group relative aspect-[16/9] rounded-2xl overflow-hidden border border-[#C5A85C]/35 bg-[#1A4331] shadow-xl">
+              <ParallaxFrame><SafeImage
                 src={bannerImage}
                 alt={title}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#3D281C]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300" />
-              <span className="absolute bottom-4 left-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 transition-all duration-300 font-serif text-xl text-[#FAF8F3]">
+              /></ParallaxFrame>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1A4331]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300" />
+              <span className="absolute bottom-4 left-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 transition-all duration-300 font-serif text-xl text-[#FAF9F5]">
                 {title}
               </span>
             </div>
