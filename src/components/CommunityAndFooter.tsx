@@ -1,7 +1,7 @@
 import { GoldRule, MotionGrid } from './MotionPrimitives';
 import { LeadershipGallery } from './LeadershipGallery';
 import { motion } from 'framer-motion';
-import { Pill } from './MotionPrimitives';
+import { NewsChronicle } from './NewsChronicle';
 import React, { useState } from 'react';
 import { EligibilityChecker } from './InstitutionDetails';
 import { Marquee } from './Marquee';
@@ -12,15 +12,12 @@ import {
   ChevronDown,
   Mail,
   MapPin,
-  Maximize2,
   Phone,
 } from 'lucide-react';
 import {
   APPROVALS,
   CONTACT_INFO,
   FAQS,
-  NEWS_EVENTS,
-  NewsItem,
   PageId,
   SIMS_CREST_LOGO,
   SISTER_INSTITUTIONS,
@@ -38,13 +35,6 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
   onOpenEnquiry,
   onOpenLightbox,
 }) => {
-  // News & Outreach filter
-  const [newsFilter, setNewsFilter] = useState<string>('All');
-  const filteredNews =
-    newsFilter === 'All'
-      ? NEWS_EVENTS
-      : NEWS_EVENTS.filter((n) => n.category === newsFilter);
-
   // FAQ accordion
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -56,16 +46,6 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
   const [cMsg, setCMsg] = useState('');
   const [cError, setCError] = useState('');
   const [cSent, setCSent] = useState(false);
-
-  const handleOpenNewsGallery = (item: NewsItem) => {
-    const imgs = (item.gallery && item.gallery.length > 0 ? item.gallery : [item.image]).map(
-      (src) => ({
-        src,
-        caption: `${item.title} (${item.dateLabel}) — ${item.summary}`,
-      })
-    );
-    onOpenLightbox(imgs, 0);
-  };
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -251,111 +231,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
         </div>
       </section>
 
-      {/* SECTION 9: LATEST NEWS, EVENTS & COMMUNITY OUTREACH */}
-      <section id="news" className="py-20 sm:py-28 bg-[#FAF8F3]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-              <div>
-                <GoldRule className="mb-3" />
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#967227] mb-2">
-                  Campus Chronicles & NSS Outreach (2,500+ Beneficiaries)
-                </p>
-                <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#0F3D24]">
-                  News, Events & <em className="editorial-accent">Community Camps</em>
-                </h2>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                {['All', '2026 Highlights', 'Workshops & CMEs', 'Community Outreach & NSS'].map(
-                  (cat) => {
-                    const active = newsFilter === cat;
-                    return (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => setNewsFilter(cat)}
-                        className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                          active
-                            ? 'bg-[#0F3D24] text-[#F4E1AC] border border-[#0F3D24]'
-                            : 'bg-[#FCF9F2] text-[#36453C] border border-[#E9DEC7] hover:border-[#D2AC58]'
-                        }`}
-                      >
-                        {cat}
-                      </button>
-                    );
-                  }
-                )}
-                <button
-                  type="button"
-                  onClick={() => onNavigate('news')}
-                  className="gold-foil-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition whitespace-nowrap cursor-pointer"
-                >
-                  View All 83 Events
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('outreach')}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#D8C7A0] bg-[#FCF9F2] text-[#0F3D24] text-xs font-semibold hover:bg-[#0F3D24] hover:text-[#F4E1AC] transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  21 Outreach Programs
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          </Reveal>
-
-          <MotionGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredNews.map((item, idx) => (
-              <Reveal key={item.id} delay={(idx % 3) * 70}>
-                <TiltCard className="h-full rounded-2xl bg-[#FCF9F2] border border-[#E9DEC7] overflow-hidden flex flex-col shadow-[0_14px_34px_-22px_rgba(8,36,21,0.28)]">
-                  <button
-                    type="button"
-                    onClick={() => handleOpenNewsGallery(item)}
-                    className="group relative aspect-[16/10] w-full overflow-hidden bg-[#082415] text-left cursor-pointer"
-                  >
-                    <SafeImage
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#082415]/60 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
-                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FCF9F2]/92 text-[#0F3D24] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Maximize2 className="w-4 h-4" />
-                    </span>
-                  </button>
-
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center gap-2 text-xs text-[#36453C] mb-2">
-                        <span className="font-semibold text-[#967227]">{item.category}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{item.dateLabel}</span>
-                      </div>
-                      <h3 className="font-serif text-2xl font-semibold text-[#0F3D24] leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm text-[#36453C] leading-relaxed">
-                        {item.summary}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => handleOpenNewsGallery(item)}
-                      className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F3D24] hover:text-[#967227] transition-colors cursor-pointer self-start"
-                    >
-                      View Event Photos
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </TiltCard>
-              </Reveal>
-            ))}
-          </MotionGrid>
-        </div>
-      </section>
+      <NewsChronicle onNavigate={onNavigate} onOpenLightbox={onOpenLightbox} />
 
       {/* SECTION 10: TESTIMONIALS & FAQS */}
       <section className="py-20 sm:py-28 ivory-subtle-grain border-y border-[#E9DEC7]">

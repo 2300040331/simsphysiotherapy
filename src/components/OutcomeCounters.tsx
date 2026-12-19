@@ -1,80 +1,125 @@
-import { motion, useReducedMotion, useTransform } from 'framer-motion';
-import { Activity, ArrowUpRight, Globe, Mic, Plane, Presentation, TrendingUp } from 'lucide-react';
-
-import { usePointerPlane, StaggerGroup, GoldRule, Reveal, AnimatedCounter } from './MotionPrimitives';
+import { useEffect, useId, useRef, useState } from 'react';
+import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
+import { ArrowUpRight, Activity, Globe, Pause, Play, Presentation } from 'lucide-react';
+import './OutcomeCounters.css';
 
 const outcomes = [
-  { icon: Activity, tag: "5-Year Track", watermark: TrendingUp, value: 150, prefix: '~', label: 'Clinical Placements', detail: 'Graduates secured placements at premier Indian hospitals over the past 5 years.' },
-  { icon: Globe, tag: "Global Reach", watermark: Plane, value: 100, prefix: '~', label: 'Masters Admissions Abroad', detail: 'Graduates gained admission to postgraduate programs abroad.' },
-  { icon: Presentation, tag: "On-Campus Hub", watermark: Mic, value: 150, prefix: '', label: 'Seat Conference Hall Capacity', detail: 'Dedicated venue for continuing medical education and hands-on workshops.' },
+  { icon: Activity, tag: '5-Year Track', value: 150, prefix: '~', label: 'Clinical Placements', subtitle: 'Premier Indian Hospitals', detail: 'Graduates secured placements at premier Indian hospitals over the past 5 years.', duration: 7, angle: 0 },
+  { icon: Globe, tag: 'Global Reach', value: 100, prefix: '~', label: 'Masters Admissions Abroad', subtitle: 'Postgraduate Programs Worldwide', detail: 'Graduates gained admission to postgraduate programs abroad.', duration: 8.5, angle: 115 },
+  { icon: Presentation, tag: 'On-Campus Hub', value: 150, prefix: '', label: 'Seat Conference Hall Capacity', subtitle: 'Continuing Medical Education', detail: 'Dedicated venue for continuing medical education and hands-on workshops.', duration: 9.5, angle: 240 },
 ];
 
-function OutcomeCard({ item, reduced }: {
-  item: typeof outcomes[number]; reduced: boolean;
+function Chronometer({ item, index, highlighted, onEnter, onLeave, onSelect, selected }: {
+  item: typeof outcomes[number]; index: number; highlighted: boolean; onEnter: () => void;
+  onLeave: () => void; onSelect: () => void; selected: boolean;
 }) {
-  const { icon: Icon, watermark: Watermark, tag, value, prefix, label, detail } = item;
-  const { enabled, events, x, y } = usePointerPlane(1);
-  const rotateX = useTransform(y, [-1, 1], [3, -3]);
-  const rotateY = useTransform(x, [-1, 1], [-3, 3]);
-  const lightX = useTransform(x, [-1, 1], ['-50%', '50%']);
-  const lightY = useTransform(y, [-1, 1], ['-50%', '50%']);
-  const interactive = enabled && !reduced;
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: .3 });
+  const reduced = useReducedMotion();
+  const id = useId().replace(/:/g, '');
+  const count = useMotionValue(0);
+  const display = useTransform(count, value => item.prefix + Math.round(value));
+  const Icon = item.icon;
+
+  useEffect(() => {
+    if (reduced) { count.set(item.value); return; }
+    if (!inView) return;
+    const animation = animate(count, item.value, { duration: 1.6, ease: 'easeOut' });
+    return () => animation.stop();
+  }, [count, inView, item.value, reduced]);
 
   return (
-    <div {...events} className="group min-w-0">
-      <motion.article
-        style={interactive ? { transformPerspective: 1000, rotateX, rotateY } : {}}
-        whileHover={interactive ? { y: -6 } : undefined}
-        transition={{ type: 'spring', stiffness: 240, damping: 23 }}
-        className="relative isolate h-full rounded-2xl border border-[#E6C87E]/22 bg-white/[.06] p-5 text-left shadow-lg backdrop-blur-md lg:p-7">
-        <div aria-hidden className="pointer-events-none absolute -inset-px rounded-2xl border border-[#E6C87E]/70 opacity-0 shadow-[0_12px_36px_rgba(210,172,88,0.2)] transition-opacity duration-300 group-hover:opacity-100" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-2xl">
-          {interactive && (
-            <motion.div style={{ x: lightX, y: lightY }}
-              className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(210,172,88,.24),rgba(15,61,36,.16)_55%,transparent_72%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          )}
-          <Watermark strokeWidth={1.2} className="absolute -right-5 -bottom-6 size-40 -rotate-12 opacity-[0.04]" />
-        </div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="grid size-11 place-items-center rounded-xl border border-[#E6C87E]/35 bg-[#D2AC58]/14 text-[#F0DC9E]">
-            <Icon size={23} strokeWidth={1.7} aria-hidden />
+    <motion.div ref={ref} className="outcome-ring-item"
+      initial={reduced ? false : { opacity: 0, scale: .92 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, amount: .2 }}
+      transition={{ duration: reduced ? 0 : .55, delay: reduced ? 0 : index * .15, ease: [.22, 1, .36, 1] }}>
+      <button type="button" className="outcome-ring-button" data-highlighted={highlighted || undefined}
+        aria-pressed={selected} aria-label={`${item.label}, ${item.prefix === '~' ? 'approximately ' : ''}${item.value}. Highlight outcome details`}
+        onPointerEnter={e => { if (e.pointerType === 'mouse') onEnter(); }}
+        onPointerLeave={onLeave} onFocus={onEnter} onBlur={onLeave} onClick={onSelect}>
+        <span className="outcome-ring-face">
+          <svg className="outcome-clock" viewBox="0 0 300 300" aria-hidden="true">
+            <defs>
+              <linearGradient id={`${id}-trail`} x1="48" y1="209" x2="150" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#C8A951" stopOpacity="0" />
+                <stop offset=".48" stopColor="#C8A951" stopOpacity=".75" />
+                <stop offset=".86" stopColor="#E5C76B" />
+                <stop offset="1" stopColor="#FFF3C4" />
+              </linearGradient>
+              <filter id={`${id}-bloom`} x="-150%" y="-150%" width="400%" height="400%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+            <circle cx="150" cy="150" r="145" fill="none" stroke="#C8A951" strokeOpacity=".2" />
+            <g className="outcome-ticks">
+              {Array.from({ length: 120 }, (_, i) => (
+                <line key={i} x1="150" y1={i % 5 === 0 ? 9 : 13} x2="150" y2="18"
+                  transform={`rotate(${i * 3} 150 150)`} stroke="#C8A951"
+                  strokeOpacity={i % 5 === 0 ? '.65' : '.25'} strokeWidth={i % 5 === 0 ? '1.4' : '1'} />
+              ))}
+            </g>
+            <circle cx="150" cy="150" r="118" fill="none" stroke="#C8A951" strokeOpacity=".25" strokeWidth="3" />
+            <g className="outcome-inner-ticks">
+              {Array.from({ length: 100 }, (_, i) => (
+                <line key={i} x1="150" y1={i % 5 === 0 ? 39 : 43} x2="150" y2="47"
+                  transform={`rotate(${i * 3.6} 150 150)`} stroke="#C8A951"
+                  strokeOpacity={i % 5 === 0 ? '.44' : '.2'} />
+              ))}
+            </g>
+            <g className="outcome-orbit" style={{ animationDuration: `${item.duration}s`, animationDelay: `-${item.duration * item.angle / 360}s`, '--rest-angle': `${item.angle}deg` } as React.CSSProperties}>
+              <path d="M 47.81 209 A 118 118 0 0 1 150 32" fill="none"
+                stroke={`url(#${id}-trail)`} strokeWidth="4" strokeLinecap="round" />
+              <circle className="outcome-spark" cx="150" cy="32" r="3.5" fill="#FFF6D6" filter={`url(#${id}-bloom)`} />
+              <path className="outcome-spark" d="M150 22 V42 M140 32 H160" stroke="#FFF3C4" strokeWidth="1" opacity=".7" />
+            </g>
+          </svg>
+          <span className="outcome-ring-content">
+            <span className="outcome-ring-tag"><Icon size={14} aria-hidden />{item.tag}</span>
+            <motion.span className="outcome-ring-number" aria-hidden>{display}</motion.span>
+            <span className="outcome-ring-title">{item.label}</span>
           </span>
-          <span className="rounded-full border border-[#E6C87E]/30 bg-[#D2AC58]/12 px-3 py-1 text-xs font-semibold text-[#F4E1AC]">{tag}</span>
-        </div>
-        <span className="sr-only">{prefix && 'Approximately '}{value} </span>
-        <div aria-hidden className="mt-7 w-fit bg-linear-to-b from-[#F4E1AC] to-[#D2AC58] bg-clip-text font-serif text-5xl font-bold text-transparent tabular-nums md:text-6xl">
-          <AnimatedCounter target={value} prefix={prefix} delay={.16} />
-        </div>
-        <GoldRule className="my-4" />
-        <h4 className="font-serif text-xl leading-tight font-semibold text-balance lg:text-2xl">{label}</h4>
-        <p className="mt-2 text-sm leading-relaxed text-pretty text-ivory/80 lg:text-base">{detail}</p>
-      </motion.article>
-    </div>
+        </span>
+        <span className="outcome-ring-subtitle">{item.subtitle}</span>
+      </button>
+    </motion.div>
   );
 }
 
 export function OutcomeCounters({ onExplore }: { onExplore: () => void }) {
-  const reduced = !!useReducedMotion();
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [selected, setSelected] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const reduced = useReducedMotion();
+  const active = hovered ?? selected;
 
   return (
-    <section id="career-outcomes" aria-labelledby="outcomes-heading" className="scroll-mt-28 bg-ivory pt-16 text-center">
-      <Reveal><GoldRule className="mx-auto mb-3" /><p className="text-[clamp(9px,2.8vw,12px)] font-semibold tracking-[.2em] whitespace-nowrap text-[#967227] uppercase sm:text-xs">
-        CAREER DEVELOPMENT CENTRE OUTCOMES
-      </p>
-      <h3 id="outcomes-heading" className="mt-3 mb-8 scroll-mt-40 font-serif text-3xl leading-tight font-bold text-[#0F3D24] md:mb-11 md:text-4xl lg:text-[42px]">
-        Empowering Global <em className="editorial-accent">Physiotherapy Careers</em>
-      </h3></Reveal>
-      <div className="emerald-panel-mesh relative isolate overflow-hidden rounded-3xl border border-[#E6C87E]/30 p-6 text-white shadow-[0_24px_60px_-16px_rgba(6,28,16,0.4)] md:p-10">
-        <div aria-hidden className="hero-vertical-sheen pointer-events-none absolute inset-0 -z-10 opacity-70" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 rounded-3xl bg-radial from-[#D2AC58]/16 to-transparent to-70%" />
-        <StaggerGroup className="grid gap-5 md:grid-cols-3 lg:gap-6">
-          {outcomes.map(item => <OutcomeCard key={item.label} item={item} reduced={reduced} />)}
-        </StaggerGroup>
-        <button type="button" onClick={onExplore}
-          className="gold-foil-btn group mt-8 inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0DC9E] cursor-pointer">
-          Explore Full Research &amp; CPD Page
-          <ArrowUpRight aria-hidden size={18} className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
-        </button>
+    <section id="career-outcomes" aria-labelledby="outcomes-heading" className="outcome-section">
+      <header className="outcome-header">
+        <p>Career Development Centre Outcomes</p>
+        <h3 id="outcomes-heading">Empowering Global <em>Physiotherapy Careers</em></h3>
+      </header>
+      <div className="outcome-showcase" data-paused={paused || !!reduced}>
+        <div className="outcome-rings">
+          {outcomes.map((item, index) => (
+            <Chronometer key={item.label} {...{ item, index }} highlighted={active === index}
+              selected={selected === index} onEnter={() => setHovered(index)} onLeave={() => setHovered(null)}
+              onSelect={() => setSelected(previous => previous === index ? null : index)} />
+          ))}
+        </div>
+        <div className="outcome-details">
+          {outcomes.map((item, index) => (
+            <p key={item.label} data-highlighted={active === index || undefined}>{item.detail}</p>
+          ))}
+        </div>
+        <div className="outcome-actions">
+          <button type="button" className="outcome-cta" onClick={onExplore}>
+            Explore Full Research &amp; CPD Page <ArrowUpRight size={18} aria-hidden />
+          </button>
+          {!reduced && <button type="button" className="outcome-pause" aria-label={paused ? 'Resume ring animation' : 'Pause ring animation'}
+            aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? <Play size={17} /> : <Pause size={17} />}</button>}
+        </div>
       </div>
     </section>
   );
