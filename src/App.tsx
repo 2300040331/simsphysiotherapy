@@ -248,7 +248,7 @@ export default function App() {
       <HighlightsTicker />
       <main key={activePage} className="flex-1">{renderPageContent()}</main>
 
-      <SiteFooter />
+      <SiteFooter onNavigate={handleNavigate} />
 
       {/* PERSISTENT ADMISSIONS ENQUIRY BUTTON */}
       <MagneticButton

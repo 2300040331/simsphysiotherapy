@@ -887,3 +887,7 @@ html, body { overflow-x: hidden; }
   }
   .marquee--automatic .marquee-group[aria-hidden=true] { display:flex; }
 }
+
+/* Keep the page scrollable while removing the persistent edge scrollbar. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }

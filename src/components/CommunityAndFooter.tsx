@@ -18,10 +18,9 @@ import {
   CONTACT_INFO,
   FAQS,
   PageId,
-  SIMS_CREST_LOGO,
   SISTER_INSTITUTIONS,
 } from '../data/simsData';
-import { LightboxImage, Reveal, SafeImage, TiltCard } from './MotionPrimitives';
+import { LightboxImage, Reveal, TiltCard } from './MotionPrimitives';
 
 interface CommunityAndFooterProps {
   onNavigate: (page: PageId) => void;
@@ -464,43 +463,4 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
   );
 };
 
-/* ============================================================================
-   QUIET INSTITUTIONAL FOOTER — COMPLETE 13-PAGE DIRECTORY FOR ALL VIEWS
-   ============================================================================ */
-export const SiteFooter: React.FC = () => {
-  return (
-    <footer className="relative isolate overflow-hidden footer-vertical-green-gold text-[#FAF8F3] border-t border-[#E6C87E]/40">
-      <div aria-hidden="true" className="footer-vertical-ribs pointer-events-none absolute inset-0 -z-10 opacity-45" />
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <MotionGrid className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          <div className="md:col-span-7 space-y-4">
-            <div className="flex items-center gap-3.5">
-              <span className="w-12 h-12 rounded-xl bg-white p-1 border border-[#E6C87E]/55 shadow-md shrink-0">
-                <SafeImage src={SIMS_CREST_LOGO} alt="SIMS Group of Institutions Crest" className="w-full h-full object-contain" />
-              </span>
-              <div>
-                <p className="font-serif text-2xl sm:text-3xl font-semibold text-[#FCF9F2]">SIMS College of Physiotherapy</p>
-                <p className="text-xs text-[#F4E1AC]">First Physiotherapy College in Andhra Pradesh · Est. 1996</p>
-              </div>
-            </div>
-            <p className="text-sm text-[#FAF8F3]/80 leading-relaxed max-w-md">{CONTACT_INFO.address}</p>
-          </div>
-
-          <div className="md:col-span-5 space-y-2.5 text-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F4E1AC] mb-3">Contact & Desk</p>
-            <p className="text-[#FAF8F3]/90 tabular-nums">Mobile: {CONTACT_INFO.phones[0]}</p>
-            <p className="text-[#FAF8F3]/90 tabular-nums">Mobile: {CONTACT_INFO.phones[1]}</p>
-            <p className="text-[#FAF8F3]/90 tabular-nums">Mobile: {CONTACT_INFO.phones[2]}</p>
-            <p className="text-[#FAF8F3]/90">{CONTACT_INFO.emails[0]}</p>
-            <p className="text-[#FAF8F3]/90">{CONTACT_INFO.emails[1]}</p>
-          </div>
-        </MotionGrid>
-
-        <div className="mt-12 pt-6 border-t border-[#F4E1AC]/25 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F4E1AC]/90">
-          <p>© 2026 SIMS College of Physiotherapy · SIMS Group of Institutions. All Rights Reserved.</p>
-          <p>Affiliated to Dr. NTR University of Health Sciences, Andhra Pradesh</p>
-        </div>
-      </div>
-    </footer>
-  );
-};
+export { SiteFooter } from './SiteFooter';

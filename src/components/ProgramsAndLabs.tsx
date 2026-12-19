@@ -193,9 +193,9 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
 
           <StatutoryApprovals />
 
-          <AlumniFootprint onExplore={() => onNavigate('placements')} />
         </div>
       </section>
+      <AlumniFootprint onExplore={() => onNavigate('placements')} />
     </>
   );
 };
