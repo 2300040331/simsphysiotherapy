@@ -1,0 +1,158 @@
+/* Shared concave panorama for Why Choose SIMS and the founder's journey. */
+.curved-gallery {
+  position: relative;
+  color: #0f3d24;
+  background: #faf8f3;
+  width: 100%;
+  min-width: 0;
+}
+.curved-arc-clip {
+  overflow: hidden;
+  overflow: clip;
+  width: 100%;
+}
+.curved-arc-stage {
+  --arc-width: clamp(106px, 14.6vw, 310px);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+  padding: clamp(28px, 4.7vw, 76px) 0;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+.curved-arc-stage[data-dragging="true"],
+.curved-arc-stage[data-dragging="true"] * { cursor: grabbing; }
+.curved-arc-stage:focus-visible { outline: 1px solid #c5a85c; outline-offset: -3px; }
+.curved-arc-card {
+  position: relative;
+  grid-area: 1 / 1;
+  width: var(--arc-width);
+  aspect-ratio: 3 / 4;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+.curved-arc-card-button {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: clamp(14px,1.45vw,24px);
+  overflow: hidden;
+  border: 1px solid #d2ac5880;
+  color: #faf8f3;
+  background: #0b3a26;
+  box-shadow: 0 12px 25px -10px #08241565, 0 2px 5px #08241526;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+}
+.curved-arc-card-button:focus-visible { outline: 3px solid #d2ac58; outline-offset: 3px; }
+.curved-arc-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.curved-arc-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #061d1500 26%, #061d151b 43%, #061d159c 67%, #041b12f5 100%);
+  pointer-events: none;
+}
+.curved-arc-card-caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  padding: clamp(10px,1.25vw,21px);
+  pointer-events: none;
+}
+.curved-arc-card-title {
+  font: 600 clamp(.8rem,1.2vw,1.18rem)/1.25 var(--font-heading);
+  color: #faf8f3;
+  text-shadow: 0 2px 6px #03150fd9;
+  text-wrap: balance;
+}
+.curved-arc-explore {
+  display: grid;
+  place-items: center;
+  width: clamp(28px,2.55vw,40px);
+  height: clamp(28px,2.55vw,40px);
+  border: 1px solid #f4e1acb0;
+  border-radius: 50%;
+  color: #fffaf0;
+  background: #f4e1ac24;
+  backdrop-filter: blur(8px);
+  transition: background-color 180ms, color 180ms, border-color 180ms;
+}
+.curved-arc-card-button:hover .curved-arc-explore,
+.curved-arc-card-button:focus-visible .curved-arc-explore { background:#d2ac58; color:#082415; border-color:#f4e1ac; }
+.curved-gallery-detail {
+  display: grid;
+  place-items: center;
+  min-height: 3.8rem;
+  padding: 0 1.25rem 1rem;
+  text-align: center;
+}
+.curved-gallery-detail p {
+  font: 500 clamp(.84rem,1.08vw,1rem)/1.65 var(--font-body);
+  max-width: 660px;
+  margin: 0;
+  color: #344c40;
+  text-wrap: balance;
+}
+.curved-gallery-actions { display:flex; justify-content:center; align-items:center; gap: .65rem; padding: 0 1rem 1.2rem; }
+.curved-gallery-cta {
+  display:inline-flex; align-items:center; justify-content:center; gap:.7rem;
+  border-radius:999px; border:1px solid #c5a85c; background:#0f3d24; color:#faf8f3;
+  padding: .9rem 1.5rem; font: 600 .92rem/1.2 var(--font-body);
+  box-shadow:0 7px 18px #0b3a2620;
+  cursor:pointer; transition:box-shadow 200ms,background-color 200ms,color 200ms;
+}
+.curved-gallery-cta:hover,.curved-gallery-cta:focus-visible { box-shadow:0 0 0 3px #d2ac583b,0 8px 24px #d2ac5870; background:#183f2b; }
+.curved-gallery-pause { width:43px; height:43px; display:grid; place-items:center; border:1px solid #c5a85c80; border-radius:50%; color:#0f3d24; background:#fffaf1; cursor:pointer; }
+.curved-gallery-pause:hover { background:#f1e4c9; }
+.curved-gallery-dialog {
+  position:fixed; inset:0; margin:auto; width:min(880px,calc(100vw - 2rem)); max-height:calc(100dvh - 2rem);
+  padding:0; border:1px solid #d2ac5880; border-radius:22px;
+  background:#082415; color:#faf8f3; overflow:auto;
+  box-shadow:0 24px 75px #0008;
+}
+.curved-gallery-dialog::backdrop { background:#03170ee8; backdrop-filter:blur(9px); }
+.curved-gallery-dialog-content { padding:clamp(12px,2vw,22px); }
+.curved-dialog-toolbar { display:flex; justify-content:space-between; align-items:center; color:#f0dc9e; margin-bottom:12px; font-size:.78rem; font-weight:600; letter-spacing:.13em; }
+.curved-dialog-control { display:grid; place-items:center; width:43px; height:43px; border-radius:50%; border:1px solid #d2ac58a0; background:#082415e6; color:#faf8f3; cursor:pointer; }
+.curved-dialog-control:hover,.curved-dialog-control:focus-visible { background:#d2ac58; color:#082415; }
+.curved-dialog-photo { position:relative; background:#041b12; overflow:hidden; border:1px solid #d2ac5850; border-radius:14px; }
+.curved-dialog-image { display:block; width:100%; max-height:52dvh; object-fit:contain; }
+.curved-dialog-prev,.curved-dialog-next { position:absolute; top:50%; transform:translateY(-50%); }
+.curved-dialog-prev { left:10px; }.curved-dialog-next { right:10px; }
+.curved-dialog-copy { text-align:center; padding:1rem .5rem .3rem; }
+.curved-dialog-copy h3 { font:600 clamp(1.35rem,2.4vw,2rem)/1.25 var(--font-heading); color:#f4e1ac; }
+.curved-dialog-copy p { font:400 .95rem/1.65 var(--font-body); margin:.55rem auto; max-width:660px; }
+.curved-dialog-caption { font-size:.73rem; color:#f0dc9ebe; }
+@media(max-width:767px) {
+  .curved-arc-stage { --arc-width: 35vw; padding:29px 0 36px; perspective:1000px; }
+  .curved-arc-card-caption { padding:10px; gap:6px; }
+  .curved-arc-card-title { font-size:clamp(.78rem,3.1vw,1.1rem); }
+  .curved-gallery-detail { min-height:5.5rem; }
+  .curved-gallery-cta { padding:.8rem 1.25rem; }
+}
+@media(min-width:768px) and (max-width:1023px) {
+  .curved-arc-card-caption { padding:8px; gap:6px; }
+  .curved-arc-card-title { font-size:.76rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .curved-gallery-cta,.curved-arc-explore { transition:none; }
+}

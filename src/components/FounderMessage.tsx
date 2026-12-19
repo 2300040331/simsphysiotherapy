@@ -1,116 +1,18 @@
-import { useEffect, useRef, useState } from 'react';
-import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion';
-import { Award, ChevronLeft, ChevronRight, Cross, Orbit, ShieldCheck, Sprout } from 'lucide-react';
-import { FOUNDER_DATA as founder } from '../data/simsData';
+import { motion, useReducedMotion, useSpring } from 'framer-motion';
+import { FOUNDER_DATA as founder, FACILITIES, HERO_SLIDES } from '../data/simsData';
 import './FounderMessage.css';
-import { CINEMATIC_EASE, CINEMATIC_VIEWPORT, useMotionDistance } from './MotionPrimitives';
+import { CINEMATIC_EASE, CINEMATIC_VIEWPORT, GoldRule, Reveal, useMotionDistance } from './MotionPrimitives';
+import { CurvedImageCarousel, type CurvedGalleryItem } from './CurvedImageCarousel';
 
-const items = [
-  { icon: Sprout, title: '1978 · Founding Vision', body: 'Late Ln. B.R. Prasad’s undaunted dedication starting as an ITI Diesel Mechanic before founding Indian & Asian ITI.' },
-  { icon: Cross, title: 'Healthcare Expansion', body: 'Launching SIMS Nursing Institute as the foundational entry into healthcare education.' },
-  { icon: ShieldCheck, title: 'Multidisciplinary Legacy', body: 'Shaping competent professionals across Pharmacy, Physiotherapy, Nursing, Education & Life Sciences.' },
-  { icon: Award, title: 'Community Leadership', body: 'Serving as an active Lions Club leader and Vice Governor-elect, believing education is the truest foundation for a developed nation.' },
+const items: CurvedGalleryItem[] = [
+  { title: '1978 · Founding Vision', description: 'Late Ln. B.R. Prasad’s undaunted dedication starting as an ITI Diesel Mechanic before founding Indian & Asian ITI.', image: founder.portrait, imageAlt: founder.name, objectPosition: '50% 25%' },
+  { title: 'Healthcare Expansion', description: 'Launching SIMS Nursing Institute as the foundational entry into healthcare education.', image: FACILITIES[0].images[1].src, imageAlt: 'Present-day healthcare education at SIMS', objectPosition: '44% 50%' },
+  { title: 'Multidisciplinary Legacy', description: 'Shaping competent professionals across Pharmacy, Physiotherapy, Nursing, Education & Life Sciences.', image: HERO_SLIDES[3].image, imageAlt: 'Present-day SIMS graduation ceremony' },
+  { title: 'Community Leadership', description: 'Serving as an active Lions Club leader and Vice Governor-elect, believing education is the truest foundation for a developed nation.', image: '/assets/sims/physio/17013016051.jpg', imageAlt: 'SIMS community health outreach' },
 ];
-const wrap = (n: number) => (n % items.length + items.length) % items.length;
-
-function Card({ i, position, tilt, reduced }: { i:number; position:MotionValue<number>; tilt:MotionValue<number>; reduced:boolean }) {
-  const {icon:Icon, title, body} = items[i];
-  const offset = useTransform(position, p => wrap(i - p + 2) - 2);
-  const distance = useTransform(offset, v => Math.abs(v));
-  const x = useTransform(offset, v => v * 107 + '%');
-  const rotateY = useTransform(offset, [-1,0,1], [18,0,-18]);
-  const scale = useTransform(distance, [0,1], [1.04,.92]);
-  const z = useTransform(distance, [0,1], [0,-40]);
-  const opacity = useTransform(distance, [0,1,1.5,1.95], [1,.65,.4,0]);
-  const glow = useTransform(distance, [0,1], [1,0]);
-  return <motion.article className="journey-card" style={{x, opacity, ...(reduced ? {} : {rotateY, scale, z, rotateX:tilt})}}>
-    <motion.div aria-hidden className="journey-glint" style={{opacity:glow}} />
-    <Rivets />
-    <motion.div initial={reduced ? false : {opacity:0,y:18,x:i%2===0?-12:12}}
-      whileInView={{opacity:1,y:0,x:0}} viewport={CINEMATIC_VIEWPORT}
-      transition={{duration:reduced?0:.82,delay:reduced?0:(i%3)*.12,ease:CINEMATIC_EASE}}>
-    <Icon aria-hidden className="mb-3 size-11 rounded-lg border border-gold/60 bg-white/10 p-2 text-[#E6C87E] shadow-md" />
-    <h3 className="font-serif text-xs font-bold tracking-wide text-[#E6C87E] uppercase">{title}</h3>
-    <p className="mt-2 text-[13px] leading-snug text-ivory/90">{body}</p>
-    </motion.div>
-  </motion.article>;
-}
 
 function Rivets() {
   return <span aria-hidden className="founder-rivets"><i/><i/><i/><i/></span>;
-}
-
-function Journey({reduced}: {reduced:boolean}) {
-  const stage = useRef<HTMLDivElement>(null);
-  const position = useMotionValue(0);
-  const tilt = useSpring(0);
-  const start = useRef(0);
-  const target = useRef(0);
-  const timer = useRef<number | undefined>(undefined);
-  const [current, setCurrent] = useState(0);
-  const step = () => (stage.current?.querySelector('article')?.offsetWidth || 240) * 1.07;
-  function snap(value:number) {
-    window.clearTimeout(timer.current);
-    target.current = Math.round(value);
-    setCurrent(wrap(target.current));
-    position.stop();
-    if (reduced) position.set(target.current);
-    else animate(position, target.current, {type:'spring', stiffness:255, damping:29});
-  }
-  useEffect(() => {
-    const node = stage.current!;
-    function wheel(e:WheelEvent) {
-      if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      position.stop();
-      position.set(position.get() + e.deltaX / step());
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => snap(position.get()), 130);
-    }
-    node.addEventListener('wheel', wheel, {passive:false});
-    return () => { window.clearTimeout(timer.current); node.removeEventListener('wheel', wheel); position.stop(); };
-  }, [reduced, position]);
-
-  return <div role="region" aria-roledescription="carousel" aria-label="Founder’s milestones"
-    onKeyDown={e => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        snap(target.current + (e.key === 'ArrowRight' ? 1 : -1));
-      }
-    }}>
-    <div className="overflow-hidden">
-      <div ref={stage} className="journey-stage" tabIndex={0} aria-label="Swipe or use left and right arrows">
-        {items.map((item,i) => <Card key={item.title} {...{i, position, tilt, reduced}} />)}
-        <motion.div aria-hidden className="absolute inset-0 cursor-grab touch-pan-y active:cursor-grabbing"
-          style={{z:30}} drag="x" dragConstraints={{left:0,right:0}} dragElastic={reduced ? 0 : .025} dragMomentum={false}
-          onDragStart={() => {
-            window.clearTimeout(timer.current);
-            position.stop();
-            start.current = position.get();
-          }}
-          onDrag={(_,info) => {
-            position.set(start.current - info.offset.x / step());
-            if (!reduced) tilt.set(Math.max(-4, Math.min(4, info.offset.x / 22)));
-          }}
-          onDragEnd={(_,info) => {
-            tilt.set(0);
-            const velocity = Math.max(-900, Math.min(900, info.velocity.x));
-            snap(start.current - (info.offset.x + velocity * .18) / step());
-          }} />
-      </div>
-    </div>
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.08] px-3 py-2 text-xs">
-        <span className="size-2 rounded-full bg-gold motion-safe:animate-pulse" />{reduced ? 'Founder’s Journey' : '3D Spatial Mode Active'}
-      </span>
-      <span className="sr-only" aria-live="polite">{current+1} of 4 · {items[current].title}</span>
-      <div className="flex items-center gap-2 text-[#E6C87E]">
-        <button type="button" className="journey-nav" aria-label="Previous milestone" onClick={() => snap(target.current-1)}><ChevronLeft size={18}/></button>
-        <Orbit aria-hidden size={24} strokeWidth={1.2} />
-        <button type="button" className="journey-nav" aria-label="Next milestone" onClick={() => snap(target.current+1)}><ChevronRight size={18}/></button>
-      </div>
-    </div>
-  </div>;
 }
 
 export function FounderMessage() {
@@ -120,7 +22,8 @@ export function FounderMessage() {
   const rotateY = useSpring(0, {stiffness:145, damping:26});
   const clamp = (v:number) => Math.max(-4, Math.min(4,v));
   return (
-    <section aria-labelledby="founder-heading" className="founder-panel relative isolate mx-auto max-w-[1440px] overflow-hidden text-ivory sm:rounded-3xl">
+    <section aria-labelledby="founder-heading" className="overflow-hidden bg-ivory">
+      <div className="founder-panel relative isolate mx-auto max-w-[1440px] overflow-hidden text-ivory sm:rounded-3xl">
       <svg aria-hidden className="pointer-events-none absolute inset-0 -z-10 size-full opacity-[.03]">
         <filter id="founder-grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" /></filter>
         <rect width="100%" height="100%" filter="url(#founder-grain)" />
@@ -177,8 +80,15 @@ export function FounderMessage() {
           <blockquote className="founder-quote mt-6 mb-2 font-serif text-2xl leading-[1.22] font-semibold text-[#F4E1AC] md:text-[clamp(1.85rem,2.7vw,2.55rem)]">
             {founder.quote}
           </blockquote>
-          <Journey reduced={reduced} />
         </motion.div>
+      </div>
+      </div>
+      <div className="bg-ivory py-12 sm:py-16 text-forest">
+        <Reveal className="mx-auto max-w-[1280px] px-5 text-center">
+          <GoldRule className="mx-auto mb-3" />
+          <h2 className="font-serif text-4xl font-semibold sm:text-5xl">Founder’s <em className="font-medium text-gold">Journey</em></h2>
+        </Reveal>
+        <CurvedImageCarousel label="Founder’s Journey" items={items} />
       </div>
     </section>
   );
