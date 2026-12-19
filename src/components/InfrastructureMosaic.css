@@ -1,0 +1,153 @@
+.lab-mosaic {
+  overflow-x: clip;
+  color: #0f3d24;
+  font-family: var(--font-body);
+}
+.lab-mosaic-tabs {
+  display: flex;
+  justify-content: center;
+  gap: .65rem;
+  overflow-x: auto;
+  padding: .35rem .25rem 1.25rem;
+  border-bottom: 1px solid #d8c7a0;
+  scrollbar-width: thin;
+  scrollbar-color: #c8a951 transparent;
+}
+.lab-mosaic-tab {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 auto;
+  border: 1px solid #d8c7a0;
+  border-radius: 999px;
+  padding: .8rem 1.25rem;
+  color: #14251c;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lab-mosaic-tab[aria-selected="true"] { color: #f4e1ac; border-color: transparent; }
+.lab-mosaic-active {
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border-radius: inherit;
+  background: #0f3d24;
+  border: 2px solid #c8a951;
+  box-shadow: 0 3px 10px #0f3d2426;
+}
+.lab-mosaic-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.57fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2rem);
+  padding: clamp(2rem, 5vw, 4.5rem) 0;
+}
+.lab-mosaic-copy { grid-column: 2; grid-row: 1; min-width: 0; }
+.lab-mosaic-rule { display: block; width: 4rem; height: 1px; background: #c8a951; margin-bottom: 1rem; }
+.lab-mosaic-eyebrow {
+  color: #967227;
+  font-size: clamp(.65rem, 1vw, .8rem);
+  font-weight: 600;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+.lab-mosaic-copy h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: .9rem 0 1rem;
+  color: #0f3d24;
+}
+.lab-mosaic-copy h2 em { font-style: italic; }
+.lab-mosaic-description {
+  font-size: clamp(.9rem, 1.15vw, 1.06rem);
+  color: #36453c;
+  line-height: 1.65;
+}
+.lab-mosaic-copy ul {
+  border-top: 1px solid #e0d3b7;
+  margin-top: 1.15rem;
+  padding-top: .65rem;
+  list-style: none;
+}
+.lab-mosaic-copy li {
+  border-radius: .55rem;
+  color: #14251c;
+  transition: background-color .25s, color .25s;
+}
+.lab-mosaic-copy li button, .lab-mosaic-static-bullet {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: .65rem;
+  text-align: left;
+  padding: .45rem .35rem;
+  font-size: clamp(.85rem, 1.1vw, 1rem);
+  line-height: 1.5;
+}
+.lab-mosaic-copy li button { cursor: pointer; }
+.lab-mosaic-copy li svg { color: #0f3d24; flex-shrink: 0; margin-top: .18rem; }
+.lab-mosaic-copy li[data-highlighted="true"] { color: #0f3d24; background: #c8a95126; }
+.lab-mosaic-copy li[data-highlighted="true"] svg { color: #967227; }
+.lab-mosaic-photos { display: flex; flex-direction: column; gap: clamp(.8rem, 2vw, 1.6rem); min-width: 0; }
+.lab-mosaic-left { grid-column: 1; grid-row: 1; padding-bottom: 1.25rem; }
+.lab-mosaic-right { grid-column: 3; grid-row: 1; padding-top: 1.25rem; }
+.lab-mosaic-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  border: 1px solid #d8c7a0;
+  background: #e9dec7;
+  box-shadow: 0 8px 22px -12px #0f3d2460;
+  cursor: zoom-in;
+  transition: box-shadow .25s, border-color .25s;
+}
+.lab-mosaic-photo[data-highlighted="true"], .lab-mosaic-photo:focus-visible {
+  border-color: #c8a951;
+  box-shadow: 0 0 0 2px #c8a951, 0 8px 24px #c8a95145;
+}
+.lab-mosaic-image-wrap, .lab-mosaic-image-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lab-mosaic-image-wrap img { object-fit: cover; }
+.lab-mosaic-caption {
+  position: absolute;
+  bottom: .6rem;
+  left: .6rem;
+  right: .6rem;
+  width: fit-content;
+  max-width: calc(100% - 1.2rem);
+  border-radius: .8rem;
+  background: #082f23d9;
+  color: #faf8f3;
+  padding: .4rem .65rem;
+  font-size: clamp(.65rem, .9vw, .8rem);
+  line-height: 1.35;
+  text-align: left;
+  backdrop-filter: blur(8px);
+}
+.lab-mosaic-expand {
+  position: absolute;
+  top: .65rem;
+  right: .65rem;
+  color: #faf8f3;
+  filter: drop-shadow(0 1px 3px #082415);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.lab-mosaic-photo:hover .lab-mosaic-expand, .lab-mosaic-photo:focus-visible .lab-mosaic-expand { opacity: 1; }
+.lab-mosaic :focus-visible { outline: 2px solid #967227; outline-offset: 3px; }
+@media (max-width: 1023px) {
+  .lab-mosaic-tabs { justify-content: flex-start; }
+  .lab-mosaic-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .lab-mosaic-copy { grid-column: 1 / -1; grid-row: auto; }
+  .lab-mosaic-photos { display: contents; padding: 0; }
+  .lab-mosaic-photo { aspect-ratio: 4 / 3; }
+  .lab-mosaic-caption { font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-mosaic-photo, .lab-mosaic-copy li, .lab-mosaic-expand { transition: none; }
+}

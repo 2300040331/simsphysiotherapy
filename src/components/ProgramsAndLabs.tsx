@@ -1,19 +1,18 @@
-import { GoldRule, MotionGrid, EditorialTitle, ParallaxFrame } from './MotionPrimitives';
+import { GoldRule, MotionGrid } from './MotionPrimitives';
 import { AlumniFootprint } from './AlumniFootprint';
 import { OutcomeCounters } from './OutcomeCounters';
 import { MouConstellation } from './MouConstellation';
-import { Pill } from './MotionPrimitives';
+import { InfrastructureMosaic } from './InfrastructureMosaic';
 import React, { useState } from 'react';
 import { ProgramPanels } from './ProgramPanels';
-import { ArrowUpRight, Award, BookOpen, Building2, BriefcaseBusiness, Check, ChevronDown, ExternalLink, FileText, Maximize2 } from 'lucide-react';
+import { ArrowUpRight, Award, BookOpen, Building2, BriefcaseBusiness, ChevronDown, ExternalLink, FileText } from 'lucide-react';
 import {
   DISTINCTION_RECORDS,
-  FACILITIES,
   NIRF_DISCLOSURES,
   PageId,
   QUICK_EXPLORE_CARDS,
 } from '../data/simsData';
-import { LightboxImage, Reveal, SafeImage } from './MotionPrimitives';
+import { LightboxImage, Reveal } from './MotionPrimitives';
 
 interface ProgramsAndLabsProps {
   onNavigate: (page: PageId) => void;
@@ -26,9 +25,6 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
   onOpenLightbox,
 }) => {
   const [showDistinctions, setShowDistinctions] = useState(false);
-  const [activeFacilityId, setActiveFacilityId] = useState(FACILITIES[0].id);
-
-  const activeFacility = FACILITIES.find((f) => f.id === activeFacilityId) || FACILITIES[0];
 
   return (
     <>
@@ -150,72 +146,10 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
             ))}
           </MotionGrid>
 
-          {/* Facility Filter Tabs */}
-          <Reveal className="mt-10 flex flex-wrap gap-2 border-b border-[#D8C7A0]/70 pb-4">
-            {FACILITIES.map((fac) => {
-              const active = fac.id === activeFacilityId;
-              return (
-                <button
-                  key={fac.id}
-                  type="button"
-                  onClick={() => setActiveFacilityId(fac.id)}
-                  aria-pressed={active} className={`switch-pill relative isolate rounded-full px-4 py-3 text-xs sm:text-sm font-semibold ${active ? "text-[#F4E1AC]" : "bg-[#FCF9F2] border border-[#E9DEC7] text-[#14251C] hover:border-[#D2AC58]"}`}>
-                      {active && <Pill id="fac" />}
-                  {fac.title}
-                </button>
-              );
-            })}
-          </Reveal>
+          <div className="mt-10">
+            <InfrastructureMosaic onOpenLightbox={onOpenLightbox} />
+          </div>
 
-          {/* Active Facility Content + Gallery */}
-          <MotionGrid className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <Reveal key={activeFacility.id} className="lg:col-span-5 space-y-5">
-              <GoldRule className="mb-3" />
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#967227]">
-                {activeFacility.kicker}
-              </p>
-              <h3 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
-                <EditorialTitle text={activeFacility.title} />
-              </h3>
-              <p className="text-sm sm:text-base text-[#36453C] leading-relaxed">
-                {activeFacility.description}
-              </p>
-              <ul className="space-y-2.5 pt-2 border-t border-[#E9DEC7]">
-                {activeFacility.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-2.5 text-sm text-[#14251C]">
-                    <Check className="w-4 h-4 text-[#0F3D24] mt-0.5 shrink-0" />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
-            <MotionGrid className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {activeFacility.images.map((img, idx) => (
-                <button
-                  key={img.src}
-                  type="button"
-                  onClick={() => onOpenLightbox(activeFacility.images, idx)}
-                  className={`group relative rounded-2xl overflow-hidden border border-[#E9DEC7] bg-[#FCF9F2] text-left cursor-pointer shadow-[0_14px_32px_-20px_rgba(8,36,21,0.3)] ${
-                    idx === 0 && activeFacility.images.length % 2 === 1 ? 'sm:col-span-2 aspect-[16/9]' : 'aspect-[4/3]'
-                  }`}
-                >
-                  <ParallaxFrame><SafeImage
-                    src={img.src}
-                    alt={img.caption}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  /></ParallaxFrame>
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#082415]/88 via-transparent to-transparent opacity-85 group-hover:opacity-100 transition-opacity" />
-                  <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FCF9F2]/92 text-[#0F3D24] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                    <Maximize2 className="w-4 h-4" />
-                  </div>
-                  <p className="absolute bottom-3.5 left-4 right-4 text-xs sm:text-sm font-medium text-[#FAF8F3] leading-snug">
-                    {img.caption}
-                  </p>
-                </button>
-              ))}
-            </MotionGrid>
-          </MotionGrid>
         </div>
       </section>
 

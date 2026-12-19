@@ -1,5 +1,6 @@
 import { GoldRule, MotionGrid, MotionList, EditorialTitle } from './MotionPrimitives';
 import { FounderMessage } from './FounderMessage';
+import { InfrastructureMosaic } from './InfrastructureMosaic';
 import { motion } from 'framer-motion';
 import { Pill } from './MotionPrimitives';
 import React, { useState } from 'react';
@@ -19,7 +20,6 @@ import {
   APPROVALS,
   CPD_WORKSHOPS,
   DISTINCTION_RECORDS,
-  FACILITIES,
   FAQS,
   LEADERSHIP_TEAM,
   MOUS,
@@ -474,11 +474,6 @@ export const InfrastructurePage: React.FC<SharedPageProps> = ({
   onNavigate,
   onOpenLightbox,
 }) => {
-  const [selectedId, setSelectedId] = useState<string>('all');
-  const shown =
-    selectedId === 'all'
-      ? FACILITIES
-      : FACILITIES.filter((f) => f.id === selectedId);
 
   return (
     <div>
@@ -491,83 +486,9 @@ export const InfrastructurePage: React.FC<SharedPageProps> = ({
 
       <ClinicalFacilities />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-16 sm:py-24 ivory-subtle-grain overflow-x-hidden">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal delay={70} className="flex flex-wrap gap-2 border-b border-[#0F3D24]/12 pb-5 mb-12">
-            <button
-              type="button"
-              onClick={() => setSelectedId('all')}
-              aria-pressed={selectedId === 'all'}
-                className={`switch-pill relative isolate rounded-full px-4 py-3 text-xs sm:text-sm font-semibold ${selectedId === 'all' ? 'text-white' : 'bg-[#EFE8D8] text-[#0F3D24]'}`}>
-                {selectedId === 'all' && <Pill id="infrastructure" />}
-              All Facilities (5)
-            </button>
-            {FACILITIES.map((f) => (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => setSelectedId(f.id)}
-                aria-pressed={selectedId === f.id}
-                className={`switch-pill relative isolate rounded-full px-4 py-3 text-xs sm:text-sm font-semibold ${selectedId === f.id ? 'text-white' : 'bg-[#EFE8D8] text-[#0F3D24]'}`}>
-                {selectedId === f.id && <Pill id="infrastructure" />}
-                {f.title}
-              </button>
-            ))}
-          </Reveal>
-
-          <Reveal delay={70} className="space-y-16">
-            {shown.map((fac) => (
-              <MotionGrid
-                key={fac.id}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-14 border-b border-[#0F3D24]/10 last:border-b-0"
-              >
-                <div className="lg:col-span-5 space-y-4">
-                  <GoldRule className="mb-3" />
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0F3D24]">
-                    {fac.kicker}
-                  </p>
-                  <h2 className="font-serif text-3xl font-semibold text-[#0F3D24]">
-                    <EditorialTitle text={fac.title} />
-                  </h2>
-                  <p className="text-sm sm:text-base text-[#36453C]/85 leading-relaxed">
-                    {fac.description}
-                  </p>
-                  <ul className="space-y-2 pt-2">
-                    {fac.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2.5 text-sm text-[#36453C]">
-                        <Check className="w-4 h-4 text-[#0F3D24] mt-0.5 shrink-0" />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <MotionGrid className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {fac.images.map((img, idx) => (
-                    <button
-                      key={img.src}
-                      type="button"
-                      onClick={() => onOpenLightbox(fac.images, idx)}
-                      className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#0F3D24]/12 bg-white text-left cursor-pointer"
-                    >
-                      <SafeImage
-                        src={img.src}
-                        alt={img.caption}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0F3D24]/85 via-transparent to-transparent opacity-85 group-hover:opacity-100 transition-opacity" />
-                      <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FAF8F3]/90 text-[#0F3D24] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <Maximize2 className="w-4 h-4" />
-                      </span>
-                      <p className="absolute bottom-3 left-3.5 right-3.5 text-xs font-medium text-[#FAF8F3]">
-                        {img.caption}
-                      </p>
-                    </button>
-                  ))}
-                </MotionGrid>
-              </MotionGrid>
-            ))}
-          </Reveal>
+          <InfrastructureMosaic onOpenLightbox={onOpenLightbox} />
         </div>
       </section>
     </div>
