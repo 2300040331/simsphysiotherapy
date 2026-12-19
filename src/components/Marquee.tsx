@@ -1,4 +1,6 @@
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
+import { useInView } from 'framer-motion';
+import { useReducedMotion } from './MotionPrimitives';
 import { Pause, Play } from 'lucide-react';
 
 interface MarqueeProps {
@@ -10,15 +12,18 @@ interface MarqueeProps {
 
 export function Marquee({ label, className, children, continuous = false }: MarqueeProps) {
   const [paused, setPaused] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useInView(ref);
+  const reduced = useReducedMotion();
   const ticker = (
-    <div role="group" aria-label={label} tabIndex={continuous ? undefined : 0} className={`marquee ${className}`}>
-      <div className="marquee-track" style={continuous ? { animationPlayState: paused ? 'paused' : 'running' } : undefined}>
+    <div ref={ref} role="group" aria-label={label} tabIndex={continuous && !reduced ? undefined : 0} className={`marquee ${className}`}>
+      <div className="marquee-track" style={{ animationPlayState: paused || !visible || reduced ? 'paused' : undefined }}>
         <div className="marquee-group">{children}</div>
         <div className="marquee-group" aria-hidden="true">{children}</div>
       </div>
     </div>
   );
-  if (!continuous) return ticker;
+  if (!continuous || reduced) return ticker;
 
   return (
     <div className="relative">

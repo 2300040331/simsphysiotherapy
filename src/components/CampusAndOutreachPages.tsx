@@ -1,3 +1,4 @@
+import { GoldRule, MotionGrid, MotionList } from './MotionPrimitives';
 import { AlumniVoices } from './AlumniVoices';
 import React, { useMemo, useState } from 'react';
 import { CareerTimeline } from './CareerTimeline';
@@ -52,11 +53,12 @@ export const ResearchPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <Reveal delay={70} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-5">
+              <GoldRule className="mb-3" />
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0F3D24]">
-                150-Seat Conference Hall
+                <AnimatedCounter target={150} />-Seat Conference Hall
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
-                Continuous Professional Development Activities
+                Continuous Professional <em className="editorial-accent">Development Activities</em>
               </h2>
               <p className="text-sm sm:text-base text-[#36453C]/85 leading-relaxed">
                 SIMS College has included workshops, conferences, and seminars as an integral part of its curriculum to update the practical and theoretical knowledge of students and staff with eminent resource persons from across India.
@@ -68,13 +70,13 @@ export const ResearchPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                 <p className="text-xs text-[#FAF8F3]/80 leading-relaxed">
                   Faculty and students actively publish diversified research across ten core rehabilitation domains:
                 </p>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs text-[#FAF8F3]/90">
+                <MotionList className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs text-[#FAF8F3]/90">
                   {RESEARCH_DOMAINS.map((d) => (
                     <li key={d} className="py-1 border-b border-[#D2AC58]/20">
                       {d}
                     </li>
                   ))}
-                </ul>
+                </MotionList>
               </div>
             </div>
 
@@ -167,14 +169,14 @@ export const PlacementsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-4">
                 <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
-                  Career Development Centre Outcomes
+                  Career Development <em className="editorial-accent">Centre Outcomes</em>
                 </h2>
                 <p className="text-base text-[#36453C]/85 leading-relaxed">
                   SIMS College of Physiotherapy operates a dedicated Career Development Centre that encourages students to think beyond the classroom through personalized career guidance, practical clinical training, and global licensure orientation.
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <MotionGrid className="grid grid-cols-2 gap-4">
                 <div className="emerald-panel-mesh p-5 rounded-2xl text-[#FAF8F3] border border-[#E6C87E]/28 shadow-md">
                   <div className="font-serif text-4xl font-semibold text-[#F0DC9E] tabular-nums"><AnimatedCounter target={150} suffix="+" /></div>
                   <p className="text-xs font-medium mt-1">Graduates Employed (Past 5 Years)</p>
@@ -183,7 +185,7 @@ export const PlacementsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                   <div className="font-serif text-4xl font-semibold text-[#F0DC9E] tabular-nums"><AnimatedCounter target={100} suffix="+" /></div>
                   <p className="text-xs font-medium mt-1">Global Masters Admissions</p>
                 </div>
-              </div>
+              </MotionGrid>
 
               <div className="rounded-2xl bg-white border border-[#0F3D24]/12 p-6 space-y-4">
                 <div>
@@ -207,11 +209,12 @@ export const PlacementsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
 
             {/* Career Assistance Form (from placements.php) */}
             <div className="lg:col-span-6 rounded-2xl bg-white border border-[#0F3D24]/12 p-7 sm:p-9">
+              <GoldRule className="mb-3" />
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0F3D24]">
                 Alumni & Graduate Desk
               </p>
               <h2 className="font-serif text-3xl font-semibold text-[#0F3D24] mt-1 mb-6">
-                Career Assistance Registration
+                Career <em className="editorial-accent">Assistance Registration</em>
               </h2>
 
               {submitted ? (
@@ -518,7 +521,7 @@ export const NewsPage: React.FC<SharedPageProps> = ({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <MotionGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {displayed.map((item) => (
                 <TiltCard
                   key={item.id}
@@ -565,7 +568,7 @@ export const NewsPage: React.FC<SharedPageProps> = ({
                   </div>
                 </TiltCard>
               ))}
-            </div>
+            </MotionGrid>
           )}
 
           {visibleCount < filtered.length && (
@@ -614,7 +617,7 @@ export const OutreachPage: React.FC<SharedPageProps> = ({
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <Reveal delay={70} className="emerald-panel-mesh rounded-2xl text-[#FAF8F3] p-8 sm:p-10 border border-[#E6C87E]/30 shadow-[0_20px_50px_-14px_rgba(6,28,16,0.38)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <MotionGrid className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-3">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F0DC9E]">
                   Outreach Purpose & Impact
@@ -631,7 +634,7 @@ export const OutreachPage: React.FC<SharedPageProps> = ({
                   Approximate Beneficiaries Across {SYNCED_OUTREACH_PROGRAMS.length} Outreach Initiatives
                 </p>
               </div>
-            </div>
+            </MotionGrid>
           </Reveal>
 
           <Reveal delay={70} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -717,7 +720,7 @@ export const AlumniPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                 Global Alumni Footprint
               </div>
               <h2 className="font-serif text-3xl font-semibold text-[#0F3D24]">
-                Practicing & Pursuing Masters Worldwide
+                Practicing & Pursuing <em className="editorial-accent">Masters Worldwide</em>
               </h2>
               <p className="text-sm sm:text-base text-[#36453C]/85 leading-relaxed">
                 Approximately 100 SIMS Physiotherapy graduates have been admitted to Masters programs globally and serve as practicing physiotherapists across:
@@ -889,7 +892,7 @@ export const ContactPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
 
             <div className="lg:col-span-7 rounded-2xl bg-white border border-[#0F3D24]/12 p-7 sm:p-9">
               <h2 className="font-serif text-3xl font-semibold text-[#0F3D24] mb-6">
-                Send Us A Message
+                Send Us <em className="editorial-accent">A Message</em>
               </h2>
               {cSent ? (
                 <div className="py-10 text-center space-y-3">

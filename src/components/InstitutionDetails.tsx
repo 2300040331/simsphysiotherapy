@@ -1,3 +1,4 @@
+import { GoldRule, MotionGrid } from './MotionPrimitives';
 import React, { useState } from 'react';
 import { Reveal, TiltCard } from './MotionPrimitives';
 import { Check } from 'lucide-react';
@@ -9,17 +10,18 @@ export function EligibilityChecker({ onEnquire }: { onEnquire: (program: string)
   const [marks, setMarks] = useState(55);
   const meetsCriteria = program === 'bpt' ? bipc : marks >= 55;
   return (
-    <div className="min-w-0 lg:col-span-5 rounded-2xl contact-enquiry-glass border border-[#E6C87E]/45 p-6 text-[#FAF8F3] sm:p-8">
+    <Reveal direction="right" delay={120} className="min-w-0 lg:col-span-5 rounded-2xl contact-enquiry-glass border border-[#E6C87E]/45 p-6 text-[#FAF8F3] sm:p-8">
+      <GoldRule className="mb-3" />
       <p className="text-xs font-semibold uppercase tracking-widest text-[#F0DC9E]">Admissions</p>
-      <h3 className="mt-2 font-serif text-3xl font-semibold text-[#FCF9F2]">Check basic eligibility</h3>
-      <div className="mt-5 grid grid-cols-2 gap-2">
+      <h3 className="mt-2 font-serif text-3xl font-semibold text-[#FCF9F2]">Check <em className="editorial-accent">basic eligibility</em></h3>
+      <MotionGrid className="mt-5 grid grid-cols-2 gap-2">
         {(['bpt', 'mpt'] as const).map((item) => (
           <button key={item} type="button" aria-pressed={program === item} onClick={() => setProgram(item)}
             className={`rounded-lg border border-[#E6C87E]/40 px-4 py-3 text-sm font-semibold transition-colors ${program === item ? 'gold-foil-btn font-bold' : 'bg-[#082415]/40 text-[#F0DC9E] hover:bg-[#082415]/70'}`}>
             {item.toUpperCase()}
           </button>
         ))}
-      </div>
+      </MotionGrid>
       {program === 'bpt' ? (
         <label className="mt-5 flex items-start gap-3 text-sm text-[#FAF8F3]">
           <input type="checkbox" checked={bipc} onChange={(e) => setBipc(e.target.checked)} className="mt-1 accent-[#D2AC58]" />
@@ -40,7 +42,7 @@ export function EligibilityChecker({ onEnquire }: { onEnquire: (program: string)
         className="gold-foil-btn mt-5 w-full rounded-lg px-4 py-3 text-sm font-bold transition">
         Enquire about {program.toUpperCase()}
       </button>
-    </div>
+    </Reveal>
   );
 }
 
@@ -62,9 +64,10 @@ export function ClinicalFacilities() {
   return (
     <section className="ivory-subtle-grain py-16 sm:py-24">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <Reveal><GoldRule className="mb-3" />
         <p className="text-xs font-semibold uppercase tracking-widest text-[#967227]">Student experience</p>
-        <h2 className="mt-2 font-serif text-4xl font-semibold text-[#0F3D24]">Clinical training and facilities</h2>
-        <div className="mt-9 grid gap-5 lg:grid-cols-[1.1fr_1fr]">
+        <h2 className="mt-2 font-serif text-4xl font-semibold text-[#0F3D24]">Clinical training <em className="editorial-accent">and facilities</em></h2></Reveal>
+        <MotionGrid className="mt-9 grid gap-5 lg:grid-cols-[1.1fr_1fr]">
           {groups.map((group,i) => (
             <Reveal key={group.title} delay={i*100}><TiltCard className="h-full rounded-3xl"><article className="clinical-panel h-full flex flex-col rounded-2xl border border-[#E9DEC7] bg-[#FCF9F2] p-6 transition hover:border-[#D2AC58] hover:shadow-lg">
               <h3 className="font-serif text-2xl font-semibold text-[#0F3D24]">{group.title}</h3>
@@ -73,7 +76,7 @@ export function ClinicalFacilities() {
               </ul>
             </article></TiltCard></Reveal>
           ))}
-        </div>
+        </MotionGrid>
       </div>
     </section>
   );

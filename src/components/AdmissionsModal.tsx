@@ -78,7 +78,7 @@ export const AdmissionsModal: React.FC<AdmissionsModalProps> = ({
       onClick={resetAndClose}
     >
       <div
-        className="relative w-full max-w-xl rounded-2xl bg-[#FCF9F2] border border-[#D8C7A0] shadow-[0_28px_72px_-16px_rgba(6,28,16,0.55)] overflow-hidden"
+        className="sims-dialog-enter relative w-full max-w-xl rounded-2xl bg-[#FCF9F2] border border-[#D8C7A0] shadow-[0_28px_72px_-16px_rgba(6,28,16,0.55)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="admissions-forest-espresso px-6 py-5 flex items-center justify-between border-b border-[#E6C87E]/35">

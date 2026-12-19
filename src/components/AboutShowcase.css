@@ -1,0 +1,377 @@
+/* Full-bleed cinematic About section; intentionally isolated from global cards and navbar. */
+.sims-cinematic-about {
+  --about-cream: #FAF8F3;
+  --about-gold: #E6C87E;
+  --about-pale-gold: #F0DC9E;
+  --about-dark: #052216;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  min-height: clamp(650px, calc(100svh - 74px), 880px);
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(120deg, #0B3A26, #052216 70%);
+  color: var(--about-cream);
+  scroll-margin-top: 0;
+}
+.sims-cinematic-about__atmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(230,200,126,.12), transparent 37%),
+    radial-gradient(ellipse at 75% 31%, rgba(50,104,77,.23), transparent 58%),
+    linear-gradient(123deg, #0B3A26 0%, #082A1D 38%, #052216 84%);
+  pointer-events: none;
+}
+.sims-cinematic-about__copy {
+  position: relative;
+  z-index: 4;
+  width: min(39%, 580px);
+  box-sizing: border-box;
+  margin-inline-start: max(7.1%, calc((100% - 1440px) / 2 + 56px));
+  padding: 96px 0 108px;
+}
+.sims-cinematic-about__accent {
+  width: 64px;
+  height: 2px;
+  transform-origin: left;
+  background: linear-gradient(90deg, #F0DC9E, #C9A452);
+  margin-bottom: 27px;
+}
+.sims-cinematic-about h2.sims-cinematic-about__title {
+  margin: 0;
+  font-family: var(--font-heading, Georgia, serif);
+  font-weight: 600;
+  font-size: clamp(2.65rem, 3.55vw, 4.35rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  color: var(--about-cream);
+  text-wrap: initial;
+  text-shadow: 0 3px 24px rgba(0,0,0,.2);
+}
+/* A hair of vertical padding avoids cropping the serif ascenders/descenders. */
+.sims-cinematic-about__line-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: .1em;
+  margin-block: -.1em;
+}
+.sims-cinematic-about__line { display: block; }
+.sims-cinematic-about__gold {
+  color: var(--about-pale-gold);
+  font-style: italic;
+}
+.sims-cinematic-about__paragraph {
+  max-width: 520px;
+  margin: 30px 0 0;
+  font-size: clamp(.97rem, 1.31vw, 1.15rem);
+  line-height: 1.78;
+  font-weight: 400;
+  color: rgba(250,248,243,.92);
+  text-shadow: 0 1px 12px #05221635;
+}
+.sims-cinematic-about__paragraph strong {
+  color: var(--about-pale-gold);
+  font-weight: 600;
+}
+.sims-cinematic-about__badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+.sims-cinematic-about__badge {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border: 1px solid rgba(230,200,126,.40);
+  border-radius: 999px;
+  background: linear-gradient(120deg, rgba(230,200,126,.08), rgba(255,255,255,.035));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  color: var(--about-pale-gold);
+  font-size: clamp(.73rem, .97vw, .9rem);
+  line-height: 1.35;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.sims-cinematic-about__badge svg { flex: none; }
+
+/* Right-hand photographic plane. The intersecting masks feather both axes;
+   the extra 14px bleed accommodates all parallax motion with no exposed seams. */
+.sims-cinematic-about__visual {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 0 33%;
+  overflow: hidden;
+}
+.sims-cinematic-about__reveal {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 36%), linear-gradient(180deg, transparent, #000 12%, #000 84%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 36%), linear-gradient(180deg, transparent, #000 12%, #000 84%, transparent);
+  mask-composite: intersect;
+}
+.sims-cinematic-about__depth {
+  position: absolute;
+  inset: -14px;
+  container-type: size;
+}
+.sims-cinematic-about__photo-plane {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  /* The original image is 856 × 591. These dimensions are an exact cover
+     calculation using the parent container axes, preserving focal alignment. */
+  width: max(100%, 144.8393cqh);
+  height: max(100%, 69.0421cqw);
+  translate: 0 -50%;
+  transform-origin: 33.8785% 65.9898%;
+}
+.sims-cinematic-about__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  border: 0;
+  border-radius: 0;
+  /* A soft film grade; skin tones and the white coats remain natural. */
+  filter: saturate(.92) contrast(1.04) brightness(.96);
+}
+.sims-cinematic-about__photo-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5,34,22,.55) 0%, rgba(5,34,22,.15) 19%, transparent 47%),
+    linear-gradient(180deg, rgba(5,34,22,.18), transparent 22%, transparent 74%, rgba(5,34,22,.30));
+}
+.sims-cinematic-about__veiling {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(5,34,22,.18) 0%, rgba(5,34,22,.21) 35%, rgba(5,34,22,.12) 43%, transparent 59%);
+}
+
+/* Gold goniometer. Its anchor is part of the photograph's exact coordinate
+   plane, so the aperture follows the original hands through cover and zoom. */
+.sims-cinematic-about__focal {
+  position: absolute;
+  z-index: 2;
+  left: 33.8785%;
+  top: 65.9898%;
+  width: clamp(130px, 13.25vw, 200px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.sims-cinematic-about__magnet,
+.sims-cinematic-about__lens {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.sims-cinematic-about__lens {
+  border: 1.5px solid rgba(245,224,166,.95);
+  box-shadow: 0 0 0 3px rgba(230,200,126,.23), 0 0 25px #E6C87E2e, inset 0 0 13px #F0DC9E37;
+}
+.sims-cinematic-about__spotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(127,215,166,.18), rgba(35,121,71,.08) 52%, transparent 75%);
+  -webkit-backdrop-filter: brightness(1.09) saturate(1.045);
+  backdrop-filter: brightness(1.09) saturate(1.045);
+}
+.sims-cinematic-about__outer-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid rgba(230,200,126,.4);
+  border-top-color: rgba(245,224,166,.72);
+  border-bottom-color: rgba(230,200,126,.22);
+}
+.sims-cinematic-about__inner-ring {
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(240,220,158,.22);
+  border-radius: 50%;
+}
+.sims-cinematic-about__ticks {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  animation: sims-about-degree-sweep 45s linear infinite;
+}
+.sims-cinematic-about__ticks::before,
+.sims-cinematic-about__ticks::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.sims-cinematic-about__ticks::before {
+  background: repeating-conic-gradient(from -1deg, rgba(246,222,164,.65) 0deg .62deg, transparent .62deg 5deg);
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 0 91%, #000 92% 98%, transparent 99%);
+  mask-image: radial-gradient(circle closest-side, transparent 0 91%, #000 92% 98%, transparent 99%);
+}
+.sims-cinematic-about__ticks::after {
+  background: repeating-conic-gradient(from -1deg, rgba(246,222,164,.95) 0deg 1.4deg, transparent 1.4deg 30deg);
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 0 84%, #000 85% 98%, transparent 99%);
+  mask-image: radial-gradient(circle closest-side, transparent 0 84%, #000 85% 98%, transparent 99%);
+}
+.sims-cinematic-about__axis {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 132%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(240,220,158,.42) 10%, transparent 25% 75%, rgba(240,220,158,.42) 90%, transparent);
+}
+.sims-cinematic-about__axis--horizontal { transform: translate(-50%, -50%); }
+.sims-cinematic-about__axis--vertical { transform: translate(-50%, -50%) rotate(90deg); }
+@keyframes sims-about-degree-sweep { to { transform: rotate(360deg); } }
+
+.sims-cinematic-about__expand {
+  position: absolute;
+  z-index: 3;
+  top: 27px;
+  right: clamp(20px, 3.5vw, 58px);
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(230,200,126,.42);
+  border-radius: 50%;
+  background: rgba(5,34,22,.58);
+  backdrop-filter: blur(8px);
+  color: var(--about-pale-gold);
+  cursor: pointer;
+}
+.sims-cinematic-about__expand:hover { background: rgba(11,58,38,.95); }
+.sims-cinematic-about__explore {
+  position: absolute;
+  z-index: 5;
+  bottom: 22px;
+  left: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  color: rgba(250,248,243,.78);
+  font-size: .85rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 10px 14px;
+}
+.sims-cinematic-about__explore:hover { color: var(--about-pale-gold); }
+.sims-cinematic-about__explore svg {
+  color: var(--about-gold);
+  animation: sims-about-scroll-drift 2.5s ease-in-out infinite;
+}
+@keyframes sims-about-scroll-drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+.sims-cinematic-about__explore:focus-visible,
+.sims-cinematic-about__expand:focus-visible {
+  outline: 2px solid var(--about-pale-gold);
+  outline-offset: 4px;
+}
+.sims-cinematic-about[data-in-view="false"] .sims-cinematic-about__ticks,
+.sims-cinematic-about[data-in-view="false"] .sims-cinematic-about__explore svg {
+  animation-play-state: paused;
+}
+
+@media (min-width: 900px) and (max-width: 1180px) {
+  .sims-cinematic-about__copy {
+    width: 44%;
+    margin-inline-start: 5.5%;
+  }
+  .sims-cinematic-about h2.sims-cinematic-about__title {
+    font-size: clamp(2.5rem, 4.05vw, 3.3rem);
+  }
+  .sims-cinematic-about__visual { left: 35%; }
+  .sims-cinematic-about__veiling {
+    background: linear-gradient(90deg, rgba(5,34,22,.16) 25%, rgba(5,34,22,.28) 42%, transparent 61%);
+  }
+}
+
+/* Phone and tablet: read the whole heading and body first, then the clinical
+   image emerges underneath instead of becoming a cramped two-column card. */
+@media (max-width: 899px) {
+  .sims-cinematic-about {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+  }
+  .sims-cinematic-about__copy {
+    margin: 0 auto;
+    width: min(100%, 690px);
+    padding: 64px clamp(22px, 6.3vw, 50px) 20px;
+  }
+  .sims-cinematic-about__accent { margin-bottom: 20px; width: 52px; }
+  .sims-cinematic-about h2.sims-cinematic-about__title {
+    font-size: clamp(2.4rem, 7vw, 3.8rem);
+    line-height: 1.07;
+  }
+  .sims-cinematic-about__paragraph {
+    margin-top: 23px;
+    font-size: clamp(.96rem, 2.5vw, 1.08rem);
+    line-height: 1.75;
+  }
+  .sims-cinematic-about__badges { margin-top: 24px; gap: 9px; }
+  .sims-cinematic-about__badge { font-size: .78rem; padding: 9px 12px; gap: 7px; }
+  .sims-cinematic-about__visual {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(315px, 65vw, 530px);
+    margin-top: -12px;
+  }
+  .sims-cinematic-about__reveal {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 15%, #000 83%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 15%, #000 83%, transparent 100%);
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+  }
+  .sims-cinematic-about__photo-plane { left: 50%; translate: -50% -50%; }
+  .sims-cinematic-about__photo-wash {
+    background: linear-gradient(180deg, rgba(5,34,22,.27), transparent 24%, transparent 79%, rgba(5,34,22,.22));
+  }
+  .sims-cinematic-about__veiling { display: none; }
+  .sims-cinematic-about__focal { width: clamp(102px, 23vw, 165px); }
+  .sims-cinematic-about__expand { top: 26px; right: 20px; width: 40px; height: 40px; }
+  .sims-cinematic-about__explore {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    translate: none;
+    align-self: center;
+    margin: -10px 0 82px; /* Clearance above the existing floating admissions CTA. */
+  }
+}
+@media (max-width: 355px) {
+  .sims-cinematic-about h2.sims-cinematic-about__title { font-size: 2.12rem; }
+  .sims-cinematic-about__badge { font-size: .73rem; padding: 8px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sims-cinematic-about__ticks,
+  .sims-cinematic-about__explore svg { animation: none; }
+}

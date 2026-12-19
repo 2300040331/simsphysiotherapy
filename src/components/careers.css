@@ -78,7 +78,7 @@
 @media(max-width:390px) {
   .career-list { --row:230px; }
   .career-entry h3 { font-size:19px; }
-  .career-entry article > div { flex-wrap:wrap; gap:4px 8px; }
+  .career-entry article > div > div { flex-wrap:wrap; gap:4px 8px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .careers *, .careers *::after { animation:none!important; transition:none!important; }
