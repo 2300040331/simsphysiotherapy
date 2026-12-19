@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-heading: "Playfair Display", Georgia, serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
@@ -267,7 +267,9 @@
   .marquee:not(.approval-marquee):hover .marquee-track { animation-play-state: paused; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .approval-marquee { --duration: 60s; }
+  .approval-marquee { overflow-x: auto; mask-image: none; }
+  .approval-marquee .marquee-track { animation: none; min-width: 100%; pointer-events: auto; }
+  .approval-marquee .marquee-group[aria-hidden="true"] { display: none; }
   .marquee:not(.approval-marquee) { overflow-x: auto; mask-image: none; }
   .marquee:not(.approval-marquee) .marquee-track { animation: none; min-width: 100%; }
   .marquee:not(.approval-marquee) .marquee-group[aria-hidden="true"] { display: none; }
@@ -630,7 +632,7 @@ button, a, input, textarea, select, .group, .interactive-card, .color-card, .car
   transition-property:transform,scale,translate,rotate,opacity,background-color,border-color,color,box-shadow !important;
 }
 button, input, textarea, select { transition-duration:.2s; transition-timing-function:cubic-bezier(.2,.85,.24,1) }
-button:enabled:active {scale:.97!important}
+button:enabled:not([data-sims-motion]):active {scale:.97!important}
 :is(button,a,input,textarea,select,[tabindex]):focus-visible {
   outline:3px solid #D2AC58!important; outline-offset:2px; box-shadow:0 0 0 6px rgba(8, 36, 21, 0.35);
 }
@@ -648,16 +650,16 @@ header > .overflow-y-auto {position:absolute;top:calc(100% + 12px);inset-inline:
 @keyframes breathe {from{opacity:.65;transform:scale(.8)}to{opacity:1;transform:scale(1.16)}}
 .home-hero-shade {background:linear-gradient(90deg,rgba(6, 28, 16, 0.94),rgba(8, 36, 21, 0.72) 46%,rgba(8, 36, 21, 0.12) 96%),linear-gradient(0deg,rgba(6, 28, 16, 0.88),rgba(6, 28, 16, 0.1) 76%)}
 .mesh {position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 12%,rgba(230, 200, 126, 0.24),transparent 46%),radial-gradient(ellipse at 8% 82%,rgba(19, 74, 44, 0.55),transparent 54%);animation:breathe 12s ease-in-out infinite alternate}
-main h1 {font-size:clamp(3.1rem,5vw,4.45rem);line-height:1.08;font-weight:600}
-main h2 {font-size:clamp(2.35rem,3.6vw,3.3rem);line-height:1.12;font-weight:600}
+main h1 {font-size:clamp(2.85rem,4.65vw,4.25rem);line-height:1.13;font-weight:600}
+main h2 {font-size:clamp(2.15rem,3.25vw,3.05rem);line-height:1.18;font-weight:600}
 main :is(p,li,.answer).text-sm:not(.uppercase,.hero-tag),
 main p.text-xs.leading-relaxed:not(.uppercase) {font-size:0.975rem;line-height:1.6}
-main .uppercase.text-xs {font-size:clamp(.72rem,.88vw,.78rem);font-weight:600;letter-spacing:.16em}
+main .uppercase.text-xs {font-size:clamp(.72rem,.88vw,.78rem);font-weight:600;letter-spacing:.18em}
 main .hero-tag {font-size:clamp(.75rem,1vw,.8125rem)}
 main p[class*="text-[#36453C]/"] {color:#36453C}
 @media(max-width:767px) {
-  main h1 {font-size:clamp(2.25rem,9.5vw,3rem);overflow-wrap:anywhere}
-  main h2 {font-size:clamp(1.85rem,7.8vw,2.45rem)}
+  main h1 {font-size:clamp(2rem,8.4vw,2.75rem);overflow-wrap:break-word}
+  main h2 {font-size:clamp(1.65rem,6.65vw,2.25rem)}
 }
 @media(min-width:1024px) and (max-width:1199px) {
   .nav-bar nav {gap:1rem}
@@ -710,8 +712,8 @@ main .grid .rounded-2xl.bg-white,.clinical-panel {border-radius:22px;background:
   .nav-bar .font-serif {font-size:1.12rem}
 }
 @media(prefers-reduced-motion:reduce){
-  /* The approvals ticker has its own slower autoplay and explicit pause control. */
-  *:not(.approval-marquee .marquee-track), *::before, *::after { animation:none!important }
+  /* All ambient movement stops when reduced motion is requested. */
+  *, *::before, *::after { animation:none!important }
   *,*::before,*::after {transition:none!important;scroll-behavior:auto!important}
   button:enabled:active {scale:1!important}
 }
@@ -720,7 +722,7 @@ main .grid .rounded-2xl.bg-white,.clinical-panel {border-radius:22px;background:
 .digit::before {content:attr(data-roll);position:absolute;bottom:100%;left:0;right:0;white-space:pre}
 .home-hero [aria-label="Choose a banner"] button {position:relative}
 .home-hero [aria-label="Choose a banner"] button::before {content:"";position:absolute;inset:-14px -4px}
-.home-hero-copy>div {animation:revealSlideUp .8s .18s var(--settle) both}
+.home-hero-copy>div {animation:none}
 @media (prefers-reduced-motion:reduce) {
   .home-hero-copy>div {animation:none!important}
   .color-card:hover,.alumni-voice-card:hover,.clinical-panel li:hover svg,.interactive-card:hover svg {transform:none}
@@ -803,4 +805,88 @@ main .grid .rounded-2xl.bg-white,.clinical-panel {border-radius:22px;background:
 }
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   .mou-orbit { animation: mou-drift 7s ease-in-out infinite; }
+}
+
+
+/* Editorial system: body inheritance, optical heading hierarchy, and safe motion.
+   Keep the existing color tokens and component-specific semantic utilities intact. */
+:root { --sims-ease: cubic-bezier(.22,1,.36,1); }
+body { font-family: var(--font-body); line-height: 1.65; }
+:where(input,textarea,select,button,table,th,td,nav,caption,figcaption) { font-family: var(--font-body); }
+:where(p,li,blockquote) { line-height: 1.65; }
+h1,h2,h3,h4,h5,h6,.font-editorial { font-kerning: normal; letter-spacing: -.025em; }
+:where(h1,h2,h3) :is(em,.editorial-accent) { font-family: var(--font-heading); font-style: italic; }
+.editorial-accent { font-style: italic; }
+:where(main,footer) .uppercase.text-xs, .editorial-eyebrow { letter-spacing: .18em; }
+.editorial-eyebrow { font-family: var(--font-body); text-transform: uppercase; font-weight: 600; }
+main { min-width: 0; overflow-x: hidden; }
+@supports (overflow: clip) { main { overflow-x: clip; } }
+.sims-motion-grid > * { min-width: 0; }
+.sims-motion-rule { display: block; height: 1px; width: 3.5rem; background: #D2AC58; transform-origin: left center; }
+.sims-motion-rule--vertical { width: 1px; height: 3rem; transform-origin: center top; }
+.sims-counter { font-family: var(--font-heading); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sims-counter-visual { display:inline-block; font-variant-numeric:tabular-nums; }
+.sims-ambient-ring { animation: sims-orbit 50s linear infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes sims-orbit { to { transform: rotate(360deg); } }
+.sims-float-cue { animation:floatGentle 4.5s ease-in-out infinite; }
+.sims-gold-ticker { --gap: 2.5rem; --duration: 40s; }
+.sims-ticker-shell { position:relative; display:flex; align-items:center; border-top: 1px solid #D2AC5845; border-bottom:1px solid #D2AC5845; background:#082415; color:#F0DC9E; }
+.sims-ticker-shell .marquee { flex:1; min-width:0; }
+.sims-ticker-shell .marquee-group { align-items:center; justify-content:space-evenly; padding-block:.65rem; }
+.sims-ticker-shell .sims-ticker-entry { flex:none; display:inline-flex; align-items:center; gap:.75rem; font-size:.72rem; font-weight:600; text-transform:uppercase; letter-spacing:.18em; white-space:nowrap; }
+.sims-ticker-shell .sims-ticker-entry::before { content:""; display:inline-block; width:5px; height:5px; background:#D2AC58; transform:rotate(45deg); }
+.sims-ticker-pause { flex:none; width:34px; height:34px; margin-inline:6px 12px; border:1px solid #D2AC5855; border-radius:50%; display:grid; place-items:center; color:#F0DC9E; }
+.sims-ticker-pause:focus-visible { outline:2px solid #F0DC9E; outline-offset:2px; }
+@media (prefers-reduced-motion:reduce) {
+  .sims-ambient-ring,.sims-float-cue,.marquee-track,.hero-tag { animation:none!important }
+  .sims-gold-ticker { overflow-x:auto; mask-image:none; }
+  .sims-gold-ticker .marquee-track { min-width:100%; }
+  .sims-gold-ticker .marquee-group[aria-hidden="true"] { display:none; }
+  .sims-ticker-pause { display:none; }
+}
+.line-mask > .sims-heading-reveal { animation: none; }
+
+.home-hero-photo { animation:none; }
+#founder-heading { font-family:var(--font-body); letter-spacing:.18em; }
+@media(min-width:1200px) {
+  .nav-bar .font-serif { font-size:clamp(1.1rem,1.6vw,1.43rem); }
+}
+@media(max-width:639px) {
+  .nav-bar .font-serif { font-size:1.1rem; }
+}
+main article h2 { font-size:clamp(1.25rem,1.8vw,1.6rem); line-height:1.25; font-weight:600; }
+.sims-ticker-shell { isolation:isolate; overflow:hidden; }
+.sims-ticker-shell::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(110deg, transparent 35%, #D2AC581c 50%, transparent 65%);
+  transform:translateX(-110%); animation:sims-ticker-shimmer 12s linear infinite;
+}
+@keyframes sims-ticker-shimmer { 45%,100% { transform:translateX(110%); } }
+@media(prefers-reduced-motion:reduce) { .sims-ticker-shell::after { animation:none; } }
+@media(prefers-reduced-motion:no-preference) {
+  .sims-dialog-enter { animation:sims-dialog-in .42s var(--sims-ease) both; }
+  .sims-dropdown-enter { animation:sims-dropdown-in .24s var(--sims-ease) both; transform-origin:top; }
+  button:not(:disabled):not([data-sims-motion]):active { scale:.985; }
+}
+@keyframes sims-dialog-in { from { opacity:0; transform:translateY(12px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes sims-dropdown-in { from { opacity:0; transform:translateY(-6px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+
+
+/* Cross-route editorial inheritance and compositor-friendly motion ownership. */
+:where(html, body, #root) { font-family: var(--font-body); }
+:where(option, optgroup, label, legend, dialog, [role="dialog"], [role="menu"]) { font-family: var(--font-body); }
+:where(main, footer, [role="dialog"], [role="menu"]) :is(p, span, div, label, small):is(.uppercase.text-xs, .uppercase[class*="tracking-"]) {
+  font-family: var(--font-body);
+  letter-spacing: .18em;
+}
+[data-sims-motion] {
+  transition-property: color, background-color, border-color, box-shadow !important;
+}
+html, body { overflow-x: hidden; }
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
+.sims-ticker-shell[data-paused="true"]::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  [data-sims-motion] { transition: none !important; }
 }
