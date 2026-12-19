@@ -113,17 +113,19 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           type="button"
           onClick={() => handleSelectPage('home')}
-          className="inline-flex min-w-0 items-center gap-2 sm:gap-3 group cursor-pointer text-left"
+          className="site-brand inline-flex min-w-0 items-center gap-2 sm:gap-3 cursor-pointer text-left"
         >
-          <span className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-white border border-[#D2AC58]/55 p-1 flex items-center justify-center shadow-xs shrink-0 overflow-hidden transition-transform duration-200 group-hover:scale-105">
+          <span className="site-brand__crest w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center shrink-0">
             <SafeImage
               src={logoUrl}
               alt="SIMS Group of Institutions Crest"
               className="w-full h-full object-contain"
             />
           </span>
-          <span className="font-serif text-xl leading-tight sm:text-[26px] font-bold tracking-tight text-[#0F3D24] xl:whitespace-nowrap">
-              {brandName}
+          <span className="site-brand__name">
+            {brandName === 'SIMS College of Physiotherapy' ? (
+              <><span className="site-brand__title">SIMS</span><span className="site-brand__subtitle">College of Physiotherapy</span></>
+            ) : <span className="site-brand__title">{brandName}</span>}
           </span>
         </button>
 

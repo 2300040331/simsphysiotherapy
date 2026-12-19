@@ -46,7 +46,7 @@ function ArcCard({ item, slot, count, position, entrance, reduced, mobile, acces
     <motion.article className="curved-arc-card" aria-hidden={!accessible || undefined}
       style={{ x, rotateY, z, scale, opacity, pointerEvents }}>
       <button type="button" className="curved-arc-card-button" tabIndex={accessible ? 0 : -1}
-        aria-label={item.title + ' — ' + item.description}
+        aria-label={item.description ? item.title + ' — ' + item.description : item.title}
         onPointerEnter={e => { if (e.pointerType === 'mouse') emphasis.set(1); }}
         onPointerLeave={() => emphasis.set(0)}
         onFocus={() => emphasis.set(1)} onBlur={() => emphasis.set(0)}
@@ -106,7 +106,7 @@ function GalleryDialog({ items, index, onNavigate, onClose, textOnly }: {
         <div className="curved-dialog-copy">
           {textOnly && item.year && <span className="curved-arc-year">{item.year}</span>}
           <h3 id={title}>{item.title}</h3>
-          <p>{item.description}</p>
+          {item.description && <p>{item.description}</p>}
           {!textOnly && <span className="curved-dialog-caption">{item.imageAlt}</span>}
           {textOnly && <div className="curved-gallery-actions">
             <button className="curved-dialog-control" aria-label="Previous milestone" onClick={() => onNavigate(wrap(index - 1, items.length))}><ChevronLeft size={22}/></button>
@@ -243,7 +243,7 @@ export function CurvedImageCarousel({ items, label, textOnly = false }: { items:
           })}
         </div>
       </div>
-      {!textOnly && <div className="curved-gallery-detail" aria-live="off">
+      {!textOnly && items[active].description && <div className="curved-gallery-detail" aria-live="off">
         <p>{items[active].description}</p>
       </div>}
       <div className="curved-gallery-actions">

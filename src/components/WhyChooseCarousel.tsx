@@ -10,7 +10,10 @@ const benefitPhotos: Omit<CurvedGalleryItem, 'description'>[] = [
   { title: 'Research & Learning', image: FACILITIES[4].images[0].src, imageAlt: FACILITIES[4].images[0].caption },
   { title: 'Global Alumni Network', image: '/assets/sims/physio/1794209095WhatsApp_Image_2026-11-05_at_10.36.59_AM.jpeg', imageAlt: 'SIMS graduation day' },
 ];
-const items = INSTITUTION_DETAILS.why.map((description, i) => ({ ...benefitPhotos[i], description }));
+const items = INSTITUTION_DETAILS.why.map((description, i) => ({
+  ...benefitPhotos[i],
+  description: i === 0 ? '' : description,
+}));
 
 export function WhyChooseCarousel() {
   return (

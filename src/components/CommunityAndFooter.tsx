@@ -2,7 +2,6 @@ import { GoldRule, MotionGrid } from './MotionPrimitives';
 import { LeadershipGallery } from './LeadershipGallery';
 import { motion } from 'framer-motion';
 import { NewsChronicle } from './NewsChronicle';
-import './InstitutionDirectory.css';
 import React, { useState } from 'react';
 import { EligibilityChecker } from './InstitutionDetails';
 import { AlumniVoices } from './AlumniVoices';
@@ -18,9 +17,8 @@ import {
   CONTACT_INFO,
   FAQS,
   PageId,
-  SISTER_INSTITUTIONS,
 } from '../data/simsData';
-import { LightboxImage, Reveal, TiltCard } from './MotionPrimitives';
+import { LightboxImage, Reveal } from './MotionPrimitives';
 
 interface CommunityAndFooterProps {
   onNavigate: (page: PageId) => void;
@@ -73,51 +71,6 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
       <section className="py-10 sm:py-14 ivory-subtle-grain overflow-hidden">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-10 sm:space-y-14">
           <LeadershipGallery onOpenLightbox={onOpenLightbox} />
-
-          {/* SIMS Group of Institutions Directory */}
-          <div>
-            <Reveal>
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-                <div>
-                  <GoldRule className="mb-3" />
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#967227] mb-2">
-                    SIMS Group of Institutions · Since 1978
-                  </p>
-                  <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#0F3D24]">
-                    Our <em className="editorial-accent">Multidisciplinary Institutions</em>
-                  </h2>
-                </div>
-                <p className="text-sm text-[#36453C] max-w-md">
-                  Eight specialized colleges cultivating excellence across Physiotherapy, Pharmacy, Nursing, Life Sciences, and Education.
-                </p>
-              </div>
-            </Reveal>
-
-            <MotionGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {SISTER_INSTITUTIONS.map((inst, idx) => (
-                <Reveal key={inst.name} delay={idx * 45}>
-                  <a
-                    href={inst.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="institution-card block h-full p-5 rounded-xl"
-                    data-tone={idx % 4}
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="color-card-badge tabular-nums">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <ArrowUpRight className="color-card-arrow h-5 w-5" />
-                    </div>
-                    <h3 className="font-serif text-xl font-semibold mt-3">
-                      {inst.name}
-                    </h3>
-                    <p className="text-xs mt-1.5">{inst.focus}</p>
-                  </a>
-                </Reveal>
-              ))}
-            </MotionGrid>
-          </div>
         </div>
       </section>
 

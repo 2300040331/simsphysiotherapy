@@ -10,7 +10,7 @@ import {
 } from 'framer-motion';
 import { ArrowDown, Award, Landmark, Maximize2 } from 'lucide-react';
 import { INSTITUTION_DETAILS } from '../data/simsData';
-import { SafeImage, AnimatedCounter } from './MotionPrimitives';
+import { SafeImage } from './MotionPrimitives';
 import './AboutShowcase.css';
 
 // Preserve the gallery's identity and the existing clinical lightbox in App.tsx.
@@ -33,8 +33,8 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const depthSpring = { stiffness: 100, damping: 24, mass: 0.85 };
 const lensSpring = { stiffness: 145, damping: 23, mass: 0.7 };
 const badges = [
-  { icon: Award, label: '3+ Decades of Excellence' },
-  { icon: Landmark, label: 'Dr. NTR UHS Affiliated' },
+  { icon: Award, label: 'BPT & MPT Programs' },
+  { icon: Landmark, label: 'Hands-On Hospital Training' },
 ] as const;
 
 function useFinePointer() {
@@ -199,7 +199,7 @@ export function AboutShowcase({ onOpen }: { onOpen: () => void }) {
               }}
             >
               <Icon aria-hidden="true" size={18} strokeWidth={1.65} />
-              <span>{i === 0 ? <><AnimatedCounter target={3} suffix="+" delay={1.3} startWhen={show} />{label.slice(2)}</> : label}</span>
+              <span>{label}</span>
             </motion.span>
           ))}
         </div>
