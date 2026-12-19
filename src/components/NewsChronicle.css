@@ -2,7 +2,7 @@
   overflow-x: hidden;
   background: #faf8f3;
   color: #0b3a26;
-  padding: clamp(3.5rem, 7vw, 7rem) 0;
+  padding: clamp(2.5rem, 4.5vw, 4.5rem) 0;
   scroll-margin-top: 6rem;
   font-family: var(--font-body);
 }

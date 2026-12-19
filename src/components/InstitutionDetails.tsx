@@ -62,7 +62,7 @@ export function ClinicalFacilities() {
     { title: 'Infrastructure', items: INSTITUTION_DETAILS.infrastructure },
   ];
   return (
-    <section className="ivory-subtle-grain py-16 sm:py-24">
+    <section className="ivory-subtle-grain py-10 sm:py-14">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <Reveal><GoldRule className="mb-3" />
         <p className="text-xs font-semibold uppercase tracking-widest text-[#967227]">Student experience</p>

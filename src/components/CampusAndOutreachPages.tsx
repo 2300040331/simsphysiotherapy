@@ -49,8 +49,8 @@ export const ResearchPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         subtitle="SIMS College of Physiotherapy integrates workshops, national conferences, and 150-seat Conference Hall CMEs directly into academic life."
       />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
           <Reveal delay={70} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-5">
               <GoldRule className="mb-3" />
@@ -162,8 +162,8 @@ export const PlacementsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
 
       <CareerTimeline />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
           <Reveal delay={70} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Placement Overview */}
             <div className="lg:col-span-6 space-y-6">
@@ -429,7 +429,7 @@ export const NewsPage: React.FC<SharedPageProps> = ({
         subtitle={`Synced archive of all ${SYNCED_PRESS_EVENTS.length} campus events, workshops, convocation ceremonies, awareness rallies, and MoU signings with multi-photo galleries.`}
       />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Search & Filters */}
           <Reveal delay={70} className="rounded-2xl bg-white border border-[#0F3D24]/12 p-5 sm:p-6 space-y-4">
@@ -614,7 +614,7 @@ export const OutreachPage: React.FC<SharedPageProps> = ({
         subtitle="Offering health support, rehabilitation screenings, free medicines, menstrual hygiene education, and Poshan Mahan nutrition awareness to rural and underserved communities."
       />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <Reveal delay={70} className="emerald-panel-mesh rounded-2xl text-[#FAF8F3] p-8 sm:p-10 border border-[#E6C87E]/30 shadow-[0_20px_50px_-14px_rgba(6,28,16,0.38)]">
             <MotionGrid className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -709,8 +709,8 @@ export const AlumniPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         subtitle="Graduates from over 20 Indian states serving across India’s leading hospital networks and 10+ international healthcare destinations."
       />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
           <AlumniVoices />
 
           <Reveal delay={70} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -855,7 +855,7 @@ export const ContactPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         subtitle="Visit our campus on the Guntur–Vijayawada Highway or write to our Admissions Office and Clinical OPD Desk."
       />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <Reveal delay={70} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-4">

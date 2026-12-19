@@ -59,8 +59,8 @@ export const AboutPage: React.FC<SharedPageProps> = ({
       />
 
       {/* Interactive Narrative + All Four Pillars */}
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
           {/* Interactive Focus View */}
           <Reveal delay={70} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5">
@@ -177,8 +177,8 @@ export const AboutPage: React.FC<SharedPageProps> = ({
       <FounderMessage />
 
       {/* Leadership, Approvals & Sister Institutions */}
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
           <Reveal delay={70}>
             <GoldRule className="mb-3" />
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24] mb-8">
@@ -275,8 +275,8 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
         subtitle="Undergraduate (BPT) with 2nd-year clinical training and Andhra Pradesh’s pioneer Postgraduate (MPT) program across four clinical specialties."
       />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
           {/* BPT Section */}
           <Reveal delay={70} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
@@ -486,7 +486,7 @@ export const InfrastructurePage: React.FC<SharedPageProps> = ({
 
       <ClinicalFacilities />
 
-      <section className="py-16 sm:py-24 ivory-subtle-grain overflow-x-hidden">
+      <section className="py-10 sm:py-14 ivory-subtle-grain overflow-x-hidden">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <InfrastructureMosaic onOpenLightbox={onOpenLightbox} />
         </div>
@@ -513,8 +513,8 @@ export const AdmissionsPage: React.FC<SharedPageProps> = ({
         subtitle="SIMS College of Physiotherapy follows the official admission and eligibility criteria prescribed by Dr. NTR University of Health Sciences (Dr. NTRUHS)."
       />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
           <Reveal delay={70} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-6">
               <div className="rounded-2xl bg-white border border-[#0F3D24]/12 p-7 sm:p-8">
@@ -596,7 +596,7 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         subtitle="Official Dr. NTRUHS University academic distinction records alongside NIRF sanctioned intake, IPR, consultancy, sustainability, and faculty disclosures."
       />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           {/* University Distinctions Table (results.php) */}
           <Reveal delay={70} className="rounded-2xl bg-white border border-[#0F3D24]/12 overflow-hidden">
@@ -713,7 +713,7 @@ export const MousPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         subtitle="We believe in constructive partnerships and collaborations to provide the best possible exposure and diverse learning experience for our students."
       />
 
-      <section className="py-16 sm:py-24 bg-[#FAF8F3]">
+      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <Reveal delay={70} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {MOUS.map((mou, idx) => (

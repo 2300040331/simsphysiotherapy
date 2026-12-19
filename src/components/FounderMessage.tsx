@@ -23,8 +23,8 @@ export function FounderMessage() {
   const rotateY = useSpring(0, {stiffness:145, damping:26});
   const clamp = (v:number) => Math.max(-4, Math.min(4,v));
   return (
-    <section aria-labelledby="founder-heading" className="overflow-hidden bg-ivory">
-      <div className="founder-panel relative isolate mx-auto max-w-[1440px] overflow-hidden text-ivory sm:rounded-3xl">
+    <section aria-labelledby="founder-heading" className="overflow-hidden bg-ivory px-4 sm:px-6 lg:px-8">
+      <div className="founder-panel relative isolate mx-auto max-w-[1280px] overflow-hidden text-ivory rounded-2xl sm:rounded-3xl">
       <svg aria-hidden className="pointer-events-none absolute inset-0 -z-10 size-full opacity-[.03]">
         <filter id="founder-grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" /></filter>
         <rect width="100%" height="100%" filter="url(#founder-grain)" />
@@ -32,7 +32,7 @@ export function FounderMessage() {
       <div aria-hidden className="founder-dust">{Array.from({length:64}, (_,i) => (
         <i key={i} style={{left:(i*37%100)+'%', top:(50+17*Math.sin((i*37%100)*.075)+i*13%11)+'%', animationDelay:-i*.67+'s'}}/>
       ))}</div>
-      <div className="mx-auto grid max-w-[1340px] items-center gap-12 px-5 py-12 sm:px-10 lg:grid-cols-[29%_minmax(0,1fr)] lg:gap-[6%] lg:py-16">
+      <div className="mx-auto grid max-w-[1280px] items-center gap-6 px-5 py-7 sm:px-8 lg:grid-cols-[29%_minmax(0,1fr)] lg:gap-[4%] lg:py-10">
         <motion.figure initial={reduced?false:{opacity:0,x:-distance}} whileInView={{opacity:1,x:0}} viewport={CINEMATIC_VIEWPORT} transition={{duration:reduced?0:.82,ease:CINEMATIC_EASE}} className="relative mx-auto w-[68%] max-w-[295px] lg:w-[78%]"
           style={reduced ? {} : {transformPerspective:950, rotateX, rotateY, transformStyle:'preserve-3d'}}
           onPointerMove={e => {

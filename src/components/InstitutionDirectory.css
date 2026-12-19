@@ -1,0 +1,53 @@
+.institution-card {
+  --directory-deep: #0b3a26;
+  --directory-wash: #dce9da;
+  --directory-line: #9bb89e;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(145deg, var(--directory-wash), color-mix(in srgb, var(--directory-wash) 68%, #faf8f3));
+  border: 1px solid var(--directory-line);
+  color: #14251c;
+  box-shadow: 0 7px 20px -16px #0b3a2660;
+  transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s, background-color .3s, color .3s;
+}
+.institution-card[data-tone="1"] {
+  --directory-deep: #573522;
+  --directory-wash: #edddc7;
+  --directory-line: #c5aa8d;
+}
+.institution-card[data-tone="2"] {
+  --directory-deep: #76571b;
+  --directory-wash: #f0e1b6;
+  --directory-line: #cdb477;
+}
+.institution-card[data-tone="3"] {
+  --directory-deep: #194c40;
+  --directory-wash: #d5e6df;
+  --directory-line: #9cb9ad;
+}
+.institution-card .color-card-badge {
+  background: #faf8f380;
+  color: var(--directory-deep);
+  border-color: var(--directory-line);
+}
+.institution-card .color-card-arrow { color: var(--directory-deep); }
+.institution-card h3 { color: #14251c; }
+.institution-card p { color: #36453c; }
+.institution-card:hover, .institution-card:focus-visible {
+  z-index: 2;
+  transform: translateY(-5px) scale(1.035);
+  background: linear-gradient(145deg, var(--directory-deep), color-mix(in srgb, var(--directory-deep) 82%, #052216));
+  border-color: var(--directory-deep);
+  box-shadow: 0 16px 30px -12px color-mix(in srgb, var(--directory-deep) 45%, transparent);
+}
+.institution-card:hover h3, .institution-card:focus-visible h3,
+.institution-card:hover p, .institution-card:focus-visible p,
+.institution-card:hover .color-card-arrow, .institution-card:focus-visible .color-card-arrow { color: #faf8f3; }
+.institution-card:hover .color-card-badge, .institution-card:focus-visible .color-card-badge {
+  background: #e5c76b; color: #052216; border-color: #c8a951;
+}
+.institution-card h3, .institution-card p { transition: color .25s; }
+@media (prefers-reduced-motion: reduce) {
+  .institution-card, .institution-card h3, .institution-card p { transition: none; }
+  .institution-card:hover, .institution-card:focus-visible { transform: none; }
+}

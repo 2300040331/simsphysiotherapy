@@ -1,6 +1,7 @@
 import { GoldRule, MotionGrid } from './MotionPrimitives';
 import { AlumniFootprint } from './AlumniFootprint';
 import { OutcomeCounters } from './OutcomeCounters';
+import { StatutoryApprovals } from './StatutoryApprovals';
 import { MouConstellation } from './MouConstellation';
 import { InfrastructureMosaic } from './InfrastructureMosaic';
 import React, { useState } from 'react';
@@ -95,7 +96,7 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
       </section>
 
       {/* SECTION 5: CLINICAL FACILITIES & INTERACTIVE GALLERY */}
-      <section id="facilities" className="py-20 sm:py-28 ivory-subtle-grain">
+      <section id="facilities" className="py-10 sm:py-16 ivory-subtle-grain">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -154,8 +155,8 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
       </section>
 
       {/* SECTION 6: MOUS, RESEARCH, CPD WORKSHOPS & GLOBAL PLACEMENTS */}
-      <section className="py-20 sm:py-28 bg-[#FAF8F3] border-y border-[#E9DEC7]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+      <section className="py-10 sm:py-16 bg-[#FAF8F3] border-y border-[#E9DEC7]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
           {/* MoUs & Industry Collaborations */}
           <div>
             <Reveal>
@@ -189,6 +190,8 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
           </div>
 
           <OutcomeCounters onExplore={() => onNavigate('research')} />
+
+          <StatutoryApprovals />
 
           <AlumniFootprint onExplore={() => onNavigate('placements')} />
         </div>

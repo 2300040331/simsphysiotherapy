@@ -1,7 +1,7 @@
 .outcome-section {
   overflow-x: hidden;
   scroll-margin-top: 7rem;
-  padding-top: clamp(3rem, 6vw, 6rem);
+  padding-top: 0;
   background: #faf8f3;
   color: #0b3a26;
   font-family: var(--font-body);
@@ -163,6 +163,15 @@
 .outcome-cta:hover { box-shadow: 0 0 20px #e5c76b55; }
 .outcome-pause { width: 36px; height: 36px; color: #e5c76b; background: #ffffff0d; }
 .outcome-showcase button:focus-visible { outline: 2px solid #fff3c4; outline-offset: 4px; }
+.outcome-showcase .outcome-ring-button:focus-visible {
+  outline: none !important;
+  box-shadow: none;
+}
+.outcome-ring-button:focus-visible .outcome-ring-face {
+  outline: 2px solid #e5c76b;
+  outline-offset: 3px;
+  border-radius: 50%;
+}
 .outcome-showcase[data-paused="true"] .outcome-ticks,
 .outcome-showcase[data-paused="true"] .outcome-orbit { animation-play-state: paused; }
 @keyframes outcome-clock-rotate { to { transform: rotate(360deg); } }
