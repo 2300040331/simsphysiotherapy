@@ -24,9 +24,9 @@ function PulseNetwork({ active }: { active: number | null }) {
             const hub = layout === 2 ? (left ? 960 : 40) : 500;
             const middle = layout === 2 ? y + 32 : 250;
             return (
-              <g key={i} stroke={lit ? '#C5A85C' : '#1A4331'} fill="none"
+              <g key={i} stroke={lit ? '#D2AC58' : '#0F3D24'} fill="none"
                 className="transition-opacity duration-300" opacity={lit ? .95 : .16}
-                style={{ filter: lit ? 'drop-shadow(0 0 4px #C5A85C)' : undefined }}>
+                style={{ filter: lit ? 'drop-shadow(0 0 4px #D2AC58)' : undefined }}>
                 <path vectorEffect="non-scaling-stroke" strokeWidth={lit ? 2 : 1}
                   transform={`translate(${hub} ${middle}) scale(${left ? -1 : 1} 1)`}
                   d={`M0 0 ${pulse} Q${Math.abs(x - hub)} 0 ${Math.abs(x - hub)} ${y - middle}`} />
@@ -76,7 +76,7 @@ export function MouConstellation() {
               transition={reduced ? { duration: 0 } : { duration: .25 }}
               className={`block w-full cursor-pointer rounded-[2.25rem] border p-6 text-left backdrop-blur-md transition-[box-shadow,border-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest
                 ${dark ? 'bg-forest/95 text-white' : 'bg-white/90 text-forest'}
-                ${open ? 'border-gold shadow-[0_18px_44px_-14px_#C5A85C88,0_0_12px_#C5A85C55]' : 'border-gold/35 shadow-[0_14px_36px_-18px_#1A43314D]'}`}>
+                ${open ? 'border-gold shadow-[0_18px_44px_-14px_#D2AC5888,0_0_12px_#D2AC5855]' : 'border-gold/35 shadow-[0_14px_36px_-18px_#0F3D244D]'}`}>
               <span className="flex items-center gap-3">
                 <span className={`grid size-11 shrink-0 place-items-center rounded-full border border-gold/50 bg-gold/10 ${dark ? 'text-gold' : 'text-forest'}`}>
                   <Icon aria-hidden size={23} strokeWidth={1.6} />

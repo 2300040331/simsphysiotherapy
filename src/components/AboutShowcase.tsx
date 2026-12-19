@@ -23,12 +23,12 @@ export function AboutShowcase({ onOpen }: { onOpen: () => void }) {
   const farY = useTransform(plane.y, n => -n);
 
   return (
-    <section id="about" className="bg-[#FAF9F5] py-14 sm:py-20">
+    <section id="about" className="ivory-subtle-grain py-14 sm:py-20">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="about-showcase relative isolate grid items-center overflow-hidden rounded-3xl border border-[#C5A85C]/40 text-[#FAF9F5]">
-          <Shield aria-hidden strokeWidth={0.35} className="pointer-events-none absolute -bottom-24 -left-16 -z-10 size-80 text-[#C5A85C] opacity-[.09]" />
+        <div className="about-showcase relative isolate grid items-center overflow-hidden rounded-3xl border border-[#E6C87E]/45 text-[#FAF8F3]">
+          <Shield aria-hidden strokeWidth={0.35} className="pointer-events-none absolute -bottom-24 -left-16 -z-10 size-80 text-[#E6C87E] opacity-[.09]" />
           <div className="min-w-0">
-            <motion.div aria-hidden className="mb-6 h-[3px] w-16 origin-left rounded-full bg-[#C5A85C]"
+            <motion.div aria-hidden className="mb-6 h-[3px] w-16 origin-left rounded-full bg-gradient-to-r from-[#F4E1AC] to-[#C9A452]"
               initial={reduced ? false : {scaleX:0}} whileInView={{scaleX:1}} viewport={viewport}
               transition={{duration:reduced ? 0 : .7, ease}} />
             <motion.h2 initial={reduced ? false : "hidden"} whileInView="shown" viewport={viewport} className="overflow-hidden font-serif font-semibold tracking-tight">
@@ -38,10 +38,10 @@ export function AboutShowcase({ onOpen }: { onOpen: () => void }) {
                   shown:{y:'0%', opacity:1, filter:'blur(0px)'}
                 }}
                 transition={{duration:reduced ? 0 : .8, ease}}>
-                About SIMS College of <span className="text-[#C5A85C]">Physiotherapy</span>
+                About SIMS College of <span className="text-[#F0DC9E]">Physiotherapy</span>
               </motion.span>
             </motion.h2>
-            <p className="mt-4 text-base leading-[1.8] text-[#FAF9F5]/85 sm:text-lg">
+            <p className="mt-4 text-base leading-[1.8] text-[#FAF8F3]/85 sm:text-lg">
               {parts.map((part, i) => i % 2 ? <strong key={i}>{part}</strong> : part)}
             </p>
           </div>

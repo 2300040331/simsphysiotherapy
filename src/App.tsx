@@ -234,7 +234,7 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-[#FAF9F5] text-[#3D4440] flex flex-col">
+    <div id="top" className="min-h-screen bg-[#FAF8F3] text-[#14251C] flex flex-col">
       <ScrollProgressBar />
       <Navbar
         activePage={activePage}
@@ -250,9 +250,9 @@ export default function App() {
       <MagneticButton
         type="button"
         onClick={() => handleOpenEnquiry()}
-        className="enquiry fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 px-4 sm:px-5 h-11 rounded-full bg-[#1A4331] text-[#FAF9F5] text-xs sm:text-sm font-semibold shadow-xl border border-[#C5A85C]/65 hover:bg-[#1A4331] hover:scale-[1.03] active:scale-[0.98] transition-all duration-150 cursor-pointer whitespace-nowrap"
+        className="enquiry fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center gap-2.5 px-4 sm:px-5 h-11 rounded-full emerald-panel-mesh text-[#FCF9F2] text-xs sm:text-sm font-semibold shadow-xl border border-[#E6C87E]/65 hover:scale-[1.03] active:scale-[0.98] transition-all duration-150 cursor-pointer whitespace-nowrap"
       >
-        <GraduationCap className="w-4 h-4 text-[#E8D49E] shrink-0" />
+        <GraduationCap className="w-4 h-4 text-[#F0DC9E] shrink-0" />
         <span>Admissions Enquiry</span>
       </MagneticButton>
 

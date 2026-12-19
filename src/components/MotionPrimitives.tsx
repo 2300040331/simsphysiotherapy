@@ -187,14 +187,14 @@ export function RevealText({children, delay=0}: React.PropsWithChildren<{delay?:
 
 export function Pill({id, gold=false}: {id:string; gold?:boolean}) {
   return <motion.span aria-hidden layoutId={id} transition={spring}
-    className={'absolute inset-0 -z-10 rounded-full ' + (gold ? 'bg-[#C5A85C]' : 'bg-[#1A4331]')} />;
+    className={'absolute inset-0 -z-10 rounded-full ' + (gold ? 'bg-[#D2AC58]' : 'bg-[#0F3D24]')} />;
 }
 
 export function ScrollProgressBar() {
   const {scrollYProgress} = useScroll();
   const smooth = useSpring(scrollYProgress, { stiffness:380, damping:40 });
   const reduced = useReducedMotion();
-  return <motion.div aria-hidden className="fixed inset-x-0 top-0 z-[80] h-[3px] origin-left bg-[#C5A85C] pointer-events-none"
+  return <motion.div aria-hidden className="fixed inset-x-0 top-0 z-[80] h-[3px] origin-left bg-[#D2AC58] pointer-events-none"
     style={{scaleX: reduced ? scrollYProgress : smooth}} />;
 }
 
@@ -216,7 +216,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
       <div
         role="img"
         aria-label={alt || fallbackTitle || 'SIMS College of Physiotherapy'}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#1A4331] to-[#1A4331] text-[#E8D49E] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#082415] to-[#0F3D24] text-[#F0DC9E] p-6 text-center ${className}`}
       >
         <img
           src={SIMS_CREST_LOGO}
@@ -308,14 +308,14 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Campus photo gallery viewer"
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1A4331]/92 backdrop-blur-md p-4 sm:p-8"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-[#061C10]/92 backdrop-blur-md p-4 sm:p-8"
       onClick={onClose}
     >
       <div
         className="relative max-w-5xl w-full flex flex-col items-center"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="w-full flex items-center justify-between text-[#E8D49E] mb-4">
+        <div className="w-full flex items-center justify-between text-[#F0DC9E] mb-4">
           <span className="text-xs font-medium tracking-widest uppercase tabular-nums">
             Photo {activeIndex + 1} of {images.length}
           </span>
@@ -323,18 +323,18 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close gallery"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#C5A85C]/40 text-[#FAF9F5] hover:bg-[#C5A85C] hover:text-[#1A4331] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#D2AC58]/40 text-[#FAF8F3] hover:bg-[#D2AC58] hover:text-[#0F3D24] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="relative w-full overflow-hidden rounded-2xl border border-[#C5A85C]/30 bg-[#1A4331] shadow-2xl">
+        <div className="relative w-full overflow-hidden rounded-2xl border border-[#E6C87E]/35 bg-[#082415] shadow-2xl">
           <SafeImage
             key={current.src}
             src={current.src}
             alt={current.caption}
-            className="w-full max-h-[72vh] object-contain mx-auto bg-[#1A4331]"
+            className="w-full max-h-[72vh] object-contain mx-auto bg-[#082415]"
           />
 
           {images.length > 1 && (
@@ -343,7 +343,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 type="button"
                 aria-label="Previous photo"
                 onClick={() => onNavigate((activeIndex - 1 + images.length) % images.length)}
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#1A4331]/85 border border-[#C5A85C]/40 text-[#FAF9F5] flex items-center justify-center hover:bg-[#C5A85C] hover:text-[#1A4331] transition-colors cursor-pointer"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#082415]/88 border border-[#E6C87E]/45 text-[#FAF8F3] flex items-center justify-center hover:bg-[#D2AC58] hover:text-[#082415] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -351,7 +351,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
                 type="button"
                 aria-label="Next photo"
                 onClick={() => onNavigate((activeIndex + 1) % images.length)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#1A4331]/85 border border-[#C5A85C]/40 text-[#FAF9F5] flex items-center justify-center hover:bg-[#C5A85C] hover:text-[#1A4331] transition-colors cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#082415]/88 border border-[#E6C87E]/45 text-[#FAF8F3] flex items-center justify-center hover:bg-[#D2AC58] hover:text-[#082415] transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -359,7 +359,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
           )}
         </div>
 
-        <p className="mt-4 text-center text-sm sm:text-base text-[#FAF9F5] font-medium max-w-2xl">
+        <p className="mt-4 text-center text-sm sm:text-base text-[#FAF8F3] font-medium max-w-2xl">
           {current.caption}
         </p>
       </div>

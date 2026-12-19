@@ -1,40 +1,44 @@
 .founder-panel {
-  background: radial-gradient(ellipse at 18% 40%, #c5a85c45, transparent 34%),
-    linear-gradient(115deg,#1A4331,#143325 85%);
+  background:
+    radial-gradient(circle at 76% 14%, rgba(232, 198, 120, 0.22), transparent 42%),
+    radial-gradient(circle at 18% 42%, rgba(92, 54, 26, 0.28), transparent 52%),
+    linear-gradient(128deg, #1E1109 0%, #2C180D 36%, #3D2212 64%, #1A0E07 100%);
+  box-shadow: 0 32px 72px rgba(9, 4, 2, 0.55), inset 0 1px rgba(244, 225, 172, 0.28);
+  border: 1px solid rgba(230, 200, 126, 0.28);
 }
 .founder-bezel, .founder-plaque {
-  background: linear-gradient(125deg,#866932,#f6e6b8 24%,#c5a85c 43%,#957138 65%,#ecd69c);
+  background: linear-gradient(118deg, #F5E0A6 0%, #DAB15E 38%, #A4782C 70%, #F3DDA4 100%);
   clip-path: polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
 }
-.founder-bezel { padding:6px; border:1px solid #c5a85c99; }
-.founder-bezel > div { box-shadow:inset 0 0 15px #143325, inset 0 0 3px #ffedbb; }
+.founder-bezel { padding:6px; border:1px solid rgba(230, 200, 126, 0.65); }
+.founder-bezel > div { box-shadow:inset 0 0 18px #1E1109, inset 0 0 3px #F6E4B0; }
 .founder-plaque {
-  color:#302511;
-  background:repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 3px),linear-gradient(110deg,#b49048,#f1db9f,#b79047);
-  outline:1px solid #77532199;
+  color:#1E1109;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,0.08) 0 1px,transparent 1px 3px),linear-gradient(110deg,#B9913B,#F4E1AC,#C9A452);
+  outline:1px solid rgba(119, 83, 33, 0.55);
   outline-offset:-5px;
   transform:translateZ(18px);
 }
 .founder-reflection {
   position:absolute; inset:0;
-  background:linear-gradient(120deg, transparent 25%, #fff2 49%, transparent 50%);
+  background:linear-gradient(120deg, transparent 25%, rgba(255,248,220,0.16) 49%, transparent 50%);
 }
 .founder-rivets {position:absolute;inset:6px;pointer-events:none}
 .founder-rivets i {
   position:absolute; width:6px;height:6px;border-radius:50%;
-  background:radial-gradient(circle at 32% 25%,#fff4ce,#c5a85c 45%,#705127);
-  box-shadow:0 1px 2px #143325;
+  background:radial-gradient(circle at 32% 25%,#FFF4D2,#D2AC58 45%,#785421);
+  box-shadow:0 1px 2px #1A0E07;
 }
 .founder-rivets i:nth-child(odd){left:0}
 .founder-rivets i:nth-child(even){right:0}
 .founder-rivets i:nth-child(-n+2){top:0}
 .founder-rivets i:nth-child(n+3){bottom:0}
 .founder-dust {position:absolute; inset:0; z-index:-1; pointer-events:none}
-.founder-dust i {position:absolute; width:2px; height:2px; background:#e6d5a8; box-shadow:0 0 5px 1px #c5a85c; border-radius:50%; opacity:.4}
-.founder-quote {text-shadow:0 2px 5px #102a20; text-wrap:pretty}
+.founder-dust i {position:absolute; width:2px; height:2px; background:#F0DC9E; box-shadow:0 0 5px 1px #D2AC58; border-radius:50%; opacity:.35}
+.founder-quote {text-shadow:0 2px 10px rgba(9, 4, 2, 0.7); text-wrap:pretty}
 .founder-quote::before,.founder-quote::after {
-  display:inline-block; color:#c5a85cbf; text-shadow:0 0 13px #c5a85c77;
-  font: bold 1.9em/.25 var(--font-heading); vertical-align:-.2em;
+  display:inline-block; color:#E6C87E; text-shadow:0 0 14px rgba(210, 172, 88, 0.45);
+  font: bold 1.85em/.25 var(--font-heading); vertical-align:-.18em;
 }
 .founder-quote::before {content:"“"; margin-right:.12em}
 .founder-quote::after {content:"”"; margin-left:.12em; transform:translateY(.35em)}
@@ -42,35 +46,35 @@
   position:relative;display:grid;justify-items:center; padding:28px 0;
   perspective:1200px; transform-style:preserve-3d; touch-action:pan-y; user-select:none;
 }
-.journey-stage:focus-visible {outline:1px solid #c5a85c;outline-offset:-2px}
+.journey-stage:focus-visible {outline:1px solid #D2AC58;outline-offset:-2px}
 .journey-card {
   grid-area:1/1; width:clamp(220px,32%,280px);max-width:88%;
-  position:relative;padding:19px 16px; border-radius:13px;
-  border:1px solid #c5a85caa; backdrop-filter:blur(12px);
-  background:linear-gradient(122deg,#fff1 0 46%,transparent 46%),rgba(255,255,255,.06);
-  box-shadow:0 12px 18px -10px #081c15aa;
+  position:relative;padding:20px 18px; border-radius:14px;
+  border:1px solid rgba(230, 200, 126, 0.55); backdrop-filter:blur(12px);
+  background:radial-gradient(circle at 92% 14%, rgba(214, 177, 92, 0.16), transparent 44%),linear-gradient(135deg, rgba(11, 52, 31, 0.88) 0%, rgba(16, 68, 40, 0.76) 100%);
+  box-shadow:inset 0 1px rgba(240, 220, 158, 0.24), 0 14px 26px rgba(10, 5, 2, 0.5);
 }
 .journey-glint {
-  position:absolute; inset:-1px; border:1px solid #c5a85c; border-radius:inherit;
-  background:radial-gradient(ellipse 28% 4px at 50% 0,#ffedbb,transparent),
-    radial-gradient(ellipse 28% 4px at 50% 100%,#ffedbb,transparent);
-  box-shadow:inset 0 0 24px #c5a85c26,0 0 16px #c5a85c44;
+  position:absolute; inset:-1px; border:1px solid #E6C87E; border-radius:inherit;
+  background:radial-gradient(ellipse 28% 4px at 50% 0,#F6E4B0,transparent),
+    radial-gradient(ellipse 28% 4px at 50% 100%,#F6E4B0,transparent);
+  box-shadow:inset 0 0 24px rgba(210, 172, 88, 0.2),0 0 16px rgba(210, 172, 88, 0.28);
 }
-.journey-nav {display:grid;place-items:center;width:40px;height:40px;cursor:pointer;border-radius:50%;border:1px solid #c5a85c55}
-.journey-nav:hover {background:#c5a85c22;border-color:#c5a85c}
+.journey-nav {display:grid;place-items:center;width:40px;height:40px;cursor:pointer;border-radius:50%;border:1px solid rgba(230, 200, 126, 0.45);background:rgba(15, 61, 36, 0.55);transition:background-color 180ms ease,border-color 180ms ease}
+.journey-nav:hover {background:#0F3D24;border-color:#F0DC9E}
 @keyframes founder-drift {
   0%,100% {transform:translate3d(-18px,6px,0);opacity:.08}
-  50% {transform:translate3d(18px,-12px,0);opacity:.7}
+  50% {transform:translate3d(18px,-12px,0);opacity:.65}
 }
 @keyframes founder-sheen {
   0%,100% {transform:translateX(-20%);opacity:.25}
-  50% {transform:translateX(20%);opacity:1}
+  50% {transform:translateX(20%);opacity:.95}
 }
 @media (prefers-reduced-motion:no-preference) {
   .founder-dust i {animation:founder-drift 9s ease-in-out infinite}
   .founder-reflection {animation:founder-sheen 10s ease-in-out infinite}
 }
 @media (max-width:1023px) {
-  .founder-panel {background:radial-gradient(ellipse at 50% 20%,#c5a85c40,transparent 32%),linear-gradient(#1a4331,#143325)}
+  .founder-panel {background:radial-gradient(circle at 50% 18%,rgba(232,198,120,0.22),transparent 36%),linear-gradient(155deg,#1E1109,#2C180D 52%,#1A0E07)}
 }
 

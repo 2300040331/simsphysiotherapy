@@ -25,7 +25,7 @@ function Benefit({ index, position, active, reduced }: {
   return (
     <motion.article aria-hidden={!active} data-benefit={index}
       className="why-benefit" style={{ x, opacity, rotateY, scale, z }}>
-      <motion.div aria-hidden className="absolute inset-0 rounded-[inherit] border border-gold bg-linear-to-br from-[#143325] to-forest shadow-[0_16px_34px_-12px_#C5A85C88,0_0_18px_#C5A85C33]"
+      <motion.div aria-hidden className="absolute inset-0 rounded-[inherit] border border-gold bg-linear-to-br from-[#082415] to-forest shadow-[0_16px_34px_-12px_#D2AC5888,0_0_18px_#D2AC5833]"
         style={{opacity:spotlight}} />
       <div className={`relative flex h-full flex-col items-start justify-between gap-5 p-6 sm:p-8 ${active ? 'text-white' : 'text-forest'}`}>
         <div className="flex w-full items-center justify-between">

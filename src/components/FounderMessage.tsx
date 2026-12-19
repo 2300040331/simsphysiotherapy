@@ -25,8 +25,8 @@ function Card({ i, position, tilt, reduced }: { i:number; position:MotionValue<n
   return <motion.article className="journey-card" style={{x, opacity, ...(reduced ? {} : {rotateY, scale, z, rotateX:tilt})}}>
     <motion.div aria-hidden className="journey-glint" style={{opacity:glow}} />
     <Rivets />
-    <Icon aria-hidden className="mb-3 size-11 rounded-lg border border-gold/60 bg-white/10 p-2 text-[#E6D5A8] shadow-md" />
-    <h3 className="font-serif text-xs font-bold tracking-wide text-[#E6D5A8] uppercase">{title}</h3>
+    <Icon aria-hidden className="mb-3 size-11 rounded-lg border border-gold/60 bg-white/10 p-2 text-[#E6C87E] shadow-md" />
+    <h3 className="font-serif text-xs font-bold tracking-wide text-[#E6C87E] uppercase">{title}</h3>
     <p className="mt-2 text-[13px] leading-snug text-ivory/90">{body}</p>
   </motion.article>;
 }
@@ -99,7 +99,7 @@ function Journey({reduced}: {reduced:boolean}) {
         <span className="size-2 rounded-full bg-gold motion-safe:animate-pulse" />{reduced ? 'Founder’s Journey' : '3D Spatial Mode Active'}
       </span>
       <span className="sr-only" aria-live="polite">{current+1} of 4 · {items[current].title}</span>
-      <div className="flex items-center gap-2 text-[#E6D5A8]">
+      <div className="flex items-center gap-2 text-[#E6C87E]">
         <button type="button" className="journey-nav" aria-label="Previous milestone" onClick={() => snap(target.current-1)}><ChevronLeft size={18}/></button>
         <Orbit aria-hidden size={24} strokeWidth={1.2} />
         <button type="button" className="journey-nav" aria-label="Next milestone" onClick={() => snap(target.current+1)}><ChevronRight size={18}/></button>
@@ -134,15 +134,15 @@ export function FounderMessage() {
           onPointerLeave={() => { rotateX.set(0); rotateY.set(0); }}>
           <div className="relative">
             <div className="founder-bezel">
-              <div className="relative overflow-hidden border border-gold/60 bg-[#365543] p-[6%]">
-                <img src={founder.portrait} alt={founder.name} className="aspect-[3/4] w-full object-cover object-top ring-2 ring-gold/60" />
+              <div className="relative overflow-hidden border border-[#E6C87E]/65 bg-[#0F3D24] p-[6%]">
+                <img src={founder.portrait} alt={founder.name} className="aspect-[3/4] w-full object-cover object-top ring-2 ring-[#E6C87E]/65" />
                 <span className="founder-reflection" />
                 <Rivets />
               </div>
             </div>
             <svg aria-hidden viewBox="0 0 340 240" className="pointer-events-none absolute bottom-0 -left-[20%] w-[140%] drop-shadow-md">
-              <defs><linearGradient id="leaf-metal" x2=".8" y2="1"><stop stopColor="#FFEDBB"/><stop offset=".52" stopColor="#C5A85C"/><stop offset="1" stopColor="#83622F"/></linearGradient></defs>
-              {[1,-1].map(side => <g key={side} transform={side === 1 ? undefined : 'translate(340 0) scale(-1 1)'} fill="url(#leaf-metal)" stroke="#E6D5A8" strokeWidth=".7">
+              <defs><linearGradient id="leaf-metal" x2=".8" y2="1"><stop stopColor="#F6E4B0"/><stop offset=".52" stopColor="#D2AC58"/><stop offset="1" stopColor="#8E6728"/></linearGradient></defs>
+              {[1,-1].map(side => <g key={side} transform={side === 1 ? undefined : 'translate(340 0) scale(-1 1)'} fill="url(#leaf-metal)" stroke="#F0DC9E" strokeWidth=".7">
                 <path d="M119 207 A150 150 0 0 1 36 29" stroke="url(#leaf-metal)" strokeWidth="3" fill="none"/>
                 {Array.from({length:11}, (_,i) => (
                   <g key={i} transform={`rotate(${-59+i*7.6} 180 70)`}>
@@ -159,8 +159,8 @@ export function FounderMessage() {
         </motion.figure>
         <div className="min-w-0">
           <h2 id="founder-heading"
-            className="mb-5 flex items-center gap-3 font-serif text-xs! leading-4! font-semibold tracking-[0.2em] text-gold sm:whitespace-nowrap [&+blockquote]:mt-0">
-            <motion.span aria-hidden className="h-px w-10 shrink-0 origin-left bg-linear-to-r from-transparent to-gold"
+            className="mb-5 flex items-center gap-3 font-serif text-xs! leading-4! font-semibold tracking-[0.2em] text-[#E6C87E] sm:whitespace-nowrap [&+blockquote]:mt-0">
+            <motion.span aria-hidden className="h-px w-10 shrink-0 origin-left bg-linear-to-r from-transparent to-[#E6C87E]"
               initial={reduced ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }}
               viewport={{ once: true }} transition={{ duration: .45, ease: 'easeOut' }} />
             <motion.span initial={reduced ? false : { opacity: 0 }} whileInView={{ opacity: 1 }}
@@ -168,7 +168,7 @@ export function FounderMessage() {
               FOUNDER'S MESSAGE &amp; GUIDING PHILOSOPHY
             </motion.span>
           </h2>
-          <blockquote className="founder-quote mt-6 mb-2 font-serif text-2xl leading-[1.25] font-semibold text-[#E6D5A8] md:text-[clamp(1.65rem,2.45vw,2.25rem)]">
+          <blockquote className="founder-quote mt-6 mb-2 font-serif text-2xl leading-[1.22] font-semibold text-[#F4E1AC] md:text-[clamp(1.85rem,2.7vw,2.55rem)]">
             {founder.quote}
           </blockquote>
           <Journey reduced={reduced} />

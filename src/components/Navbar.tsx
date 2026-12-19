@@ -82,38 +82,38 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <div className="bg-[#1A4331] text-[#FAF9F5] border-b border-[#C5A85C]/40">
+      <div className="bg-[#082415] text-[#FAF8F3] border-b border-[#E6C87E]/30">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 min-h-9 py-1.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-[11px] sm:text-xs">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Phone className="w-3.5 h-3.5 text-[#E8D49E]" />
-            {CONTACT_INFO.phones.map((phone) => <a key={phone} href={`tel:${phone.replace(/[^+\d]/g, '')}`} className="hover:text-[#E8D49E]">{phone}</a>)}
+            <Phone className="w-3.5 h-3.5 text-[#F0DC9E]" />
+            {CONTACT_INFO.phones.map((phone) => <a key={phone} href={`tel:${phone.replace(/[^+\d]/g, '')}`} className="hover:text-[#F4E1AC] transition-colors">{phone}</a>)}
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Mail className="w-3.5 h-3.5 text-[#E8D49E]" />
-            {CONTACT_INFO.emails.map((email) => <a key={email} href={`mailto:${email}`} className="hover:text-[#E8D49E]">{email}</a>)}
+            <Mail className="w-3.5 h-3.5 text-[#F0DC9E]" />
+            {CONTACT_INFO.emails.map((email) => <a key={email} href={`mailto:${email}`} className="hover:text-[#F4E1AC] transition-colors">{email}</a>)}
           </div>
         </div>
       </div>
 
     <header
       onKeyDown={e => { if (e.key === "Escape") { setOpenDropdown(null); setMobileOpen(false); } }}
-      className="sticky top-0 z-[45] w-full rounded-none bg-ivory"
+      className="sticky top-0 z-[45] w-full rounded-none bg-[#FCF9F2]/95 backdrop-blur-md border-b border-[#E9DEC7] shadow-[0_8px_28px_-18px_rgba(8,36,21,0.18)]"
     >
-      <div className="nav-bar max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3 xl:gap-8">
+      <div className="nav-bar max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-3 xl:gap-8">
         {/* Zone 1: Single-line Brand Wordmark + Attached Crest Logo */}
         <button
           type="button"
           onClick={() => handleSelectPage('home')}
           className="inline-flex min-w-0 items-center gap-2 sm:gap-3 group cursor-pointer text-left"
         >
-          <span className="w-10 h-10 rounded-lg bg-white border border-[#C5A85C]/50 p-0.5 flex items-center justify-center shadow-xs shrink-0 overflow-hidden transition-transform duration-200 group-hover:scale-105">
+          <span className="w-10 h-10 rounded-lg bg-white border border-[#D2AC58]/55 p-0.5 flex items-center justify-center shadow-xs shrink-0 overflow-hidden transition-transform duration-200 group-hover:scale-105">
             <SafeImage
               src={SIMS_CREST_LOGO}
               alt="SIMS Group of Institutions Crest"
               className="w-full h-full object-contain"
             />
           </span>
-          <span className="font-serif text-lg leading-tight sm:text-[22px] font-semibold tracking-tight text-[#1A4331] xl:whitespace-nowrap">
+          <span className="font-serif text-xl leading-tight sm:text-[26px] font-bold tracking-tight text-[#0F3D24] xl:whitespace-nowrap">
               SIMS College of Physiotherapy
           </span>
         </button>
@@ -133,15 +133,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpenDropdown(null); }}
                 onMouseLeave={e => { if (!e.currentTarget.contains(document.activeElement)) setOpenDropdown(null); }}
               >
-                {(hovered ? hovered === group.label : isActive) && <motion.span layoutId="nav-line" className="absolute bottom-0 inset-x-0 h-0.5 bg-[#C5A85C]" />}
+                {(hovered ? hovered === group.label : isActive) && <motion.span layoutId="nav-line" className="absolute bottom-0 inset-x-0 h-0.5 bg-[#D2AC58]" />}
                 <div className="inline-flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => handleSelectPage(group.target)}
-                    className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[1.5px] after:bg-[#C5A85C] after:origin-left after:transition-transform after:duration-200 ${
+                    className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isActive
-                        ? 'text-[#1A4331] font-semibold after:scale-x-100'
-                        : 'text-[#3D4440]/85 hover:text-[#1A4331] after:scale-x-0 hover:after:scale-x-100'
+                        ? 'text-[#0F3D24] font-semibold'
+                        : 'text-[#324038] hover:text-[#0F3D24]'
                     }`}
                   >
                     {group.label}
@@ -154,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       onClick={() =>
                         setOpenDropdown(isOpen ? null : group.label)
                       }
-                      className="p-0.5 text-[#3D4440]/85 hover:text-[#1A4331] cursor-pointer"
+                      className="p-0.5 text-[#324038] hover:text-[#0F3D24] cursor-pointer"
                     >
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-150 ${
@@ -167,7 +167,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                 {hasSub && isOpen && (
                   <div className="absolute left-0 top-full pt-2 w-72 z-50">
-                    <div className="rounded-xl bg-[#FAF9F5] border border-[#1A4331]/15 shadow-xl p-2 space-y-1">
+                    <div className="rounded-xl bg-[#FCF9F2] border border-[#D8C7A0] shadow-[0_24px_48px_-16px_rgba(8,36,21,0.22)] p-2 space-y-1">
                       {group.subItems!.map((sub) => {
                         const subActive = activePage === sub.page;
                         return (
@@ -177,14 +177,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                             onClick={() => handleSelectPage(sub.page)}
                             className={`w-full text-left px-3.5 py-2.5 rounded-lg transition-colors cursor-pointer ${
                               subActive
-                                ? 'bg-[#1A4331] text-[#FAF9F5]'
-                                : 'hover:bg-[#1A4331]/6 text-[#3D4440]'
+                                ? 'bg-[#0F3D24] text-[#FAF8F3]'
+                                : 'hover:bg-[#EFE8D8]/70 text-[#14251C]'
                             }`}
                           >
                             <div className="text-xs font-semibold">{sub.label}</div>
                             <div
                               className={`text-[11px] mt-0.5 leading-snug ${
-                                subActive ? 'text-[#E8D49E]' : 'text-[#3D4440]'
+                                subActive ? 'text-[#F0DC9E]' : 'text-[#36453C]'
                               }`}
                             >
                               {sub.description}
@@ -205,7 +205,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <MagneticButton
             type="button"
             onClick={onOpenEnquiry}
-            className="relative hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#C5A85C] text-[#1A4331] text-xs font-semibold tracking-wide hover:bg-[#E8D49E] active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer border border-[#1A4331]/20 shadow-sm"
+            className="relative hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg gold-foil-btn text-xs font-bold tracking-wide active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
           >
             Apply Now
           </MagneticButton>
@@ -215,7 +215,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#1A4331]/15 text-[#1A4331] hover:bg-[#1A4331]/5 transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-[#D8C7A0] text-[#0F3D24] hover:bg-[#EFE8D8] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -224,7 +224,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Navigation Drawer — Complete 13-Page Synced Directory */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#1A4331]/10 bg-[#FAF9F5] px-4 py-4 max-h-[80vh] overflow-y-auto space-y-1">
+        <div className="lg:hidden border-t border-[#E9DEC7] bg-[#FCF9F2] px-4 py-4 max-h-[80vh] overflow-y-auto space-y-1">
           {ALL_PAGES.map((item) => {
             const active = activePage === item.id;
             return (
@@ -234,8 +234,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => handleSelectPage(item.id)}
                 className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#1A4331] text-[#FAF9F5]'
-                    : 'text-[#3D4440] hover:bg-[#1A4331]/6 hover:text-[#1A4331]'
+                    ? 'bg-[#0F3D24] text-[#FAF8F3]'
+                    : 'text-[#324038] hover:bg-[#EFE8D8] hover:text-[#0F3D24]'
                 }`}
               >
                 {item.label}
@@ -249,7 +249,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileOpen(false);
                 onOpenEnquiry();
               }}
-              className="w-full py-3 px-4 rounded-lg bg-[#1A4331] text-[#E8D49E] text-sm font-semibold text-center cursor-pointer border border-[#C5A85C]/45"
+              className="w-full py-3 px-4 rounded-lg emerald-panel-mesh text-[#F4E1AC] text-sm font-semibold text-center cursor-pointer border border-[#E6C87E]/45"
             >
               Admissions Enquiry
             </button>

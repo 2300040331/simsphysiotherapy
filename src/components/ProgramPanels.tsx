@@ -39,15 +39,16 @@ export function ProgramPanels() {
   return (
     <>
       <header className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-        <p className="text-xs font-semibold tracking-[.15em] text-gold">ACADEMIC CURRICULUM · DR. NTRUHS AFFILIATED</p>
-        <h2 className="mt-4 text-3xl font-semibold text-white md:text-5xl">Our Physiotherapy Programs</h2>
-        <p className="mt-4 text-white/80 md:text-lg">Transforming aspiring students into skilled, compassionate clinical professionals.</p>
+        <p className="text-xs font-semibold tracking-[.18em] text-[#F0DC9E]">ACADEMIC CURRICULUM · DR. NTRUHS AFFILIATED</p>
+        <h2 className="mt-4 text-3xl font-semibold text-[#FCF9F2] md:text-5xl">Our Physiotherapy Programs</h2>
+        <p className="mt-4 text-[#FAF8F3]/85 md:text-lg">Transforming aspiring students into skilled, compassionate clinical professionals.</p>
       </header>
       <div className="flex flex-col gap-6 lg:flex-row">
         {PROGRAMS.map(({ id, title }) => {
           const { level, years, eligibility, photo, points } = details[id];
           const open = wide ? selected === id : expanded.includes(id);
           const dim = wide && selected !== null && !open;
+          const isMpt = id === 'mpt';
           function toggle() {
             if (wide) setSelected(open ? null : id);
             else setExpanded(list => list.includes(id) ? list.filter(x => x !== id) : [...list, id]);
@@ -57,44 +58,44 @@ export function ProgramPanels() {
               onPointerEnter={e => { if (wide && e.pointerType === 'mouse') setSelected(id); }}
               onKeyDown={e => { if (e.key === 'Escape' && open) toggle(); }}
               style={{ transition: reduced ? 'none' : 'flex-grow .5s cubic-bezier(.22,1,.36,1), opacity .35s, border-color .35s, box-shadow .35s' }}
-              className={`relative isolate flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-[#143325] p-6 sm:p-8 lg:basis-0 lg:min-h-[500px] ${open ? 'border-gold shadow-[0_0_50px_rgba(197,168,92,.2)] lg:grow-[1.5]' : 'border-white/15 lg:grow'} ${dim ? 'opacity-80' : ''}`}>
+              className={`relative isolate flex min-w-0 flex-col overflow-hidden rounded-2xl border p-6 sm:p-8 lg:basis-0 lg:min-h-[500px] ${isMpt ? 'bg-[#2B180F]' : 'bg-[#082415]'} ${open ? 'border-[#E6C87E] shadow-[0_0_52px_rgba(210,172,88,.24)] lg:grow-[1.5]' : 'border-[#E6C87E]/25 lg:grow'} ${dim ? 'opacity-85' : ''}`}>
               <motion.img src={photo} alt="" loading="lazy" initial={false}
                 animate={{scale: open ? 1.05 : 1, opacity: dim ? .62 : 1}}
                 transition={{ duration, ease: [.22,1,.36,1] }}
                 className="absolute inset-y-0 right-0 -z-20 h-full w-[68%] object-cover object-top" />
-              <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#143325_32%,rgba(20,51,37,.75)_55%,transparent_100%)]" />
-              <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-[#143325]/80 via-[#143325]/30 to-transparent sm:from-[#143325]/40 sm:via-transparent" />
+              <div aria-hidden className={`absolute inset-0 -z-10 ${isMpt ? 'bg-[linear-gradient(to_right,#2B180F_34%,rgba(43,24,15,.8)_56%,transparent_100%)]' : 'bg-[linear-gradient(to_right,#082415_34%,rgba(8,36,21,.78)_56%,transparent_100%)]'}`} />
+              <div aria-hidden className={`absolute inset-0 -z-10 ${isMpt ? 'bg-linear-to-t from-[#2B180F]/85 via-[#2B180F]/35 to-transparent sm:from-[#2B180F]/45 sm:via-transparent' : 'bg-linear-to-t from-[#082415]/85 via-[#082415]/30 to-transparent sm:from-[#082415]/40 sm:via-transparent'}`} />
               <motion.div aria-hidden initial={false} animate={{opacity: open ? 1 : 0}} transition={{duration}}
-                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_10%_90%,#C5A85C29,transparent_52%)]" />
+                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_10%_90%,rgba(230,200,126,0.18),transparent_52%)]" />
               <button type="button" aria-expanded={open} aria-controls={id+'-details'}
                 aria-label={title+' highlights'} onClick={toggle}
                 className="absolute inset-0 z-10 rounded-2xl focus-visible:-outline-offset-4">
-                <ChevronDown aria-hidden className={`absolute right-4 top-4 rounded-full bg-forest/80 p-1 text-white lg:hidden ${open ? 'rotate-180' : ''}`} />
+                <ChevronDown aria-hidden className={`absolute right-4 top-4 rounded-full bg-[#082415]/80 p-1 text-[#F4E1AC] lg:hidden ${open ? 'rotate-180' : ''}`} />
               </button>
-              <div className="max-w-[21rem] text-white [text-shadow:0_1px_5px_#143325]">
-                <h3 id={id+'-heading'} className="max-w-[95%] text-2xl leading-tight font-semibold md:text-3xl">
+              <div className={`max-w-[21rem] text-[#FCF9F2] ${isMpt ? '[text-shadow:0_1px_8px_#1E1109]' : '[text-shadow:0_1px_8px_#082415]'}`}>
+                <h3 id={id+'-heading'} className="max-w-[95%] text-2xl leading-tight font-semibold md:text-4xl">
                   {title.split(' Physiotherapy')[0]} <br />Physiotherapy ({id.toUpperCase()})
                 </h3>
                 <div className="mt-5 flex flex-wrap items-start gap-x-4 gap-y-2">
-                  <span className="rounded-full bg-gold px-3 py-1 text-xs font-semibold text-[#143325] [text-shadow:none]">{level}</span>
+                  <span className="rounded-full bg-[#F0DC9E] px-3 py-1 text-xs font-bold text-[#082415] [text-shadow:none]">{level}</span>
                   <div className="text-sm font-semibold">{years}
-                    {id === 'bpt' && <span className="block text-xs font-normal text-ivory">4 Yrs Academic + 1 Yr Internship</span>}
+                    {id === 'bpt' && <span className="block text-xs font-normal text-[#F0DC9E]/90">4 Yrs Academic + 1 Yr Internship</span>}
                   </div>
                 </div>
-                <p className="mt-5 text-sm font-medium">Eligibility: {eligibility}</p>
-                {id === 'mpt' && <p className="mt-2 text-base">Advanced clinical specialization &amp; evidence-based research.</p>}
+                <p className="mt-5 text-sm font-medium text-[#FAF8F3]/95">Eligibility: {eligibility}</p>
+                {id === 'mpt' && <p className="mt-2 text-base text-[#FAF8F3]/90">Advanced clinical specialization &amp; evidence-based research.</p>}
                 <motion.div initial={false} id={id+'-details'} aria-hidden={!open}
                   animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
                   transition={{ duration, ease: [.22,1,.36,1] }} className="overflow-hidden">
-                  <ul className="space-y-3 pt-5 text-sm leading-5">
+                  <ul className="space-y-3 pt-5 text-sm leading-5 text-[#FAF8F3]/92">
                     {points.map(point => <li key={point} className="flex gap-2">
-                      <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />{point}
+                      <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[#F0DC9E]" />{point}
                     </li>)}
                   </ul>
                 </motion.div>
               </div>
               <div className="mt-auto pt-7">
-                <a href={`#/programs/${id}`} style={{ transition: reduced ? 'none' : 'background-color .35s, color .35s, padding .35s' }} className={`group relative z-20 inline-flex items-center gap-2 rounded-full py-3 text-sm font-semibold focus-visible:outline-gold ${open ? 'bg-gold px-5 text-[#143325]' : 'text-[#E6D5A8] underline underline-offset-8'}`}>
+                <a href={`#/programs/${id}`} style={{ transition: reduced ? 'none' : 'background-color .35s, color .35s, padding .35s' }} className={`group relative z-20 inline-flex items-center gap-2 rounded-full py-3 text-sm font-bold focus-visible:outline-[#E6C87E] ${open ? 'gold-foil-btn px-5' : 'text-[#F0DC9E] underline underline-offset-8'}`}>
                   Explore {id.toUpperCase()} Curriculum
                   <ArrowUpRight aria-hidden size={17} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
                 </a>

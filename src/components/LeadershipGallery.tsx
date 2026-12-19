@@ -24,7 +24,7 @@ function Laurel({ initials, portrait }: { initials: string; portrait?: string })
       <svg viewBox="0 0 160 160" className="absolute inset-0 size-full fill-gold">
         {[1,-1].map(side => (
           <g key={side} transform={side === 1 ? undefined : 'translate(160 0) scale(-1 1)'}>
-            <path d="M73 149 A70 70 0 0 1 43 20" fill="none" stroke="#C5A85C" strokeWidth="1.4" />
+            <path d="M73 149 A70 70 0 0 1 43 20" fill="none" stroke="#D2AC58" strokeWidth="1.4" />
             {Array.from({ length: 12 }, (_, i) => (
               <g key={i} transform={`rotate(${-72 + i * 11.6} 80 80)`}>
                 <path d="M10 80 Q1 76 1 66 Q10 70 10 80 M10 80 Q11 70 19 66 Q19 76 10 80" />
@@ -55,12 +55,12 @@ function Frame({ children, delay = 0, gallery = false }: { children: ReactNode; 
       }}
       className={`relative isolate rounded-xl border bg-linear-to-br from-[#FFFEFA] to-white shadow-[0_8px_20px_-10px_#61481744] ${gallery ? 'border-gold/50 p-5 pb-9 sm:p-8 sm:pb-10' : 'group border-gold/40'}`}>
       {!gallery && <span aria-hidden className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition-opacity group-hover:opacity-100"
-        style={{ background: 'radial-gradient(170px at var(--shine,-200px -200px), #C5A85C, transparent)', padding: 2, mask: 'linear-gradient(white 0 0) content-box, linear-gradient(white 0 0)', maskComposite: 'exclude' }} />}
+        style={{ background: 'radial-gradient(170px at var(--shine,-200px -200px), #D2AC58, transparent)', padding: 2, mask: 'linear-gradient(white 0 0) content-box, linear-gradient(white 0 0)', maskComposite: 'exclude' }} />}
       <motion.div aria-hidden className="pointer-events-none absolute inset-[6px] rounded-lg border border-gold/50"
         variants={{ hidden: { clipPath: 'inset(0 100% 0 0)' }, shown: { clipPath: 'inset(0 0% 0 0)' } }}
         transition={{ duration: .85, delay }}>
         {[0,1,2,3].map(i => <svg key={i} viewBox="0 0 20 20" className="absolute size-5" style={{ top: i < 2 ? -1 : undefined, bottom: i >= 2 ? -1 : undefined, left: i % 2 ? undefined : -1, right: i % 2 ? -1 : undefined, transform: `scale(${i%2 ? -1 : 1},${i<2 ? 1 : -1})` }}>
-          <path d="M0 19 A19 19 0 0 0 19 0" fill="none" stroke="#C5A85C" />
+          <path d="M0 19 A19 19 0 0 0 19 0" fill="none" stroke="#D2AC58" />
         </svg>)}
       </motion.div>
       {children}

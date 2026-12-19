@@ -5,16 +5,16 @@ import { Stethoscope, Hospital, Dumbbell, Flower2,
 import './careers.css';
 
 const paths = [
-  ['Private practice', 'Treat patients one-to-one in a private physiotherapy clinic.', Stethoscope, '#C5A85C', '#1A4331'],
-  ['Hospital consulting', 'Plan recovery with teams in multi-speciality hospitals.', Hospital, '#C5A85C', '#1A4331'],
-  ['Strength & conditioning', 'Design training programmes that build strength and endurance.', Dumbbell, '#C5A85C', '#1A4331'],
-  ['Women’s health', 'Support pelvic health and recovery after childbirth.', Flower2, '#C5A85C', '#1A4331'],
-  ['Geriatric rehabilitation', 'Help older adults move confidently and stay independent.', PersonStanding, '#C5A85C', '#1A4331'],
-  ['Ergonomics', 'Adapt workstations and daily tasks to reduce physical strain.', Monitor, '#C5A85C', '#1A4331'],
-  ['Oncology rehabilitation', 'Help people regain mobility during and after cancer care.', Ribbon, '#C5A85C', '#1A4331'],
-  ['Speciality clinics', 'Focus on stroke recovery, spine care or robotic rehabilitation.', Activity, '#C5A85C', '#1A4331'],
-  ['Teaching', 'Guide future physiotherapists as a tutor or professor.', GraduationCap, '#C5A85C', '#1A4331'],
-  ['Academic Dean', 'Lead faculty teams and shape physiotherapy education.', Landmark, '#C5A85C', '#1A4331'],
+  ['Private practice', 'Treat patients one-to-one in a private physiotherapy clinic.', Stethoscope, '#D2AC58', '#0F3D24'],
+  ['Hospital consulting', 'Plan recovery with teams in multi-speciality hospitals.', Hospital, '#D2AC58', '#0F3D24'],
+  ['Strength & conditioning', 'Design training programmes that build strength and endurance.', Dumbbell, '#D2AC58', '#0F3D24'],
+  ['Women’s health', 'Support pelvic health and recovery after childbirth.', Flower2, '#D2AC58', '#0F3D24'],
+  ['Geriatric rehabilitation', 'Help older adults move confidently and stay independent.', PersonStanding, '#D2AC58', '#0F3D24'],
+  ['Ergonomics', 'Adapt workstations and daily tasks to reduce physical strain.', Monitor, '#D2AC58', '#0F3D24'],
+  ['Oncology rehabilitation', 'Help people regain mobility during and after cancer care.', Ribbon, '#D2AC58', '#0F3D24'],
+  ['Speciality clinics', 'Focus on stroke recovery, spine care or robotic rehabilitation.', Activity, '#D2AC58', '#0F3D24'],
+  ['Teaching', 'Guide future physiotherapists as a tutor or professor.', GraduationCap, '#D2AC58', '#0F3D24'],
+  ['Academic Dean', 'Lead faculty teams and shape physiotherapy education.', Landmark, '#D2AC58', '#0F3D24'],
 ] as const;
 
 // Adjacent copies let the viewport cross either end without scrolling backwards.
@@ -109,9 +109,9 @@ export default function CareerPathways() {
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div>
-            <p className="text-xs font-bold tracking-[.2em] text-[#1A4331]">CAREER PATHWAYS</p>
+            <p className="text-xs font-bold tracking-[.2em] text-[#0F3D24]">CAREER PATHWAYS</p>
             <h2 id="career-heading" className="mt-3 font-serif text-4xl font-semibold md:text-5xl">From campus to a thriving career</h2>
-            <p className="mt-3 leading-relaxed text-[#3D4440]">Discover 10 rewarding physiotherapy specializations after your BPT or MPT.</p>
+            <p className="mt-3 leading-relaxed text-[#36453C]">Discover 10 rewarding physiotherapy specializations after your BPT or MPT.</p>
           </div>
           <span className="text-sm font-bold tabular-nums">{number(active)} / 10</span>
         </div>
@@ -136,7 +136,7 @@ export default function CareerPathways() {
                       <span className="text-3xl font-extrabold tracking-tight" style={{ color: dark }}>{number(i)}</span>
                       <h3 className="font-serif text-[22px] font-bold leading-tight">{title}</h3>
                     </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[#3D4440]">{body}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#36453C]">{body}</p>
                   </article>
                 </div>
               </li>;
