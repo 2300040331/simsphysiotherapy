@@ -7,6 +7,7 @@ interface MarqueeProps {
   label: string;
   className: string;
   children: ReactNode;
+  /** An automatic-only strip, including in reduced-motion mode at a calmer speed. */
   continuous?: boolean;
 }
 
@@ -15,24 +16,23 @@ export function Marquee({ label, className, children, continuous = false }: Marq
   const ref = useRef<HTMLDivElement>(null);
   const visible = useInView(ref);
   const reduced = useReducedMotion();
-  const ticker = (
-    <div ref={ref} role="group" aria-label={label} tabIndex={continuous && !reduced ? undefined : 0} className={`marquee ${className}`}>
-      <div className="marquee-track" style={{ animationPlayState: paused || !visible || reduced ? 'paused' : undefined }}>
+  const stopped = continuous ? paused : !visible || reduced;
+
+  return (
+    <div ref={ref} role="group" aria-label={label}
+      data-paused={stopped}
+      tabIndex={continuous ? undefined : 0}
+      className={`marquee ${continuous ? 'marquee--automatic' : ''} ${className}`}>
+      <div className="marquee-track" style={{ animationPlayState: stopped ? 'paused' : undefined }}>
         <div className="marquee-group">{children}</div>
         <div className="marquee-group" aria-hidden="true">{children}</div>
       </div>
-    </div>
-  );
-  if (!continuous || reduced) return ticker;
-
-  return (
-    <div className="relative">
-      {ticker}
-      <button type="button" aria-label={paused ? 'Resume approvals marquee' : 'Pause approvals marquee'}
-        onClick={() => setPaused(value => !value)}
-        className="absolute top-full right-4 mt-2 grid size-10 place-items-center rounded-full border border-gold/50 bg-ivory text-forest hover:bg-gold/15">
-        {paused ? <Play size={16} /> : <Pause size={16} />}
-      </button>
+      {continuous && <button type="button" className="auto-motion-toggle"
+        aria-label={paused ? `Resume ${label}` : `Pause ${label}`}
+        aria-pressed={paused} onClick={() => setPaused(value => !value)}>
+        {paused ? <Play size={15} /> : <Pause size={15} />}
+        {paused ? 'Resume' : 'Pause'}
+      </button>}
     </div>
   );
 }

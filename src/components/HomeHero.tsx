@@ -91,15 +91,15 @@ export function HomeHero({ onNavigate, onEnquire }: HomeHeroProps) {
           </div>
         </div>
       </div>
-      <div className="metrics border-y border-[#E6C87E]/35">
+      <div className="metrics border-y border-[#D2AC58]/35">
         <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-6 px-5 py-9 sm:px-8 lg:grid-cols-4">
           {KEY_METRICS.map((metric, i) => (
             <Reveal key={metric.label} delay={i * 120} direction={i%2===0?"left":"right"} className="space-y-1">
-              <div className="font-serif text-4xl font-semibold text-[#F4E1AC] tabular-nums">
+              <div className="font-serif text-4xl font-semibold text-[#0F3D24] tabular-nums">
                 <AnimatedCounter target={metric.value} suffix={metric.suffix} isYear={metric.isYear} delay={i * .12 + .12} />
               </div>
-              <div className="text-sm font-semibold text-[#FAF8F3]">{metric.label}</div>
-              <div className="text-xs text-[#FAF8F3]/75">{metric.detail}</div>
+              <div className="text-sm font-semibold text-[#0F3D24]">{metric.label}</div>
+              <div className="text-xs text-[#52645A]">{metric.detail}</div>
             </Reveal>
           ))}
         </div>
