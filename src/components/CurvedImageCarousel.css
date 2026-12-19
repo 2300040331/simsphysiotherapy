@@ -156,3 +156,52 @@
 @media(prefers-reduced-motion:reduce) {
   .curved-gallery-cta,.curved-arc-explore { transition:none; }
 }
+
+.curved-gallery-text {
+  container-type: inline-size;
+  background: transparent;
+  color: #f4e1ac;
+  margin-top: 1.4rem;
+}
+.curved-gallery-text .curved-arc-stage {
+  --arc-width: clamp(145px, 34cqw, 245px);
+  padding: 18px 0 22px;
+  perspective: 1000px;
+}
+.curved-gallery-text .curved-arc-card { aspect-ratio: 4 / 5; }
+.curved-gallery-text .curved-arc-card-button {
+  border-color: #d2ac5890;
+  background: radial-gradient(ellipse at 15% 0%, #604020, transparent 75%), linear-gradient(145deg, #382315, #21140c);
+  box-shadow: 0 9px 18px #10080280, inset 0 0 0 4px #d2ac5815;
+}
+.curved-gallery-text .curved-arc-card-caption {
+  inset: 0;
+  justify-content: center;
+  gap: .55rem;
+  padding: clamp(12px, 3cqw, 22px);
+}
+.curved-gallery-text .curved-arc-card-title {
+  color: #f4e1ac;
+  font-size: clamp(.95rem, 2.8cqw, 1.3rem);
+  text-shadow: none;
+}
+.curved-arc-year {
+  display: block;
+  color: #e6c87e;
+  font: 600 .82rem/1.3 var(--font-body);
+  letter-spacing: .13em;
+}
+.curved-arc-description {
+  color: #f4e1ac;
+  font: 400 clamp(.72rem, 2.15cqw, .96rem)/1.45 var(--font-body);
+}
+.curved-gallery-text .curved-gallery-actions { padding: 0; }
+.curved-gallery-text .curved-gallery-pause {
+  width: 36px;
+  height: 36px;
+  color: #f4e1ac;
+  background: #392415;
+}
+.curved-gallery-text .curved-gallery-pause:hover { background: #624222; }
+.curved-gallery-dialog .curved-dialog-copy .curved-arc-year { margin-bottom: .5rem; }
+.curved-gallery-dialog .curved-dialog-copy .curved-gallery-actions { padding-top: .75rem; }
