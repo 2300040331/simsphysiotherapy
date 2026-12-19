@@ -156,6 +156,10 @@ app.use('/api', (_req, res, next) => {
 
 // ==================== PUBLIC REAL-TIME STREAM ====================
 app.get('/api/public/events', (req, res) => {
+  if (process.env['VERCEL']) {
+    res.status(204).end();
+    return;
+  }
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache, no-transform');
   res.setHeader('Connection', 'keep-alive');
@@ -1733,7 +1737,12 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+export { app };
+export default app;
+
+if (!process.env['VERCEL']) {
+  startServer().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}
