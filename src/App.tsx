@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { HighlightsTicker } from './components/HighlightsTicker';
 import {
   GraduationCap,
 } from 'lucide-react';
@@ -234,6 +236,7 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div id="top" className="min-h-screen bg-[#FAF8F3] text-[#14251C] flex flex-col">
       <ScrollProgressBar />
       <Navbar
@@ -242,7 +245,8 @@ export default function App() {
         onOpenEnquiry={() => handleOpenEnquiry()}
       />
 
-      <main className="flex-1">{renderPageContent()}</main>
+      <HighlightsTicker />
+      <main key={activePage} className="flex-1">{renderPageContent()}</main>
 
       <SiteFooter />
 
@@ -271,5 +275,6 @@ export default function App() {
         onNavigate={(idx) => setLightboxIndex(idx)}
       />
     </div>
+    </MotionConfig>
   );
 }

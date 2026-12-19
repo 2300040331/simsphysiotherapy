@@ -3,6 +3,7 @@ import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransf
 import { Award, ChevronLeft, ChevronRight, Cross, Orbit, ShieldCheck, Sprout } from 'lucide-react';
 import { FOUNDER_DATA as founder } from '../data/simsData';
 import './FounderMessage.css';
+import { CINEMATIC_EASE, CINEMATIC_VIEWPORT, useMotionDistance } from './MotionPrimitives';
 
 const items = [
   { icon: Sprout, title: '1978 · Founding Vision', body: 'Late Ln. B.R. Prasad’s undaunted dedication starting as an ITI Diesel Mechanic before founding Indian & Asian ITI.' },
@@ -25,9 +26,13 @@ function Card({ i, position, tilt, reduced }: { i:number; position:MotionValue<n
   return <motion.article className="journey-card" style={{x, opacity, ...(reduced ? {} : {rotateY, scale, z, rotateX:tilt})}}>
     <motion.div aria-hidden className="journey-glint" style={{opacity:glow}} />
     <Rivets />
+    <motion.div initial={reduced ? false : {opacity:0,y:18,x:i%2===0?-12:12}}
+      whileInView={{opacity:1,y:0,x:0}} viewport={CINEMATIC_VIEWPORT}
+      transition={{duration:reduced?0:.82,delay:reduced?0:(i%3)*.12,ease:CINEMATIC_EASE}}>
     <Icon aria-hidden className="mb-3 size-11 rounded-lg border border-gold/60 bg-white/10 p-2 text-[#E6C87E] shadow-md" />
     <h3 className="font-serif text-xs font-bold tracking-wide text-[#E6C87E] uppercase">{title}</h3>
     <p className="mt-2 text-[13px] leading-snug text-ivory/90">{body}</p>
+    </motion.div>
   </motion.article>;
 }
 
@@ -110,6 +115,7 @@ function Journey({reduced}: {reduced:boolean}) {
 
 export function FounderMessage() {
   const reduced = !!useReducedMotion();
+  const distance = useMotionDistance();
   const rotateX = useSpring(0, {stiffness:145, damping:26});
   const rotateY = useSpring(0, {stiffness:145, damping:26});
   const clamp = (v:number) => Math.max(-4, Math.min(4,v));
@@ -123,7 +129,7 @@ export function FounderMessage() {
         <i key={i} style={{left:(i*37%100)+'%', top:(50+17*Math.sin((i*37%100)*.075)+i*13%11)+'%', animationDelay:-i*.67+'s'}}/>
       ))}</div>
       <div className="mx-auto grid max-w-[1340px] items-center gap-12 px-5 py-12 sm:px-10 lg:grid-cols-[29%_minmax(0,1fr)] lg:gap-[6%] lg:py-16">
-        <motion.figure className="relative mx-auto w-[68%] max-w-[295px] lg:w-[78%]"
+        <motion.figure initial={reduced?false:{opacity:0,x:-distance}} whileInView={{opacity:1,x:0}} viewport={CINEMATIC_VIEWPORT} transition={{duration:reduced?0:.82,ease:CINEMATIC_EASE}} className="relative mx-auto w-[68%] max-w-[295px] lg:w-[78%]"
           style={reduced ? {} : {transformPerspective:950, rotateX, rotateY, transformStyle:'preserve-3d'}}
           onPointerMove={e => {
             if (reduced || e.pointerType !== 'mouse') return;
@@ -157,14 +163,14 @@ export function FounderMessage() {
             <span className="block text-[11px]">{founder.role}</span>
           </figcaption>
         </motion.figure>
-        <div className="min-w-0">
+        <motion.div initial={reduced?false:{opacity:0,x:distance}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:"some"}} transition={{duration:reduced?0:.82,delay:reduced?0:.12,ease:CINEMATIC_EASE}} className="min-w-0">
           <h2 id="founder-heading"
             className="mb-5 flex items-center gap-3 font-serif text-xs! leading-4! font-semibold tracking-[0.2em] text-[#E6C87E] sm:whitespace-nowrap [&+blockquote]:mt-0">
             <motion.span aria-hidden className="h-px w-10 shrink-0 origin-left bg-linear-to-r from-transparent to-[#E6C87E]"
               initial={reduced ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }} transition={{ duration: .45, ease: 'easeOut' }} />
+              viewport={CINEMATIC_VIEWPORT} transition={{ duration: .45, ease: 'easeOut' }} />
             <motion.span initial={reduced ? false : { opacity: 0 }} whileInView={{ opacity: 1 }}
-              viewport={{ once: true }} transition={{ duration: .4 }}>
+              viewport={CINEMATIC_VIEWPORT} transition={{ duration: .4 }}>
               FOUNDER'S MESSAGE &amp; GUIDING PHILOSOPHY
             </motion.span>
           </h2>
@@ -172,7 +178,7 @@ export function FounderMessage() {
             {founder.quote}
           </blockquote>
           <Journey reduced={reduced} />
-        </div>
+        </motion.div>
       </div>
     </section>
   );

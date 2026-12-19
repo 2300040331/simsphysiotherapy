@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { animate, motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'framer-motion';
 import { Globe, GraduationCap, Handshake, Microscope, Stethoscope, TrendingUp } from 'lucide-react';
+import { Reveal, GoldRule, CINEMATIC_EASE, CINEMATIC_VIEWPORT } from './MotionPrimitives';
 import { INSTITUTION_DETAILS } from '../data/simsData';
 
 const points = INSTITUTION_DETAILS.why;
@@ -24,10 +25,10 @@ function Benefit({ index, position, active, reduced }: {
   const spotlight = useTransform(distance, [0,.47,.53], [1,1,0]);
   return (
     <motion.article aria-hidden={!active} data-benefit={index}
-      className="why-benefit" style={{ x, opacity, rotateY, scale, z }}>
+      className="why-benefit" style={{ x, opacity, ...(reduced ? {} : { rotateY, scale, z }) }}>
       <motion.div aria-hidden className="absolute inset-0 rounded-[inherit] border border-gold bg-linear-to-br from-[#082415] to-forest shadow-[0_16px_34px_-12px_#D2AC5888,0_0_18px_#D2AC5833]"
         style={{opacity:spotlight}} />
-      <div className={`relative flex h-full flex-col items-start justify-between gap-5 p-6 sm:p-8 ${active ? 'text-white' : 'text-forest'}`}>
+      <motion.div initial={reduced?false:{opacity:0,y:20,x:index%2===0?-12:12}} whileInView={{opacity:1,y:0,x:0}} viewport={CINEMATIC_VIEWPORT} transition={{duration:reduced?0:.82,delay:reduced?0:(index%3)*.12,ease:CINEMATIC_EASE}} className={`relative flex h-full flex-col items-start justify-between gap-5 p-6 sm:p-8 ${active ? 'text-white' : 'text-forest'}`}>
         <div className="flex w-full items-center justify-between">
           <span className={`text-xs font-bold tracking-[.15em] tabular-nums ${active ? 'text-gold' : ''}`}>{pad(index+1)} / {pad(total)}</span>
           <span className="grid size-12 place-items-center rounded-full border border-gold/50 bg-gold/10 text-gold">
@@ -39,7 +40,7 @@ function Benefit({ index, position, active, reduced }: {
           initial={false} animate={{ scaleX: active ? 1 : 0 }}
           transition={{ duration: reduced ? 0 : .45, ease: 'easeOut' }} />
         <span aria-hidden className="pointer-events-none absolute right-3 bottom-1 font-serif text-[7rem] leading-none font-bold opacity-[.06]">{pad(index+1)}</span>
-      </div>
+      </motion.div>
     </motion.article>
   );
 }
@@ -117,15 +118,15 @@ export function WhyChooseCarousel() {
           snap(target.current + (e.key === 'ArrowRight' ? 1 : -1));
         }
       }}>
-      <div className="mx-auto max-w-[1280px] px-5 text-center">
+      <Reveal className="mx-auto max-w-[1280px] px-5 text-center"><GoldRule className="mx-auto mb-3" />
         <p className="text-xs font-semibold uppercase tracking-[.22em]">The SIMS Difference</p>
         <h2 className="mt-3 font-serif text-4xl font-semibold sm:text-5xl">Why Choose <em className="font-medium text-gold">SIMS</em></h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed sm:text-base">
           Discover the academic, clinical and professional opportunities at SIMS College of Physiotherapy.
         </p>
-      </div>
+      </Reveal>
       <motion.div ref={stage} tabIndex={0} aria-label="Benefits. Use left and right arrow keys."
-        className="why-stage"
+        className="why-stage" initial={reduced?false:{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={CINEMATIC_VIEWPORT} transition={{duration:reduced?0:.82,ease:CINEMATIC_EASE}}
         onPointerDownCapture={() => { moved.current = false; }}
         onPanStart={() => {
           moved.current = true;

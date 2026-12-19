@@ -1,3 +1,4 @@
+import { GoldRule, MotionGrid, MotionList, EditorialTitle } from './MotionPrimitives';
 import { FounderMessage } from './FounderMessage';
 import { motion } from 'framer-motion';
 import { Pill } from './MotionPrimitives';
@@ -111,7 +112,7 @@ export const AboutPage: React.FC<SharedPageProps> = ({
 
               <div className="space-y-4">
                 <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
-                  {currentTab.heading}
+                  <EditorialTitle text={currentTab.heading} />
                 </h2>
                 {currentTab.paragraphs.map((p) => (
                   <p key={p.slice(0, 28)} className="text-base text-[#36453C]/85 leading-relaxed max-w-prose">
@@ -129,11 +130,12 @@ export const AboutPage: React.FC<SharedPageProps> = ({
                 key={tab.id}
                 className="rounded-2xl bg-white border border-[#0F3D24]/12 p-7 space-y-3"
               >
+                <GoldRule className="mb-3" />
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D24]">
                   {tab.index} · {tab.title}
                 </p>
                 <h3 className="font-serif text-2xl font-semibold text-[#0F3D24]">
-                  {tab.heading}
+                  <EditorialTitle text={tab.heading} />
                 </h3>
                 {tab.paragraphs.map((p) => (
                   <p key={p.slice(0, 24)} className="text-sm text-[#36453C]/80 leading-relaxed">
@@ -146,13 +148,14 @@ export const AboutPage: React.FC<SharedPageProps> = ({
 
           {/* Quality Policy & Objectives */}
           <Reveal delay={70} className="emerald-panel-mesh rounded-2xl text-[#FAF8F3] p-8 sm:p-10 border border-[#E6C87E]/30 shadow-[0_20px_50px_-14px_rgba(6,28,16,0.38)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <MotionGrid className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-5 space-y-3">
+                <GoldRule className="mb-3" />
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F0DC9E]">
                   {QUALITY_POLICY.isoNote}
                 </p>
                 <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF8F3]">
-                  {QUALITY_POLICY.title}
+                  <EditorialTitle text={QUALITY_POLICY.title} />
                 </h2>
                 <p className="text-sm text-[#FAF8F3]/80 leading-relaxed">
                   SIMS College of Physiotherapy integrates statutory compliance, evidence-based clinical teaching, and community service into every academic year.
@@ -166,7 +169,7 @@ export const AboutPage: React.FC<SharedPageProps> = ({
                   </li>
                 ))}
               </ul>
-            </div>
+            </MotionGrid>
           </Reveal>
         </div>
       </section>
@@ -177,10 +180,11 @@ export const AboutPage: React.FC<SharedPageProps> = ({
       <section className="py-16 sm:py-24 bg-[#FAF8F3]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <Reveal delay={70}>
+            <GoldRule className="mb-3" />
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24] mb-8">
-              Academic & Institutional Leadership
+              Academic & <em className="editorial-accent">Institutional Leadership</em>
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <MotionGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {LEADERSHIP_TEAM.map((l) => (
                 <div key={l.name} className="p-6 rounded-2xl bg-white border border-[#0F3D24]/12">
                   <p className="text-xs font-semibold text-[#0F3D24]">{l.role}</p>
@@ -188,14 +192,15 @@ export const AboutPage: React.FC<SharedPageProps> = ({
                   <p className="text-sm text-[#36453C]/80 mt-2.5 leading-relaxed">{l.note}</p>
                 </div>
               ))}
-            </div>
+            </MotionGrid>
           </Reveal>
 
           <Reveal delay={70}>
+            <GoldRule className="mb-3" />
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24] mb-6">
-              Statutory Approvals & Affiliations
+              Statutory Approvals <em className="editorial-accent">& Affiliations</em>
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <MotionGrid className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
               {APPROVALS.map((ap) => (
                 <div key={ap.shortName} className="p-4 rounded-xl bg-white border border-[#0F3D24]/12 flex items-center gap-3">
                   <div className="w-11 h-11 rounded-lg bg-[#FAF8F3] p-1 border border-[#0F3D24]/10 shrink-0">
@@ -207,14 +212,15 @@ export const AboutPage: React.FC<SharedPageProps> = ({
                   </div>
                 </div>
               ))}
-            </div>
+            </MotionGrid>
           </Reveal>
 
           <Reveal delay={70}>
+            <GoldRule className="mb-3" />
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24] mb-6">
-              SIMS Group of Institutions (Est. 1978)
+              SIMS Group of Institutions <em className="editorial-accent">(Est. 1978)</em>
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <MotionGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {SISTER_INSTITUTIONS.map((inst, idx) => (
                 <a
                   key={inst.name}
@@ -233,7 +239,7 @@ export const AboutPage: React.FC<SharedPageProps> = ({
                   <p className="text-xs text-[#36453C] mt-1">{inst.focus}</p>
                 </a>
               ))}
-            </div>
+            </MotionGrid>
           </Reveal>
         </div>
       </section>
@@ -274,11 +280,12 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
           {/* BPT Section */}
           <Reveal delay={70} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
+              <GoldRule className="mb-3" />
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0F3D24]">
                 {bpt.code} · {bpt.duration}
               </p>
               <h2 id="curriculum-bpt" tabIndex={-1} className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
-                {bpt.title}
+                <EditorialTitle text={bpt.title} />
               </h2>
               <p className="text-base text-[#36453C]/85 leading-relaxed">{bpt.summary}</p>
               <p className="text-sm font-medium text-[#0F3D24]">{bpt.tagLine}</p>
@@ -310,7 +317,7 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <MotionGrid className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 { src: bpt.image, caption: 'BPT Clinical Assessment & Practical Training' },
                 { src: bpt.secondaryImage, caption: 'Supervised Outpatient Rehabilitation at SIMS' },
@@ -340,18 +347,19 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
                   </p>
                 </button>
               ))}
-            </div>
+            </MotionGrid>
           </Reveal>
 
           {/* MPT Section */}
           <Reveal delay={70} className="admissions-forest-espresso rounded-2xl text-[#FAF8F3] p-8 sm:p-12 border border-[#E6C87E]/30 shadow-[0_20px_50px_-14px_rgba(6,28,16,0.42)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <MotionGrid className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7 space-y-5">
+                <GoldRule className="mb-3" />
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F0DC9E]">
                   {mpt.code} · {mpt.duration}
                 </p>
                 <h2 id="curriculum-mpt" tabIndex={-1} className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF8F3]">
-                  {mpt.title}
+                  <EditorialTitle text={mpt.title} />
                 </h2>
                 <p className="text-base text-[#FAF8F3]/85 leading-relaxed">{mpt.summary}</p>
                 <p className="text-sm font-medium text-[#F0DC9E]">{mpt.tagLine}</p>
@@ -370,7 +378,7 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F0DC9E] mb-3">
                       Offered MPT Specializations (4 Tracks)
                     </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <MotionGrid className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {mpt.specialties.map((spec, idx) => {
                         const active = idx === selectedSpecialtyIdx;
                         return (
@@ -388,7 +396,7 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
                           </button>
                         );
                       })}
-                    </div>
+                    </MotionGrid>
                     <p className="mt-3 text-sm text-[#FAF8F3]/90 bg-[#082415]/60 border border-[#E6C87E]/30 rounded-xl p-4 leading-relaxed">
                       <span className="font-semibold text-[#F0DC9E]">
                         {mpt.specialties[selectedSpecialtyIdx].name}:{' '}
@@ -451,7 +459,7 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
                   </button>
                 ))}
               </div>
-            </div>
+            </MotionGrid>
           </Reveal>
         </div>
       </section>
@@ -509,16 +517,17 @@ export const InfrastructurePage: React.FC<SharedPageProps> = ({
 
           <Reveal delay={70} className="space-y-16">
             {shown.map((fac) => (
-              <div
+              <MotionGrid
                 key={fac.id}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pb-14 border-b border-[#0F3D24]/10 last:border-b-0"
               >
                 <div className="lg:col-span-5 space-y-4">
+                  <GoldRule className="mb-3" />
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#0F3D24]">
                     {fac.kicker}
                   </p>
                   <h2 className="font-serif text-3xl font-semibold text-[#0F3D24]">
-                    {fac.title}
+                    <EditorialTitle text={fac.title} />
                   </h2>
                   <p className="text-sm sm:text-base text-[#36453C]/85 leading-relaxed">
                     {fac.description}
@@ -533,7 +542,7 @@ export const InfrastructurePage: React.FC<SharedPageProps> = ({
                   </ul>
                 </div>
 
-                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <MotionGrid className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {fac.images.map((img, idx) => (
                     <button
                       key={img.src}
@@ -555,8 +564,8 @@ export const InfrastructurePage: React.FC<SharedPageProps> = ({
                       </p>
                     </button>
                   ))}
-                </div>
-              </div>
+                </MotionGrid>
+              </MotionGrid>
             ))}
           </Reveal>
         </div>
@@ -588,11 +597,12 @@ export const AdmissionsPage: React.FC<SharedPageProps> = ({
           <Reveal delay={70} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-6">
               <div className="rounded-2xl bg-white border border-[#0F3D24]/12 p-7 sm:p-8">
+                <GoldRule className="mb-3" />
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D24] mb-2">
                   Undergraduate · 10+2 with Bi.PC
                 </p>
                 <h2 className="font-serif text-3xl font-semibold text-[#0F3D24] mb-3">
-                  BPT Admission Eligibility
+                  BPT <em className="editorial-accent">Admission Eligibility</em>
                 </h2>
                 <p className="text-sm sm:text-base text-[#36453C]/85 leading-relaxed">
                   Eligibility for BPT is 10+2 with Bi.PC (Biology, Physics and Chemistry). The program includes 4 years of academic study and 1 year of clinical internship.
@@ -600,11 +610,12 @@ export const AdmissionsPage: React.FC<SharedPageProps> = ({
               </div>
 
               <div className="rounded-2xl bg-white border border-[#0F3D24]/12 p-7 sm:p-8">
+                <GoldRule className="mb-3" />
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D24] mb-2">
                   Postgraduate · BPT Degree Holders
                 </p>
                 <h2 className="font-serif text-3xl font-semibold text-[#0F3D24] mb-3">
-                  MPT Admission Eligibility
+                  MPT <em className="editorial-accent">Admission Eligibility</em>
                 </h2>
                 <p className="text-sm sm:text-base text-[#36453C]/85 leading-relaxed">
                   Eligibility for the 2-year MPT program is a BPT degree with a minimum of 55%.
@@ -618,7 +629,7 @@ export const AdmissionsPage: React.FC<SharedPageProps> = ({
           {/* Admissions FAQ */}
           <Reveal delay={70} className="max-w-3xl mx-auto">
             <h2 className="font-serif text-3xl font-semibold text-[#0F3D24] text-center mb-8">
-              Admissions Frequently Asked Questions
+              Admissions Frequently <em className="editorial-accent">Asked Questions</em>
             </h2>
             <div className="divide-y divide-[#0F3D24]/12 rounded-2xl bg-white border border-[#0F3D24]/12 overflow-hidden">
               {FAQS.map((faq, idx) => {
@@ -672,7 +683,7 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
               <div className="flex items-center gap-3">
                 <Award className="w-5 h-5 text-[#F0DC9E]" />
                 <h2 className="font-serif text-2xl font-semibold">
-                  University Academic Distinctions
+                  University <em className="editorial-accent">Academic Distinctions</em>
                 </h2>
               </div>
               <span className="text-xs text-[#F0DC9E] tabular-nums">
@@ -721,22 +732,23 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
 
           {/* NIRF Institutional Disclosures */}
           <Reveal delay={70} className="emerald-panel-mesh rounded-2xl text-[#FAF8F3] p-8 sm:p-10 border border-[#E6C87E]/30 shadow-[0_20px_50px_-14px_rgba(6,28,16,0.38)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <MotionGrid className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
+                <GoldRule className="mb-3" />
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0DC9E]">
                   National Institutional Ranking Framework (NIRF)
                 </p>
                 <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF8F3]">
-                  Sanctioned Intake, Research, Sustainability & Faculty Disclosures
+                  Sanctioned Intake, Research, Sustainability & <em className="editorial-accent">Faculty Disclosures</em>
                 </h2>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                <MotionList className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                   {NIRF_DISCLOSURES.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2 text-sm text-[#FAF8F3]/85">
                       <Check className="w-4 h-4 text-[#D2AC58] mt-0.5 shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
-                </ul>
+                </MotionList>
               </div>
 
               <div className="lg:col-span-5 flex flex-col gap-3">
@@ -759,7 +771,7 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                   <ExternalLink className="w-4 h-4 shrink-0" />
                 </a>
               </div>
-            </div>
+            </MotionGrid>
           </Reveal>
         </div>
       </section>
@@ -787,6 +799,7 @@ export const MousPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
               <Reveal key={mou.partner} delay={idx * 60}>
                 <TiltCard className="mou-lift h-full rounded-2xl bg-white border border-[#0F3D24]/12 p-7 flex flex-col justify-between">
                   <div>
+                    <GoldRule className="mb-3" />
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#0F3D24] mb-2">
                       {mou.type}
                     </p>

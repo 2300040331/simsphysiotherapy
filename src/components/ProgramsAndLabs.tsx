@@ -1,3 +1,4 @@
+import { GoldRule, MotionGrid, EditorialTitle, ParallaxFrame } from './MotionPrimitives';
 import { AlumniFootprint } from './AlumniFootprint';
 import { OutcomeCounters } from './OutcomeCounters';
 import { MouConstellation } from './MouConstellation';
@@ -75,7 +76,7 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <MotionGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {DISTINCTION_RECORDS.map((rec) => (
                   <a
                     key={rec.year}
@@ -91,7 +92,7 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
                     <ExternalLink className="w-4 h-4 text-[#E6C87E] shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </a>
                 ))}
-              </div>
+              </MotionGrid>
             </div>
           )}
         </div>
@@ -103,11 +104,12 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="max-w-3xl">
+                <GoldRule className="mb-3" />
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#967227] mb-3">
                   Clinical & Academic Infrastructure
                 </p>
                 <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#0F3D24] leading-tight">
-                  State-First Rehabilitation Labs & Learning Spaces
+                  State-First Rehabilitation Labs & <em className="editorial-accent">Learning Spaces</em>
                 </h2>
                 <p className="mt-4 text-base text-[#36453C] leading-relaxed">
                   From Andhra Pradesh’s first Electrotherapy Lab with portable Pheezee EMG and D-Trac segmental traction to our body-weight support gait trainer, OPD clinic, Anatomy Museum, and Central Library.
@@ -125,7 +127,7 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
           </Reveal>
 
           {/* Curious to know more? Quick Explore Cards synced from Home */}
-          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+          <MotionGrid className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
             {QUICK_EXPLORE_CARDS.map((card, idx) => (
               <button
                 key={card.title}
@@ -146,10 +148,10 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
                 </div>
               </button>
             ))}
-          </div>
+          </MotionGrid>
 
           {/* Facility Filter Tabs */}
-          <div className="mt-10 flex flex-wrap gap-2 border-b border-[#D8C7A0]/70 pb-4">
+          <Reveal className="mt-10 flex flex-wrap gap-2 border-b border-[#D8C7A0]/70 pb-4">
             {FACILITIES.map((fac) => {
               const active = fac.id === activeFacilityId;
               return (
@@ -163,16 +165,17 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
                 </button>
               );
             })}
-          </div>
+          </Reveal>
 
           {/* Active Facility Content + Gallery */}
-          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <MotionGrid className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <Reveal key={activeFacility.id} className="lg:col-span-5 space-y-5">
+              <GoldRule className="mb-3" />
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#967227]">
                 {activeFacility.kicker}
               </p>
               <h3 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
-                {activeFacility.title}
+                <EditorialTitle text={activeFacility.title} />
               </h3>
               <p className="text-sm sm:text-base text-[#36453C] leading-relaxed">
                 {activeFacility.description}
@@ -187,7 +190,7 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
               </ul>
             </Reveal>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <MotionGrid className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {activeFacility.images.map((img, idx) => (
                 <button
                   key={img.src}
@@ -197,11 +200,11 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
                     idx === 0 && activeFacility.images.length % 2 === 1 ? 'sm:col-span-2 aspect-[16/9]' : 'aspect-[4/3]'
                   }`}
                 >
-                  <SafeImage
+                  <ParallaxFrame><SafeImage
                     src={img.src}
                     alt={img.caption}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                  /></ParallaxFrame>
                   <div className="absolute inset-0 bg-gradient-to-t from-[#082415]/88 via-transparent to-transparent opacity-85 group-hover:opacity-100 transition-opacity" />
                   <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FCF9F2]/92 text-[#0F3D24] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                     <Maximize2 className="w-4 h-4" />
@@ -211,8 +214,8 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
                   </p>
                 </button>
               ))}
-            </div>
-          </div>
+            </MotionGrid>
+          </MotionGrid>
         </div>
       </section>
 
@@ -224,11 +227,12 @@ export const ProgramsAndLabs: React.FC<ProgramsAndLabsProps> = ({
             <Reveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                 <div>
+                  <GoldRule className="mb-3" />
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#967227] mb-2">
                     Partnerships & ISO 9001:2008 Quality Standards
                   </p>
                   <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
-                    Global & National MoUs
+                    Global & <em className="editorial-accent">National MoUs</em>
                   </h2>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-4">

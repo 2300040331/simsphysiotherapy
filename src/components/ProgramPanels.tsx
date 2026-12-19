@@ -1,6 +1,7 @@
 import { useState, useSyncExternalStore } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
+import { CINEMATIC_EASE, CINEMATIC_VIEWPORT, useMotionDistance, GoldRule } from './MotionPrimitives';
 import { PROGRAMS } from '../data/simsData';
 
 const details = {
@@ -36,15 +37,16 @@ export function ProgramPanels() {
   const [selected, setSelected] = useState<string | null>('bpt');
   const [expanded, setExpanded] = useState<string[]>([]);
   const duration = reduced ? 0 : .5;
+  const distance = useMotionDistance();
   return (
     <>
-      <header className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-        <p className="text-xs font-semibold tracking-[.18em] text-[#F0DC9E]">ACADEMIC CURRICULUM · DR. NTRUHS AFFILIATED</p>
-        <h2 className="mt-4 text-3xl font-semibold text-[#FCF9F2] md:text-5xl">Our Physiotherapy Programs</h2>
+      <motion.header initial={reduced ? false : {opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={CINEMATIC_VIEWPORT} transition={{duration:reduced?0:.82,ease:CINEMATIC_EASE}} className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
+        <GoldRule className="mx-auto mb-3" /><p className="text-xs font-semibold tracking-[.18em] text-[#F0DC9E]">ACADEMIC CURRICULUM · DR. NTRUHS AFFILIATED</p>
+        <h2 className="mt-4 text-3xl font-semibold text-[#FCF9F2] md:text-5xl">Our <em>Physiotherapy Programs</em></h2>
         <p className="mt-4 text-[#FAF8F3]/85 md:text-lg">Transforming aspiring students into skilled, compassionate clinical professionals.</p>
-      </header>
+      </motion.header>
       <div className="flex flex-col gap-6 lg:flex-row">
-        {PROGRAMS.map(({ id, title }) => {
+        {PROGRAMS.map(({ id, title }, i) => {
           const { level, years, eligibility, photo, points } = details[id];
           const open = wide ? selected === id : expanded.includes(id);
           const dim = wide && selected !== null && !open;
@@ -54,10 +56,10 @@ export function ProgramPanels() {
             else setExpanded(list => list.includes(id) ? list.filter(x => x !== id) : [...list, id]);
           }
           return (
-            <article key={id} aria-labelledby={id+'-heading'}
+            <motion.article initial={reduced ? false : {opacity:0,x:i===0?-distance:distance}} whileInView={{opacity:1,x:0}} viewport={CINEMATIC_VIEWPORT} transition={{duration:reduced?0:.82,ease:CINEMATIC_EASE,delay:reduced?0:i*.12}} key={id} aria-labelledby={id+'-heading'}
               onPointerEnter={e => { if (wide && e.pointerType === 'mouse') setSelected(id); }}
               onKeyDown={e => { if (e.key === 'Escape' && open) toggle(); }}
-              style={{ transition: reduced ? 'none' : 'flex-grow .5s cubic-bezier(.22,1,.36,1), opacity .35s, border-color .35s, box-shadow .35s' }}
+
               className={`relative isolate flex min-w-0 flex-col overflow-hidden rounded-2xl border p-6 sm:p-8 lg:basis-0 lg:min-h-[500px] ${isMpt ? 'bg-[#2B180F]' : 'bg-[#082415]'} ${open ? 'border-[#E6C87E] shadow-[0_0_52px_rgba(210,172,88,.24)] lg:grow-[1.5]' : 'border-[#E6C87E]/25 lg:grow'} ${dim ? 'opacity-85' : ''}`}>
               <motion.img src={photo} alt="" loading="lazy" initial={false}
                 animate={{scale: open ? 1.05 : 1, opacity: dim ? .62 : 1}}
@@ -84,23 +86,21 @@ export function ProgramPanels() {
                 </div>
                 <p className="mt-5 text-sm font-medium text-[#FAF8F3]/95">Eligibility: {eligibility}</p>
                 {id === 'mpt' && <p className="mt-2 text-base text-[#FAF8F3]/90">Advanced clinical specialization &amp; evidence-based research.</p>}
-                <motion.div initial={false} id={id+'-details'} aria-hidden={!open}
-                  animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
-                  transition={{ duration, ease: [.22,1,.36,1] }} className="overflow-hidden">
-                  <ul className="space-y-3 pt-5 text-sm leading-5 text-[#FAF8F3]/92">
+                <div id={id+'-details'} hidden={!open} aria-hidden={!open}>
+                  {open && <motion.ul initial={reduced ? false : {opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{duration,ease:CINEMATIC_EASE}} className="space-y-3 pt-5 text-sm leading-5 text-[#FAF8F3]/92">
                     {points.map(point => <li key={point} className="flex gap-2">
                       <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[#F0DC9E]" />{point}
                     </li>)}
-                  </ul>
-                </motion.div>
+                  </motion.ul>}
+                </div>
               </div>
               <div className="mt-auto pt-7">
-                <a href={`#/programs/${id}`} style={{ transition: reduced ? 'none' : 'background-color .35s, color .35s, padding .35s' }} className={`group relative z-20 inline-flex items-center gap-2 rounded-full py-3 text-sm font-bold focus-visible:outline-[#E6C87E] ${open ? 'gold-foil-btn px-5' : 'text-[#F0DC9E] underline underline-offset-8'}`}>
+                <a href={`#/programs/${id}`} className={`group relative z-20 inline-flex items-center gap-2 rounded-full py-3 text-sm font-bold focus-visible:outline-[#E6C87E] ${open ? 'gold-foil-btn px-5' : 'text-[#F0DC9E] underline underline-offset-8'}`}>
                   Explore {id.toUpperCase()} Curriculum
                   <ArrowUpRight aria-hidden size={17} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
                 </a>
               </div>
-            </article>
+            </motion.article>
           );
         })}
       </div>

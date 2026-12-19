@@ -1,3 +1,4 @@
+import { GoldRule, MotionGrid } from './MotionPrimitives';
 import { LeadershipGallery } from './LeadershipGallery';
 import { motion } from 'framer-motion';
 import { Pill } from './MotionPrimitives';
@@ -95,11 +96,12 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="text-center max-w-2xl mx-auto mb-12">
+              <GoldRule className="mb-3" />
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#967227] mb-3">
                 Statutory Approvals & Affiliations
               </p>
               <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#0F3D24]">
-                Recognized by National & State Health Authorities
+                Recognized by National & State <em className="editorial-accent">Health Authorities</em>
               </h2>
             </div>
           </Reveal>
@@ -134,11 +136,12 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
             <Reveal>
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
                 <div>
+                  <GoldRule className="mb-3" />
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#967227] mb-2">
                     SIMS Group of Institutions · Since 1978
                   </p>
                   <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#0F3D24]">
-                    Our Multidisciplinary Institutions
+                    Our <em className="editorial-accent">Multidisciplinary Institutions</em>
                   </h2>
                 </div>
                 <p className="text-sm text-[#36453C] max-w-md">
@@ -147,7 +150,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <MotionGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {SISTER_INSTITUTIONS.map((inst, idx) => (
                 <Reveal key={inst.name} delay={idx * 45}>
                   <a
@@ -170,7 +173,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                   </a>
                 </Reveal>
               ))}
-            </div>
+            </MotionGrid>
           </div>
         </div>
       </section>
@@ -185,11 +188,12 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-3xl">
+                <GoldRule className="mb-3" />
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0DC9E] mb-3">
                   Admission Criteria · Dr. NTR University of Health Sciences
                 </p>
                 <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#FCF9F2] leading-tight">
-                  Admissions & Eligibility Criteria
+                  Admissions & <em className="editorial-accent">Eligibility Criteria</em>
                 </h2>
                 <p className="mt-4 text-base text-[#FAF8F3]/85 leading-relaxed">
                   SIMS College of Physiotherapy follows the admission and eligibility norms prescribed by Dr. NTR University of Health Sciences (Dr. NTRUHS).
@@ -206,7 +210,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <MotionGrid className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Official Criteria Cards */}
             <div className="lg:col-span-7 space-y-6">
               <Reveal>
@@ -243,7 +247,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
             </div>
 
             <EligibilityChecker onEnquire={onOpenEnquiry} />
-          </div>
+          </MotionGrid>
         </div>
       </section>
 
@@ -253,11 +257,12 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
           <Reveal>
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
               <div>
+                <GoldRule className="mb-3" />
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#967227] mb-2">
                   Campus Chronicles & NSS Outreach (2,500+ Beneficiaries)
                 </p>
                 <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#0F3D24]">
-                  News, Events & Community Camps
+                  News, Events & <em className="editorial-accent">Community Camps</em>
                 </h2>
               </div>
 
@@ -301,7 +306,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <MotionGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredNews.map((item, idx) => (
               <Reveal key={item.id} delay={(idx % 3) * 70}>
                 <TiltCard className="h-full rounded-2xl bg-[#FCF9F2] border border-[#E9DEC7] overflow-hidden flex flex-col shadow-[0_14px_34px_-22px_rgba(8,36,21,0.28)]">
@@ -348,7 +353,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                 </TiltCard>
               </Reveal>
             ))}
-          </div>
+          </MotionGrid>
         </div>
       </section>
 
@@ -359,11 +364,12 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
           <div>
             <Reveal>
               <div className="text-center max-w-2xl mx-auto mb-12">
+                <GoldRule className="mb-3" />
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#967227] mb-2">
                   Students from 20+ Indian States
                 </p>
                 <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#0F3D24]">
-                  Student & Alumni Voices
+                  Student & <em className="editorial-accent">Alumni Voices</em>
                 </h2>
               </div>
             </Reveal>
@@ -385,11 +391,12 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
           <div className="max-w-3xl mx-auto">
             <Reveal>
               <div className="text-center mb-10">
+                <GoldRule className="mb-3" />
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#967227] mb-2">
                   Common Questions
                 </p>
                 <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#0F3D24]">
-                  Frequently Asked Questions
+                  Frequently <em className="editorial-accent">Asked Questions</em>
                 </h2>
               </div>
             </Reveal>
@@ -431,14 +438,15 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
       <section id="contact" className="relative isolate overflow-hidden py-20 sm:py-28 contact-emerald-espresso text-[#FAF8F3]">
         <div aria-hidden="true" className="hero-vertical-sheen pointer-events-none absolute inset-0 -z-10 opacity-35" />
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <MotionGrid className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <Reveal className="lg:col-span-5 space-y-6">
               <div>
+                <GoldRule className="mb-3" />
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0DC9E] mb-2">
                   Visit or Write to Us
                 </p>
                 <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#FCF9F2]">
-                  Contact Campus
+                  Contact <em className="editorial-accent">Campus</em>
                 </h2>
                 <p className="mt-3 text-sm sm:text-base text-[#FAF8F3]/80 leading-relaxed">
                   Reach our admissions office, clinical OPD desk, or administrative secretariat on the Guntur–Vijayawada Highway.
@@ -609,7 +617,7 @@ export const CommunityAndFooter: React.FC<CommunityAndFooterProps> = ({
                 )}
               </div>
             </Reveal>
-          </div>
+          </MotionGrid>
         </div>
       </section>
     </>
@@ -624,7 +632,7 @@ export const SiteFooter: React.FC = () => {
     <footer className="relative isolate overflow-hidden footer-vertical-green-gold text-[#FAF8F3] border-t border-[#E6C87E]/40">
       <div aria-hidden="true" className="footer-vertical-ribs pointer-events-none absolute inset-0 -z-10 opacity-45" />
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <MotionGrid className="grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-7 space-y-4">
             <div className="flex items-center gap-3.5">
               <span className="w-12 h-12 rounded-xl bg-white p-1 border border-[#E6C87E]/55 shadow-md shrink-0">
@@ -646,7 +654,7 @@ export const SiteFooter: React.FC = () => {
             <p className="text-[#FAF8F3]/90">{CONTACT_INFO.emails[0]}</p>
             <p className="text-[#FAF8F3]/90">{CONTACT_INFO.emails[1]}</p>
           </div>
-        </div>
+        </MotionGrid>
 
         <div className="mt-12 pt-6 border-t border-[#F4E1AC]/25 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F4E1AC]/90">
           <p>© 2026 SIMS College of Physiotherapy · SIMS Group of Institutions. All Rights Reserved.</p>

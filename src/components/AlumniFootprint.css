@@ -28,10 +28,10 @@
   .hub-tags button { position:absolute; min-height:clamp(24px,4.3cqw,32px); font-size:clamp(10px,1.65cqw,12px); }
 }
 @keyframes hub-ping { from { transform:scale(.75); opacity:1 } to { transform:scale(2); opacity:0 } }
-@keyframes hub-stream { to { stroke-dashoffset:-36 } }
+@keyframes hub-stream { 0%,100% { opacity:.4 } 50% { opacity:.95 } }
 @media (prefers-reduced-motion:no-preference) {
   .hub-ring { animation:hub-ping 2.8s ease-out infinite; }
-  .hub-flow { animation:hub-stream 1.2s linear infinite; }
+  .hub-flow { animation:hub-stream 2.5s ease-in-out infinite; }
 }
 @media (prefers-reduced-motion:reduce) {
   .marquee.hospital-track { mask-image:none; }

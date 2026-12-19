@@ -1,7 +1,8 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
 import { PAGE_BANNERS, PageId } from '../data/simsData';
-import { RevealText, ParallaxFrame, SafeImage } from './MotionPrimitives';
+import { RevealText, ParallaxFrame, SafeImage, Reveal, EditorialTitle, GoldRule, useReducedMotion, CINEMATIC_VIEWPORT, CINEMATIC_EASE } from './MotionPrimitives';
 
 interface PageSubHeaderProps {
   pageId: Exclude<PageId, 'home'>;
@@ -17,6 +18,7 @@ export const PageSubHeader: React.FC<PageSubHeaderProps> = ({
   subtitle,
 }) => {
   const bannerImage = PAGE_BANNERS[pageId];
+  const reduced = useReducedMotion();
 
   return (
     <section className="relative emerald-panel-mesh text-[#FAF8F3] border-b border-[#E6C87E]/35 overflow-hidden">
@@ -36,19 +38,22 @@ export const PageSubHeader: React.FC<PageSubHeaderProps> = ({
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-4">
+          <Reveal className="lg:col-span-7 space-y-4" direction="left">
+            <GoldRule />
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0DC9E]">
               {kicker}
             </p>
             <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-[#FCF9F2] leading-tight">
-              <RevealText>{title}</RevealText>
+              <RevealText delay={170}><EditorialTitle text={title} /></RevealText>
             </h1>
-            <p className="text-base text-[#FAF8F3]/85 leading-relaxed max-w-2xl">
+            <motion.p initial={reduced ? false : {opacity:0,y:18}} whileInView={{opacity:1,y:0}}
+              viewport={CINEMATIC_VIEWPORT} transition={{duration:reduced?0:.58,delay:reduced?0:.35,ease:CINEMATIC_EASE}}
+              className="text-base text-[#FAF8F3]/85 leading-relaxed max-w-2xl">
               {subtitle}
-            </p>
-          </div>
+            </motion.p>
+          </Reveal>
 
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5" direction="right" visual delay={680}>
             <div className="group relative aspect-[16/9] rounded-2xl overflow-hidden border border-[#E6C87E]/45 bg-[#082415] shadow-[0_24px_54px_-16px_rgba(6,28,16,0.75)]">
               <ParallaxFrame><SafeImage
                 src={bannerImage}
@@ -60,7 +65,7 @@ export const PageSubHeader: React.FC<PageSubHeaderProps> = ({
                 {title}
               </span>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

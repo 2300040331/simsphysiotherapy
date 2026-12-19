@@ -106,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={() => handleSelectPage('home')}
           className="inline-flex min-w-0 items-center gap-2 sm:gap-3 group cursor-pointer text-left"
         >
-          <span className="w-10 h-10 rounded-lg bg-white border border-[#D2AC58]/55 p-0.5 flex items-center justify-center shadow-xs shrink-0 overflow-hidden transition-transform duration-200 group-hover:scale-105">
+          <span className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-white border border-[#D2AC58]/55 p-1 flex items-center justify-center shadow-xs shrink-0 overflow-hidden transition-transform duration-200 group-hover:scale-105">
             <SafeImage
               src={SIMS_CREST_LOGO}
               alt="SIMS Group of Institutions Crest"
@@ -167,7 +167,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                 {hasSub && isOpen && (
                   <div className="absolute left-0 top-full pt-2 w-72 z-50">
-                    <div className="rounded-xl bg-[#FCF9F2] border border-[#D8C7A0] shadow-[0_24px_48px_-16px_rgba(8,36,21,0.22)] p-2 space-y-1">
+                    <div className="sims-dropdown-enter rounded-xl bg-[#FCF9F2] border border-[#D8C7A0] shadow-[0_24px_48px_-16px_rgba(8,36,21,0.22)] p-2 space-y-1">
                       {group.subItems!.map((sub) => {
                         const subActive = activePage === sub.page;
                         return (

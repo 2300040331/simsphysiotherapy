@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Activity, Cpu, Globe, HeartPulse, Lightbulb, ShieldCheck } from 'lucide-react';
+import { CINEMATIC_EASE, CINEMATIC_VIEWPORT, useMotionDistance } from './MotionPrimitives';
 import { MOUS } from '../data/simsData';
 
 const icons = [ShieldCheck, Globe, HeartPulse, Lightbulb, Cpu, Activity];
@@ -51,6 +52,7 @@ export function MouConstellation() {
   const [active, setActive] = useState<number | null>(null);
   const reduced = useReducedMotion();
   const id = useId();
+  const distance = useMotionDistance();
   return (
     <div className="relative isolate grid items-start gap-7 px-2 py-6 md:grid-cols-2 md:gap-10 lg:grid-cols-3 lg:gap-x-[5%] lg:gap-y-10 lg:pb-16 md:grid-rows-[230px_230px_auto] lg:grid-rows-[290px_auto]"
       onKeyDown={e => { if (e.key === 'Escape') setActive(null); }}>
@@ -61,7 +63,7 @@ export function MouConstellation() {
         const dark = i % 2 === 1;
         const close = () => setActive(current => current === i ? null : current);
         return (
-          <div key={partner} className={`mou-orbit relative ${offsets[i]} ${open ? 'z-10' : ''}`}
+          <motion.div key={partner} initial={reduced?false:{opacity:0}} whileInView={{opacity:1}} viewport={CINEMATIC_VIEWPORT} transition={{duration:reduced?0:.82,delay:reduced?0:(i%3)*.12,ease:CINEMATIC_EASE}} className={`mou-orbit relative ${offsets[i]} ${open ? 'z-10' : ''}`}
             style={{ animationDuration: durations[i]+'s', animationDelay: -i * 1.3+'s', animationPlayState: open ? 'paused' : 'running' }}>
             <motion.button type="button" aria-expanded={open} aria-controls={id+i} aria-labelledby={id+'title'+i}
               onPointerEnter={e => { if (e.pointerType === 'mouse' && matchMedia('(min-width:768px)').matches) setActive(i); }}
@@ -71,9 +73,15 @@ export function MouConstellation() {
                 setActive(open ? null : i);
               }}
               onBlur={close}
-              initial={false}
+              initial={reduced ? false : {x:(i%2===0?-1:1)*Math.min(distance,18),y:20}}
+              whileInView={{x:0,y:0}} viewport={CINEMATIC_VIEWPORT}
               animate={{ scale: open && !reduced ? 1.05 : 1, opacity: active === null || open ? 1 : .55 }}
-              transition={reduced ? { duration: 0 } : { duration: .25 }}
+              transition={reduced ? { duration: 0 } : {
+                x: { duration: .82, ease: CINEMATIC_EASE }, y: { duration: .82, ease: CINEMATIC_EASE },
+                scale: { type: 'spring', stiffness: 240, damping: 24 }, opacity: { duration: .25 }
+              }}
+              whileTap={reduced ? undefined : {scale: .98}}
+              data-sims-motion=""
               className={`block w-full cursor-pointer rounded-[2.25rem] border p-6 text-left backdrop-blur-md transition-[box-shadow,border-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest
                 ${dark ? 'bg-forest/95 text-white' : 'bg-white/90 text-forest'}
                 ${open ? 'border-gold shadow-[0_18px_44px_-14px_#D2AC5888,0_0_12px_#D2AC5855]' : 'border-gold/35 shadow-[0_14px_36px_-18px_#0F3D244D]'}`}>
@@ -84,13 +92,11 @@ export function MouConstellation() {
                 <span className={`text-[10px] font-bold uppercase tracking-[.14em] ${dark ? 'text-gold' : 'text-forest/75'}`}>{type}</span>
               </span>
               <span id={id+'title'+i} className="mt-4 block font-serif text-2xl font-bold leading-tight">{partner}</span>
-              <motion.span id={id+i} aria-hidden={!open} className="block overflow-hidden" initial={false}
-                animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0, filter: open || reduced ? 'blur(0px)' : 'blur(4px)' }}
-                transition={reduced ? { duration: 0 } : { height: { type: 'spring', stiffness: 215, damping: 29 }, duration: .25 }}>
-                <span className="mt-4 block border-t border-gold/40 pt-3 text-sm leading-relaxed">{description}</span>
-              </motion.span>
+              <span id={id+i} hidden={!open} aria-hidden={!open}>
+                {open && <motion.span initial={reduced?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:reduced?0:.3,ease:CINEMATIC_EASE}} className="mt-4 block border-t border-gold/40 pt-3 text-sm leading-relaxed">{description}</motion.span>}
+              </span>
             </motion.button>
-          </div>
+          </motion.div>
         );
       })}
     </div>

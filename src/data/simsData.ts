@@ -141,7 +141,7 @@ export interface FaqItem {
   answer: string;
 }
 
-export const SIMS_CREST_LOGO = '/assets/aistudio/Screenshot_2026-12-17_at_12.47.59_05bd6768.png';
+export const SIMS_CREST_LOGO = '/assets/sims/branding/sims-crest.webp';
 
 export const PAGE_BANNERS: Record<Exclude<PageId, 'home'>, string> = {
   about: '/assets/sims/physio/a1e99abe6f9092f5c532cee7724031da.jpg',

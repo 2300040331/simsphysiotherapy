@@ -4,6 +4,7 @@ import { ArrowUpRight, Asterisk, Bone, Brain, BriefcaseMedical, ClipboardList, D
 import { GLOBAL_DESTINATIONS, PLACEMENT_PARTNERS } from '../data/simsData';
 import { Marquee } from './Marquee';
 import './AlumniFootprint.css';
+import { GoldRule, useMotionDistance, CINEMATIC_EASE, CINEMATIC_VIEWPORT } from './MotionPrimitives';
 
 const symbols = [BriefcaseMedical, Asterisk, Bone, ShieldPlus, Users, HandHeart, Dumbbell, Brain, ClipboardList];
 // Longitude, latitude and arc height on the equirectangular map.
@@ -25,8 +26,19 @@ const routes = GLOBAL_DESTINATIONS.map(name => {
   const x = 500 + lon * 2.5;
   const y = 272 - lat * 3;
   // Hyderabad is at (696, 220) in the same projection.
-  return { name, flag, x, y, path: `M696 220 Q${(696+x)/2} ${(220+y)/2-lift} ${x} ${y}` };
+  return { name, flag, x, y, lift, path: `M696 220 Q${(696+x)/2} ${(220+y)/2-lift} ${x} ${y}` };
 });
+
+function RoutePulse({ route }: { route: typeof routes[number] }) {
+  const points = Array.from({ length: 13 }, (_, i) => {
+    const t = i / 12;
+    return { x: 696 + (route.x - 696) * t, y: 220 + (route.y - 220) * t - 2 * route.lift * t * (1 - t) };
+  });
+  return <motion.circle cx={0} cy={0} r={5} fill="white"
+    initial={{ x: 696, y: 220, opacity: 0 }}
+    animate={{ x: points.map(p => p.x), y: points.map(p => p.y), opacity: [0, 1, 1, 0] }}
+    transition={{ duration: 1.9, repeat: Infinity, ease: 'linear' }} />;
+}
 
 function HubMap({ ready, reduced }: { ready: boolean; reduced: boolean }) {
   const [active, setActive] = useState<number | null>(null);
@@ -37,9 +49,8 @@ function HubMap({ ready, reduced }: { ready: boolean; reduced: boolean }) {
         {routes.map(({ path, x, y, name }, i) => (
           <g key={name}>
             <motion.path d={path} fill="none" stroke="#E6C87E" strokeWidth="1.6"
-              initial={false} animate={{ pathLength: ready ? 1 : 0 }}
-              transition={reduced ? { duration: 0 } : { duration: 1.3, delay: i * .055 }}
-              opacity={active === null ? .7 : .28} />
+              initial={false} animate={{ opacity: ready ? (active === null ? .7 : .28) : 0 }}
+              transition={reduced ? { duration: 0 } : { duration: .82, delay: active === null ? i * .055 : 0, ease: CINEMATIC_EASE }} />
             <circle cx={x} cy={y} r="5" fill="#E6C87E" className="hub-light" />
             <circle cx={x} cy={y} r="7" className="hub-ring" style={{ animationDelay: -i * .29+'s' }} />
           </g>
@@ -48,7 +59,7 @@ function HubMap({ ready, reduced }: { ready: boolean; reduced: boolean }) {
           <g key={active} className="hub-light">
             <path d={routes[active].path} stroke="#D2AC58" strokeWidth="3" fill="none" />
             <path d={routes[active].path} stroke="white" strokeWidth="2" strokeDasharray="6 12" fill="none" className="hub-flow" />
-            {!reduced && <circle r="5" fill="white"><animateMotion dur="1.65s" path={routes[active].path} repeatCount="indefinite" /></circle>}
+            {!reduced && <RoutePulse route={routes[active]} />}
             <circle cx={routes[active].x} cy={routes[active].y} r="8" fill="#E6C87E" />
           </g>
         )}
@@ -81,21 +92,22 @@ function HubMap({ ready, reduced }: { ready: boolean; reduced: boolean }) {
 export function AlumniFootprint({ onExplore }: { onExplore: () => void }) {
   const section = useRef<HTMLElement>(null);
   const reduced = !!useReducedMotion();
-  const viewed = useInView(section, { once: true, amount: 'some' });
+  const distance = useMotionDistance();
+  const viewed = useInView(section, CINEMATIC_VIEWPORT);
   const ready = reduced || viewed;
   return (
     <section ref={section} aria-label="Placements and global alumni footprint"
       className="alumni-panel grid items-center gap-8 rounded-3xl border border-gold/25 p-5 text-white/95 shadow-xl sm:p-9 lg:grid-cols-[34%_minmax(0,1fr)] lg:gap-0 lg:p-10">
-      <motion.div initial={false} animate={{ opacity: ready ? 1 : 0, y: ready ? 0 : 24 }}
-        transition={{ duration: reduced ? 0 : .7 }} className="lg:pr-7">
-        <p className="text-xs font-semibold tracking-[.15em] text-gold">PLACEMENTS & GLOBAL ALUMNI FOOTPRINT</p>
-        <h3 className="mt-4 font-serif text-3xl font-semibold leading-tight md:text-4xl lg:text-[clamp(2rem,3vw,3rem)]">Recruited by Premier Hospitals in India &amp; Worldwide</h3>
+      <motion.div initial={reduced?false:{opacity:0,x:-distance}} whileInView={{opacity:1,x:0}} viewport={CINEMATIC_VIEWPORT}
+        transition={{ duration: reduced ? 0 : .82, ease:CINEMATIC_EASE }} className="lg:pr-7">
+        <GoldRule className="mb-3" /><p className="text-xs font-semibold tracking-[.15em] text-gold">PLACEMENTS & GLOBAL ALUMNI FOOTPRINT</p>
+        <h3 className="mt-4 font-serif text-3xl font-semibold leading-tight md:text-4xl lg:text-[clamp(2rem,3vw,3rem)]">Recruited by Premier Hospitals in India &amp; <em>Worldwide</em></h3>
         <p className="mt-5 text-sm leading-relaxed text-white/85">Our graduates practice physiotherapy and clinical rehabilitation across India's leading corporate hospital groups and 10+ international healthcare destinations.</p>
         <button type="button" onClick={onExplore} className="gold-foil-btn group mt-7 flex w-fit cursor-pointer items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold">
           Placements &amp; Career Assistance <ArrowUpRight aria-hidden size={17} className="shrink-0 transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
         </button>
       </motion.div>
-      <motion.div initial={false} animate={{ opacity: ready ? 1 : 0 }} transition={{ duration: reduced ? 0 : .7 }}
+      <motion.div initial={reduced?false:{opacity:0,x:distance}} whileInView={{opacity:1,x:0}} viewport={CINEMATIC_VIEWPORT} transition={{ duration: reduced ? 0 : .82, delay:reduced?0:.12,ease:CINEMATIC_EASE }}
         className="min-w-0 border-t border-gold/20 pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
         <h4 className="flex items-center gap-2 text-xs font-semibold tracking-wider text-white/90 uppercase"><Hospital size={17} className="text-gold" />Leading Indian Healthcare Recruiters</h4>
         <Marquee className="hospital-track" label="Leading Indian Healthcare Recruiters">
