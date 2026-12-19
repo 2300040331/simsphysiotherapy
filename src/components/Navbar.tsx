@@ -3,6 +3,8 @@ import { ChevronDown, Mail, Menu, Phone, X } from 'lucide-react';
 import { ALL_PAGES, CONTACT_INFO, PageId, SIMS_CREST_LOGO } from '../data/simsData';
 import { motion } from 'framer-motion';
 import { MagneticButton, SafeImage } from './MotionPrimitives';
+import { useCms } from '../lib/cmsContext.tsx';
+import { sanitizeSafeUrl } from '../lib/cmsTypes.ts';
 
 interface NavbarProps {
   activePage: PageId;
@@ -69,9 +71,16 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate,
   onOpenEnquiry,
 }) => {
+  const { settings, pages } = useCms();
   const [hovered, hover] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+
+  const brandName = settings?.headerNavJson?.brandName || 'SIMS College of Physiotherapy';
+  const logoUrl = sanitizeSafeUrl(settings?.logoUrl, SIMS_CREST_LOGO);
+  const phones = settings?.footerJson?.phones?.length ? settings.footerJson.phones : CONTACT_INFO.phones;
+  const emails = settings?.footerJson?.emails?.length ? settings.footerJson.emails : CONTACT_INFO.emails;
+  const customNavPages = pages.filter((p) => p.isPublished && p.showInNavbar && !p.pageKey);
 
   const handleSelectPage = (page: PageId) => {
     setOpenDropdown(null);
@@ -86,11 +95,11 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 min-h-9 py-1.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-[11px] sm:text-xs">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Phone className="w-3.5 h-3.5 text-[#F0DC9E]" />
-            {CONTACT_INFO.phones.map((phone) => <a key={phone} href={`tel:${phone.replace(/[^+\d]/g, '')}`} className="hover:text-[#F4E1AC] transition-colors">{phone}</a>)}
+            {phones.map((phone) => <a key={phone} href={`tel:${phone.replace(/[^+\d]/g, '')}`} className="hover:text-[#F4E1AC] transition-colors">{phone}</a>)}
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Mail className="w-3.5 h-3.5 text-[#F0DC9E]" />
-            {CONTACT_INFO.emails.map((email) => <a key={email} href={`mailto:${email}`} className="hover:text-[#F4E1AC] transition-colors">{email}</a>)}
+            {emails.map((email) => <a key={email} href={`mailto:${email}`} className="hover:text-[#F4E1AC] transition-colors">{email}</a>)}
           </div>
         </div>
       </div>
@@ -108,13 +117,13 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           <span className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-white border border-[#D2AC58]/55 p-1 flex items-center justify-center shadow-xs shrink-0 overflow-hidden transition-transform duration-200 group-hover:scale-105">
             <SafeImage
-              src={SIMS_CREST_LOGO}
+              src={logoUrl}
               alt="SIMS Group of Institutions Crest"
               className="w-full h-full object-contain"
             />
           </span>
           <span className="font-serif text-xl leading-tight sm:text-[26px] font-bold tracking-tight text-[#0F3D24] xl:whitespace-nowrap">
-              SIMS College of Physiotherapy
+              {brandName}
           </span>
         </button>
 
@@ -198,6 +207,21 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
             );
           })}
+          {customNavPages.map((cp) => (
+            <button
+              key={cp.id}
+              type="button"
+              onClick={() => {
+                setOpenDropdown(null);
+                hover(null);
+                setMobileOpen(false);
+                window.location.hash = `#${cp.slug}`;
+              }}
+              className="relative py-1 text-sm font-medium text-[#324038] hover:text-[#0F3D24] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {cp.title}
+            </button>
+          ))}
         </nav>
 
         {/* Zone 3: 1 Primary Action + Mobile Menu Trigger */}
@@ -207,7 +231,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onOpenEnquiry}
             className="relative hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg gold-foil-btn text-xs font-bold tracking-wide active:scale-[0.98] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Apply Now
+            {settings?.headerNavJson?.ctaLabel || 'Apply Now'}
           </MagneticButton>
 
           <button

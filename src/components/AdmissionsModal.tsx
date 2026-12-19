@@ -55,6 +55,19 @@ export const AdmissionsModal: React.FC<AdmissionsModalProps> = ({
       return;
     }
 
+    void fetch('/api/public/enquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fullName: fullName.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        program,
+        message: [qualification ? `Qualification: ${qualification}` : '', message.trim()]
+          .filter(Boolean)
+          .join(' — '),
+      }),
+    }).catch(() => undefined);
     setSubmitted(true);
   };
 

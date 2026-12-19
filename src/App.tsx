@@ -1,28 +1,25 @@
 import React, { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { HighlightsTicker } from './components/HighlightsTicker';
-import {
-  GraduationCap,
-} from 'lucide-react';
-import {
-  ALL_PAGES,
-  PageId,
-} from './data/simsData';
+import { GraduationCap } from 'lucide-react';
+import { ALL_PAGES, PageId } from './data/simsData.ts';
+import { CmsProvider, useCms } from './lib/cmsContext.tsx';
+import { AdminAuthProvider } from './lib/adminAuth.tsx';
 import {
   LightboxImage,
   LightboxModal,
   MagneticButton,
   ScrollProgressBar,
-} from './components/MotionPrimitives';
-import { Navbar } from './components/Navbar';
-import { AboutShowcase, clinicalGallery } from './components/AboutShowcase';
-import { FounderMessage } from './components/FounderMessage';
-import { HomeHero } from './components/HomeHero';
-import { WhyChooseCarousel } from './components/WhyChooseCarousel';
-import { CareerTimeline } from './components/CareerTimeline';
-import { AdmissionsModal } from './components/AdmissionsModal';
-import { ProgramsAndLabs } from './components/ProgramsAndLabs';
-import { CommunityAndFooter, SiteFooter } from './components/CommunityAndFooter';
+} from './components/MotionPrimitives.tsx';
+import { HighlightsTicker } from './components/HighlightsTicker.tsx';
+import { Navbar } from './components/Navbar.tsx';
+import { AboutShowcase, clinicalGallery } from './components/AboutShowcase.tsx';
+import { FounderMessage } from './components/FounderMessage.tsx';
+import { HomeHero } from './components/HomeHero.tsx';
+import { WhyChooseCarousel } from './components/WhyChooseCarousel.tsx';
+import { CareerTimeline } from './components/CareerTimeline.tsx';
+import { AdmissionsModal } from './components/AdmissionsModal.tsx';
+import { ProgramsAndLabs } from './components/ProgramsAndLabs.tsx';
+import { CommunityAndFooter, SiteFooter } from './components/CommunityAndFooter.tsx';
 import {
   AboutPage,
   AdmissionsPage,
@@ -30,7 +27,7 @@ import {
   MousPage,
   ProgramsPage,
   ResultsPage,
-} from './components/AboutAndAcademicsPages';
+} from './components/AboutAndAcademicsPages.tsx';
 import {
   AlumniPage,
   ContactPage,
@@ -38,54 +35,83 @@ import {
   OutreachPage,
   PlacementsPage,
   ResearchPage,
-} from './components/CampusAndOutreachPages';
+} from './components/CampusAndOutreachPages.tsx';
+import { SectionRenderer } from './components/cms/SectionRenderer.tsx';
+import { AdminApp } from './components/admin/AdminApp.tsx';
 
 const VALID_PAGES = new Set<string>(ALL_PAGES.map((p) => p.id));
 
-function readPageFromHash(): PageId {
-  if (typeof window === 'undefined') return 'home';
-  const raw = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
-  if (raw === 'programs/bpt' || raw === 'programs/mpt') return 'programs';
-  if (VALID_PAGES.has(raw)) return raw as PageId;
-  return 'home';
+function readRouteFromLocation(): { isAdmin: boolean; slug: string } {
+  if (typeof window === 'undefined') return { isAdmin: false, slug: '/' };
+  const pathname = window.location.pathname.toLowerCase();
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return { isAdmin: true, slug: '/admin' };
+  }
+  const rawHash = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+  if (rawHash === 'admin' || rawHash.startsWith('admin/')) {
+    return { isAdmin: true, slug: '/admin' };
+  }
+  if (rawHash === 'programs/bpt' || rawHash === 'programs/mpt') {
+    return { isAdmin: false, slug: '/programs' };
+  }
+  if (rawHash) {
+    return { isAdmin: false, slug: `/${rawHash}` };
+  }
+  if (pathname !== '/' && pathname !== '/index.html') {
+    return { isAdmin: false, slug: pathname };
+  }
+  return { isAdmin: false, slug: '/' };
 }
 
-export default function App() {
-  const [activePage, setActivePage] = useState<PageId>(() => readPageFromHash());
+function PublicWebsiteShell() {
+  const { settings, getPageBySlug, getSectionsForPage, isPreview } = useCms();
 
-  // Admissions enquiry modal state
+  const [route, setRoute] = useState<{ isAdmin: boolean; slug: string }>(() =>
+    readRouteFromLocation()
+  );
+
   const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [enquiryProgram, setEnquiryProgram] = useState(
     'BPT — Bachelor of Physiotherapy (5 Years)'
   );
-
-  // Lightbox gallery modal state
   const [lightboxImages, setLightboxImages] = useState<LightboxImage[]>([]);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  // Sync browser Back/Forward with hash routing
   useEffect(() => {
-    const onHashChange = () => {
-      setActivePage(readPageFromHash());
+    const sync = () => {
+      setRoute(readRouteFromLocation());
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('popstate', sync);
+    };
   }, []);
 
-  const handleNavigate = (page: PageId) => {
-    setActivePage(page);
-    const nextHash = page === 'home' ? '#/' : `#/${page}`;
+  const navigateSlug = (nextSlug: string) => {
+    const normalized =
+      nextSlug === '' || nextSlug === 'home' || nextSlug === '/'
+        ? '/'
+        : nextSlug.startsWith('/')
+          ? nextSlug
+          : `/${nextSlug}`;
+    const isAdmin = normalized === '/admin' || normalized.startsWith('/admin/');
+    setRoute({ isAdmin, slug: normalized });
+    const nextHash = normalized === '/' ? '#/' : `#${normalized}`;
     if (window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
+  const handleNavigate = (page: PageId) => {
+    navigateSlug(page === 'home' ? '/' : `/${page}`);
+  };
+
   const handleOpenEnquiry = (programLabel?: string) => {
-    if (programLabel) {
-      setEnquiryProgram(programLabel);
-    }
+    if (programLabel) setEnquiryProgram(programLabel);
     setEnquiryOpen(true);
   };
 
@@ -94,163 +120,215 @@ export default function App() {
     setLightboxIndex(index);
   };
 
+  // Sync dynamic SEO meta tags from CMS
+  const cmsPage = !route.isAdmin ? getPageBySlug(route.slug) : undefined;
+  useEffect(() => {
+    if (route.isAdmin) {
+      document.title = 'SIMS Headless CMS Admin | SIMS College of Physiotherapy';
+      return;
+    }
+    const title =
+      cmsPage?.metaTitle ||
+      settings?.seoJson?.defaultMetaTitle ||
+      'SIMS College of Physiotherapy | Guntur, Andhra Pradesh';
+    document.title = title;
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (descMeta) {
+      descMeta.setAttribute(
+        'content',
+        cmsPage?.metaDescription ||
+          settings?.seoJson?.defaultMetaDescription ||
+          'Established in 1996 as the first physiotherapy college in Andhra Pradesh.'
+      );
+    }
+  }, [cmsPage, route.isAdmin, settings]);
+
+  if (route.isAdmin) {
+    return <AdminApp onExitToSite={() => navigateSlug('/')} />;
+  }
+
+  const pageIdCandidate = route.slug.replace(/^\/+/, '');
+  const activePage: PageId = VALID_PAGES.has(pageIdCandidate)
+    ? (pageIdCandidate as PageId)
+    : 'home';
+
+  const cmsSections = cmsPage ? getSectionsForPage(cmsPage.id) : [];
+
+  const renderLegacySubpage = (id: PageId) => {
+    const props = {
+      onNavigate: handleNavigate,
+      onOpenEnquiry: handleOpenEnquiry,
+      onOpenLightbox: handleOpenLightbox,
+    };
+    switch (id) {
+      case 'about': return <AboutPage {...props} />;
+      case 'programs': return <ProgramsPage {...props} />;
+      case 'infrastructure': return <InfrastructurePage {...props} />;
+      case 'admissions': return <AdmissionsPage {...props} />;
+      case 'results': return <ResultsPage {...props} />;
+      case 'placements': return <PlacementsPage {...props} />;
+      case 'mous': return <MousPage {...props} />;
+      case 'research': return <ResearchPage {...props} />;
+      case 'news': return <NewsPage {...props} />;
+      case 'outreach': return <OutreachPage {...props} />;
+      case 'alumni': return <AlumniPage {...props} />;
+      case 'contact': return <ContactPage {...props} />;
+      default: return null;
+    }
+  };
+
+  const renderHomeSection = (sectionType: string, content?: Record<string, unknown>, key?: string | number) => {
+    switch (sectionType) {
+      case 'hero_carousel':
+        return (
+          <HomeHero
+            key={key}
+            cmsContent={content}
+            onNavigate={handleNavigate}
+            onEnquire={() => handleOpenEnquiry()}
+          />
+        );
+      case 'about_showcase':
+        return <AboutShowcase key={key} onOpen={() => handleOpenLightbox(clinicalGallery, 0)} />;
+      case 'why_choose_carousel':
+        return <WhyChooseCarousel key={key} />;
+      case 'founder_message':
+        return <FounderMessage key={key} />;
+      case 'career_timeline':
+        return <CareerTimeline key={key} />;
+      case 'programs_and_labs':
+        return (
+          <ProgramsAndLabs
+            key={key}
+            onNavigate={handleNavigate}
+            onOpenEnquiry={handleOpenEnquiry}
+            onOpenLightbox={handleOpenLightbox}
+          />
+        );
+      case 'community_and_footer':
+        return (
+          <CommunityAndFooter
+            key={key}
+            onNavigate={handleNavigate}
+            onOpenEnquiry={handleOpenEnquiry}
+            onOpenLightbox={handleOpenLightbox}
+          />
+        );
+      default:
+        return null;
+    }
+  };
+
   const renderPageContent = () => {
-    if (activePage === 'about') {
+    // Brand-new custom CMS page (not one of the original static page IDs)
+    if (route.slug !== '/' && !VALID_PAGES.has(pageIdCandidate)) {
+      if (cmsPage && cmsSections.length > 0) {
+        return cmsSections.map((sec) => (
+          <SectionRenderer
+            key={sec.id}
+            section={sec}
+            onNavigateUrl={(url) => navigateSlug(url)}
+            onOpenEnquiry={() => handleOpenEnquiry()}
+            onOpenLightbox={(imgs, idx) => handleOpenLightbox(imgs, idx)}
+          />
+        ));
+      }
       return (
-        <AboutPage
-          onNavigate={handleNavigate}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenLightbox={handleOpenLightbox}
-        />
-      );
-    }
-    if (activePage === 'programs') {
-      return (
-        <ProgramsPage
-          onNavigate={handleNavigate}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenLightbox={handleOpenLightbox}
-        />
-      );
-    }
-    if (activePage === 'infrastructure') {
-      return (
-        <InfrastructurePage
-          onNavigate={handleNavigate}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenLightbox={handleOpenLightbox}
-        />
-      );
-    }
-    if (activePage === 'admissions') {
-      return (
-        <AdmissionsPage
-          onNavigate={handleNavigate}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenLightbox={handleOpenLightbox}
-        />
-      );
-    }
-    if (activePage === 'results') {
-      return (
-        <ResultsPage
-          onNavigate={handleNavigate}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenLightbox={handleOpenLightbox}
-        />
-      );
-    }
-    if (activePage === 'placements') {
-      return (
-        <PlacementsPage
-          onNavigate={handleNavigate}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenLightbox={handleOpenLightbox}
-        />
-      );
-    }
-    if (activePage === 'mous') {
-      return (
-        <MousPage
-          onNavigate={handleNavigate}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenLightbox={handleOpenLightbox}
-        />
-      );
-    }
-    if (activePage === 'research') {
-      return (
-        <ResearchPage
-          onNavigate={handleNavigate}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenLightbox={handleOpenLightbox}
-        />
-      );
-    }
-    if (activePage === 'news') {
-      return (
-        <NewsPage
-          onNavigate={handleNavigate}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenLightbox={handleOpenLightbox}
-        />
-      );
-    }
-    if (activePage === 'outreach') {
-      return (
-        <OutreachPage
-          onNavigate={handleNavigate}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenLightbox={handleOpenLightbox}
-        />
-      );
-    }
-    if (activePage === 'alumni') {
-      return (
-        <AlumniPage
-          onNavigate={handleNavigate}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenLightbox={handleOpenLightbox}
-        />
-      );
-    }
-    if (activePage === 'contact') {
-      return (
-        <ContactPage
-          onNavigate={handleNavigate}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenLightbox={handleOpenLightbox}
-        />
+        <section className="max-w-[920px] mx-auto px-6 py-24 text-center space-y-4">
+          <h1 className="font-serif text-4xl font-semibold text-[#0F3D24]">Page Not Found</h1>
+          <p className="text-sm text-[#52645A]">
+            The page “{route.slug}” could not be found or is currently saved as a Draft.
+          </p>
+          <button
+            type="button"
+            onClick={() => navigateSlug('/')}
+            className="px-5 py-2.5 rounded-lg gold-foil-btn text-sm font-semibold cursor-pointer"
+          >
+            Return to Home
+          </button>
+        </section>
       );
     }
 
-    // HOME PAGE
-    return (
-      <>
-        <HomeHero onNavigate={handleNavigate} onEnquire={() => handleOpenEnquiry()} />
+    // Home page: driven by CMS section ordering, visibility, and content!
+    if (route.slug === '/') {
+      if (cmsSections.length > 0) {
+        return cmsSections.map((sec) => {
+          const native = renderHomeSection(sec.sectionType, sec.contentJson, sec.id);
+          if (native) return native;
+          return (
+            <SectionRenderer
+              key={sec.id}
+              section={sec}
+              onNavigateUrl={(url) => navigateSlug(url)}
+              onOpenEnquiry={() => handleOpenEnquiry()}
+              onOpenLightbox={(imgs, idx) => handleOpenLightbox(imgs, idx)}
+            />
+          );
+        });
+      }
+      return (
+        <>
+          <HomeHero onNavigate={handleNavigate} onEnquire={() => handleOpenEnquiry()} />
+          <AboutShowcase onOpen={() => handleOpenLightbox(clinicalGallery, 0)} />
+          <WhyChooseCarousel />
+          <FounderMessage />
+          <CareerTimeline />
+          <ProgramsAndLabs
+            onNavigate={handleNavigate}
+            onOpenEnquiry={handleOpenEnquiry}
+            onOpenLightbox={handleOpenLightbox}
+          />
+          <CommunityAndFooter
+            onNavigate={handleNavigate}
+            onOpenEnquiry={handleOpenEnquiry}
+            onOpenLightbox={handleOpenLightbox}
+          />
+        </>
+      );
+    }
 
-        <AboutShowcase onOpen={() => handleOpenLightbox(clinicalGallery, 0)} />
-
-        {/* SECTION 3: WHY CHOOSE SIMS — BEFORE THE FOUNDER'S MESSAGE */}
-        <WhyChooseCarousel />
-
-        <FounderMessage />
-
-        <CareerTimeline />
-
-        {/* SECTIONS 4, 5, 6: PROGRAMS, LABS, MOUS, RESEARCH & PLACEMENTS */}
-        <ProgramsAndLabs
-          onNavigate={handleNavigate}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenLightbox={handleOpenLightbox}
-        />
-
-        {/* SECTIONS 7, 8, 9, 10, 11: APPROVALS, LEADERSHIP, ADMISSIONS, NEWS, FAQS, CONTACT */}
-        <CommunityAndFooter
-          onNavigate={handleNavigate}
-          onOpenEnquiry={handleOpenEnquiry}
-          onOpenLightbox={handleOpenLightbox}
-        />
-      </>
-    );
+    // Existing subpages: preserve full rich component + render any added/custom CMS sections below/around it!
+    if (cmsSections.length > 0) {
+      return cmsSections.map((sec) => {
+        if (sec.sectionType === 'native_page_content') {
+          return <React.Fragment key={sec.id}>{renderLegacySubpage(activePage)}</React.Fragment>;
+        }
+        return (
+          <SectionRenderer
+            key={sec.id}
+            section={sec}
+            onNavigateUrl={(url) => navigateSlug(url)}
+            onOpenEnquiry={() => handleOpenEnquiry()}
+            onOpenLightbox={(imgs, idx) => handleOpenLightbox(imgs, idx)}
+          />
+        );
+      });
+    }
+    return renderLegacySubpage(activePage);
   };
 
   return (
-    <MotionConfig reducedMotion="user">
     <div id="top" className="min-h-screen bg-[#FAF8F3] text-[#14251C] flex flex-col">
+      {isPreview && (
+        <div className="bg-[#082415] text-[#F0DC9E] text-center text-xs font-semibold py-1.5 px-4 border-b border-[#D2AC58]/40">
+          Preview Mode — Showing saved draft sections before publishing live
+        </div>
+      )}
       <ScrollProgressBar />
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}
         onOpenEnquiry={() => handleOpenEnquiry()}
       />
-
       <HighlightsTicker />
-      <main key={activePage} className="flex-1">{renderPageContent()}</main>
-
-      <SiteFooter onNavigate={handleNavigate} />
-
-      {/* PERSISTENT ADMISSIONS ENQUIRY BUTTON */}
+      <main key={route.slug} className="flex-1">
+        {renderPageContent()}
+      </main>
+      <SiteFooter
+        onNavigate={handleNavigate}
+        onOpenAdmin={() => navigateSlug('/admin')}
+      />
       <MagneticButton
         type="button"
         onClick={() => handleOpenEnquiry()}
@@ -259,14 +337,11 @@ export default function App() {
         <GraduationCap className="w-4 h-4 text-[#F0DC9E] shrink-0" />
         <span>Admissions Enquiry</span>
       </MagneticButton>
-
-      {/* MODALS */}
       <AdmissionsModal
         isOpen={enquiryOpen}
         defaultProgram={enquiryProgram}
         onClose={() => setEnquiryOpen(false)}
       />
-
       <LightboxModal
         clinical={lightboxImages === clinicalGallery}
         images={lightboxImages}
@@ -275,6 +350,17 @@ export default function App() {
         onNavigate={(idx) => setLightboxIndex(idx)}
       />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <CmsProvider>
+        <AdminAuthProvider>
+          <PublicWebsiteShell />
+        </AdminAuthProvider>
+      </CmsProvider>
     </MotionConfig>
   );
 }
