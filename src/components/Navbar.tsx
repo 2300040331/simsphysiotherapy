@@ -124,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </span>
           <span className="site-brand__name">
             {brandName === 'SIMS College of Physiotherapy' ? (
-              <><span className="site-brand__title">SIMS</span><span className="site-brand__subtitle">College of Physiotherapy</span></>
+              <><span className="site-brand__title">SIMS</span><span className="site-brand__subtitle"><span>COLLEGE OF PHYSIOTHERAPY</span></span></>
             ) : <span className="site-brand__title">{brandName}</span>}
           </span>
         </button>
