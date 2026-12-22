@@ -4,6 +4,7 @@ import { Stethoscope, Hospital, Dumbbell, Flower2,
   PersonStanding, Monitor, Ribbon, Activity, GraduationCap, Landmark, Pause, Play } from 'lucide-react';
 import './careers.css';
 import { Reveal, GoldRule, CINEMATIC_EASE } from './MotionPrimitives';
+import { useSectionContent } from '../lib/useNativeContent';
 
 const paths = [
   ['Private practice', 'Treat patients one-to-one in a private physiotherapy clinic.', Stethoscope, '#D2AC58', '#0F3D24'],
@@ -21,6 +22,8 @@ const paths = [
 const number = (i: number) => String(i + 1).padStart(2, '0');
 
 export default function CareerPathways() {
+  const content = useSectionContent('home', 'career_timeline');
+  const careerPaths = Array.isArray(content.paths) ? content.paths as Array<{ title?: string; body?: string }> : [];
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const cycle = useRef<HTMLOListElement>(null);
@@ -95,9 +98,9 @@ export default function CareerPathways() {
                         <article>
                           <div className="flex items-center gap-3">
                             <span className="font-serif text-3xl font-bold tracking-tight" style={{color:dark}}>{number(i)}</span>
-                            <h3 className="font-serif text-[22px] font-bold leading-tight">{title}</h3>
+                            <h3 className="font-serif text-[22px] font-bold leading-tight">{careerPaths[i]?.title || title}</h3>
                           </div>
-                          <p className="mt-2 text-sm leading-relaxed text-[#36453C]">{body}</p>
+                          <p className="mt-2 text-sm leading-relaxed text-[#36453C]">{careerPaths[i]?.body || body}</p>
                         </article>
                       </div>
                     </li>

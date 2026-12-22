@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check, ChevronDown } from 'lucide-react';
 import { CINEMATIC_EASE, CINEMATIC_VIEWPORT, useMotionDistance, GoldRule } from './MotionPrimitives';
 import { PROGRAMS } from '../data/simsData';
+import { useSectionContent } from '../lib/useNativeContent';
 
 const details = {
   bpt: {
@@ -32,6 +33,8 @@ function subscribe(update: () => void) {
 }
 
 export function ProgramPanels() {
+  const cms = useSectionContent('home', 'programs_and_labs');
+  const cmsPrograms = Array.isArray(cms.programs) ? cms.programs as typeof PROGRAMS : PROGRAMS;
   const wide = useSyncExternalStore(subscribe, () => !!desktop?.matches, () => false);
   const reduced = useReducedMotion();
   const [selected, setSelected] = useState<string | null>('bpt');
@@ -46,8 +49,14 @@ export function ProgramPanels() {
         <p className="mt-4 text-[#FAF8F3]/85 md:text-lg">Transforming aspiring students into skilled, compassionate clinical professionals.</p>
       </motion.header>
       <div className="flex flex-col gap-6 lg:flex-row">
-        {PROGRAMS.map(({ id, title }, i) => {
-          const { level, years, eligibility, photo, points } = details[id];
+        {cmsPrograms.map((program, i) => {
+          const { id, title } = program;
+          const fallback = details[id];
+          const level = program.code.split(' · ')[0] || fallback.level;
+          const years = program.code.split(' · ')[1] || fallback.years;
+          const eligibility = program.highlights.find(item => item.toLowerCase().startsWith('eligibility'))?.replace(/^eligibility:\s*/i, '') || fallback.eligibility;
+          const photo = program.image || fallback.photo;
+          const points = program.highlights.length ? program.highlights : fallback.points;
           const open = wide ? selected === id : expanded.includes(id);
           const dim = wide && selected !== null && !open;
           const isMpt = id === 'mpt';

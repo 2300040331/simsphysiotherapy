@@ -25,6 +25,7 @@ import {
   SISTER_INSTITUTIONS,
   TESTIMONIALS,
 } from '../data/simsData.ts';
+import { CAREER_PATHWAY_CONTENT, nativeContentDefaults } from '../data/nativeContent.ts';
 
 export function buildInitialSettings() {
   return {
@@ -43,7 +44,7 @@ export function buildInitialSettings() {
       ink: '#14251C',
     },
     typographyJson: {
-      headingFont: 'Playfair Display',
+      headingFont: 'Plus Jakarta Sans',
       bodyFont: 'Plus Jakarta Sans',
     },
     headerNavJson: {
@@ -52,50 +53,29 @@ export function buildInitialSettings() {
       ctaUrl: '/admissions',
       ctaOpenNewTab: false,
       items: [
-        {
-          id: 'about',
-          label: 'About',
-          url: '/about',
-          children: [
-            { id: 'about-sims', label: 'About SIMS & Vision', url: '/about', description: 'Est. 1996, Mission, Why Physiotherapy & Quality Policy' },
-            { id: 'mous', label: "MoU's & Partnerships", url: '/mous', description: 'ISO 9001:2008, NOI Australia, UCHVAS & IIT Bombay' },
-            { id: 'alumni', label: 'Alumni Network', url: '/alumni', description: 'Global graduates & alumni connect portal' },
-          ],
-        },
-        {
-          id: 'programs',
-          label: 'Programs',
-          url: '/programs',
-          children: [
-            { id: 'bpt-mpt', label: 'BPT & MPT Degrees', url: '/programs', description: '5-year Undergraduate & 2-year Postgraduate tracks' },
-            { id: 'admissions', label: 'Admission Criteria', url: '/admissions', description: 'Dr. NTRUHS norms & interactive eligibility check' },
-            { id: 'results', label: 'Results & NIRF', url: '/results', description: 'Academic distinction PDFs & NIRF disclosures' },
-            { id: 'research', label: 'Research & CPD', url: '/research', description: '150-seat Conference Hall, CMEs & Workshops' },
-          ],
-        },
-        {
-          id: 'infrastructure',
-          label: 'Infrastructure',
-          url: '/infrastructure',
-          children: [
-            { id: 'labs', label: 'Clinical Labs & Library', url: '/infrastructure', description: 'OPD, Electrotherapy, Gait Lab, Anatomy & Library' },
-            { id: 'placements', label: 'Placements & Career', url: '/placements', description: 'Hospital recruiters, global MS & Career Assistance' },
-          ],
-        },
-        {
-          id: 'campus',
-          label: 'Campus',
-          url: '/news',
-          children: [
-            { id: 'news', label: 'News & Events (83)', url: '/news', description: 'Full campus chronicles, workshops & celebrations' },
-            { id: 'outreach', label: 'Community Outreach (21)', url: '/outreach', description: 'NSS camps, rural screenings & 2,500+ beneficiaries' },
-          ],
-        },
-        {
-          id: 'contact',
-          label: 'Contact',
-          url: '/contact',
-        },
+        { id: 'home', label: 'Home', url: '/' },
+        { id: 'about', label: 'About Us', url: '/about', children: [
+          { id: 'college', label: 'About the College', url: '/about' },
+          { id: 'mous', label: 'MoUs', url: '/mous' },
+        ] },
+        { id: 'academics', label: 'Academics', url: '/programs', children: [
+          { id: 'bpt', label: 'BPT', url: '/programs/bpt' },
+          { id: 'mpt', label: 'MPT', url: '/programs/mpt' },
+          { id: 'results', label: 'Results', url: '/results' },
+          { id: 'research', label: 'Research', url: '/research' },
+        ] },
+        { id: 'admissions', label: 'Admissions', url: '/admissions' },
+        { id: 'infrastructure', label: 'Infrastructure', url: '/infrastructure', children: [
+          { id: 'laboratories', label: 'Laboratories', url: '/infrastructure/laboratories', description: 'Clinical and academic laboratories' },
+          { id: 'classrooms', label: 'Classrooms', url: '/infrastructure/classrooms', description: 'Academic learning spaces' },
+          { id: 'clinical', label: 'Clinical Facilities', url: '/infrastructure/clinical-facilities', description: 'Clinical training and patient care' },
+          { id: 'equipment', label: 'Equipment', url: '/infrastructure/equipment', description: 'Physiotherapy equipment and modalities' },
+        ] },
+        { id: 'student-corner', label: 'Student Corner', url: '/news', children: [
+          { id: 'news', label: 'Events & News', url: '/news' },
+          { id: 'placements', label: 'Placements', url: '/placements' },
+        ] },
+        { id: 'contact', label: 'Contact Us', url: '/contact' },
       ],
     },
     footerJson: {
@@ -113,27 +93,42 @@ export function buildInitialSettings() {
       ],
       columns: [
         {
-          id: 'quick-links',
-          heading: 'Quick Links',
+          id: 'explore',
+          heading: 'Explore',
           links: [
             { label: 'Home', url: '/' },
-            { label: 'About Us', url: '/about' },
-            { label: 'Infrastructure', url: '/infrastructure' },
-            { label: 'News & Events', url: '/news' },
-            { label: 'Community Outreach', url: '/outreach' },
-            { label: 'Alumni', url: '/alumni' },
+            { label: 'About the College', url: '/about' },
+            { label: 'MoUs', url: '/mous' },
+            { label: 'Admissions', url: '/admissions' },
+            { label: 'Contact Us', url: '/contact' },
           ],
         },
         {
           id: 'academics',
-          heading: 'Academics & Hub',
+          heading: 'Academics',
           links: [
-            { label: 'Programs (BPT & MPT)', url: '/programs' },
-            { label: 'Admission Criteria', url: '/admissions' },
-            { label: 'Results & NIRF', url: '/results' },
-            { label: 'Placements & Career', url: '/placements' },
-            { label: "MoU's & Partnerships", url: '/mous' },
-            { label: 'Research & CPD', url: '/research' },
+            { label: 'BPT', url: '/programs/bpt' },
+            { label: 'MPT', url: '/programs/mpt' },
+            { label: 'Results', url: '/results' },
+            { label: 'Research', url: '/research' },
+          ],
+        },
+        {
+          id: 'infrastructure',
+          heading: 'Infrastructure',
+          links: [
+            { label: 'Laboratories', url: '/infrastructure/laboratories' },
+            { label: 'Classrooms', url: '/infrastructure/classrooms' },
+            { label: 'Clinical Facilities', url: '/infrastructure/clinical-facilities' },
+            { label: 'Equipment', url: '/infrastructure/equipment' },
+          ],
+        },
+        {
+          id: 'student-corner',
+          heading: 'Student Corner',
+          links: [
+            { label: 'Events & News', url: '/news' },
+            { label: 'Placements', url: '/placements' },
           ],
         },
       ],
@@ -239,8 +234,12 @@ export function buildInitialPages(): SeedPageEntry[] {
             contentJson: {
               eyebrow: 'SIMS College of Physiotherapy · Est. 1996',
               heading: 'About SIMS',
+              displayTitle: 'About SIMS College|of Physiotherapy',
               body: INSTITUTION_DETAILS.about,
               highlights: INSTITUTION_DETAILS.clinical,
+              image: '/assets/sims/physio/3a3c125899d4b4ee76e8e545cd6c8c9d.png',
+              imageAlt: 'SIMS instructor demonstrating manual physiotherapy while students observe',
+              badges: ['BPT & MPT Programs', 'Hands-On Hospital Training'],
               tabs: ABOUT_TABS,
             },
             styleJson: { background: 'ivory', spacing: 'normal', alignment: 'left' },
@@ -277,6 +276,7 @@ export function buildInitialPages(): SeedPageEntry[] {
             isVisible: true,
             contentJson: {
               heading: 'Global & Clinical Career Pathways',
+              paths: CAREER_PATHWAY_CONTENT,
               partners: PLACEMENT_PARTNERS,
               destinations: GLOBAL_DESTINATIONS,
             },
@@ -397,6 +397,7 @@ export function buildInitialPages(): SeedPageEntry[] {
             heading: p.label,
             subheading: p.description,
             bannerImage: banner,
+            ...nativeContentDefaults(p.id),
             ...(extraContentByKey[p.id] ?? {}),
           },
           styleJson: { background: 'ivory', spacing: 'normal', alignment: 'left' },

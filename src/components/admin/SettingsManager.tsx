@@ -8,8 +8,8 @@ import { MediaPickerModal } from './MediaManager.tsx';
 
 type SettingsTab = 'header' | 'footer' | 'brand' | 'seo' | 'ticker' | 'team';
 
-const HEADING_FONTS = ['Playfair Display', 'Fraunces', 'Cormorant Garamond'];
-const BODY_FONTS = ['Plus Jakarta Sans', 'DM Sans', 'Manrope'];
+const HEADING_FONTS = ['Plus Jakarta Sans'];
+const BODY_FONTS = ['Plus Jakarta Sans'];
 
 export const SettingsManager: React.FC = () => {
   const { authFetch, user } = useAdminAuth();
@@ -74,7 +74,7 @@ export const SettingsManager: React.FC = () => {
           logoUrl: settings.logoUrl,
           faviconUrl: settings.faviconUrl,
           colorsJson: settings.colorsJson,
-          typographyJson: settings.typographyJson,
+          typographyJson: { headingFont: 'Plus Jakarta Sans', bodyFont: 'Plus Jakarta Sans' },
           headerNavJson: settings.headerNavJson,
           footerJson: settings.footerJson,
           seoJson: settings.seoJson,
@@ -291,7 +291,8 @@ export const SettingsManager: React.FC = () => {
                 </button>
               </div>
               {settings.headerNavJson.items.map((item, idx) => (
-                <div key={item.id || idx} className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3 rounded-lg border border-[#E5DAC3] bg-[#FAF8F3] items-center">
+                <div key={item.id || idx} className="col-span-full p-3 rounded-lg border border-[#E5DAC3] bg-[#FAF8F3] space-y-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
                   <input
                     type="text"
                     value={item.label}
@@ -324,6 +325,40 @@ export const SettingsManager: React.FC = () => {
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
+                  </div>
+                  {(item.children ?? []).map((child, childIdx) => <div key={child.id} className="grid grid-cols-1 sm:grid-cols-12 gap-2 pl-4 items-center">
+                    <input aria-label="Submenu label" value={child.label} onChange={e => {
+                      const items = [...settings.headerNavJson.items];
+                      const children = [...(item.children ?? [])];
+                      children[childIdx] = { ...child, label: e.target.value };
+                      items[idx] = { ...item, children };
+                      setSettings({ ...settings, headerNavJson: { ...settings.headerNavJson, items } });
+                    }} className="sm:col-span-4 px-2.5 py-1.5 text-xs rounded border border-[#DFD4BC] bg-white" placeholder="Submenu label" />
+                    <input aria-label="Submenu page path" value={child.url} onChange={e => {
+                      const items = [...settings.headerNavJson.items];
+                      const children = [...(item.children ?? [])];
+                      children[childIdx] = { ...child, url: e.target.value };
+                      items[idx] = { ...item, children };
+                      setSettings({ ...settings, headerNavJson: { ...settings.headerNavJson, items } });
+                    }} className="sm:col-span-4 px-2.5 py-1.5 text-xs font-mono rounded border border-[#DFD4BC] bg-white" placeholder="/page/path" />
+                    <input aria-label="Submenu description" value={child.description ?? ''} onChange={e => {
+                      const items = [...settings.headerNavJson.items];
+                      const children = [...(item.children ?? [])];
+                      children[childIdx] = { ...child, description: e.target.value };
+                      items[idx] = { ...item, children };
+                      setSettings({ ...settings, headerNavJson: { ...settings.headerNavJson, items } });
+                    }} className="sm:col-span-3 px-2.5 py-1.5 text-xs rounded border border-[#DFD4BC] bg-white" placeholder="Description" />
+                    <button type="button" aria-label="Remove submenu" onClick={() => {
+                      const items = [...settings.headerNavJson.items];
+                      items[idx] = { ...item, children: (item.children ?? []).filter((_, i) => i !== childIdx) };
+                      setSettings({ ...settings, headerNavJson: { ...settings.headerNavJson, items } });
+                    }} className="sm:col-span-1 justify-self-end p-1.5 rounded text-[#8F2D24] hover:bg-[#FDF1EE] cursor-pointer"><Trash2 className="w-3.5 h-3.5" /></button>
+                  </div>)}
+                  <button type="button" onClick={() => {
+                    const items = [...settings.headerNavJson.items];
+                    items[idx] = { ...item, children: [...(item.children ?? []), { id: `child-${Date.now()}`, label: 'New submenu', url: '/', description: '' }] };
+                    setSettings({ ...settings, headerNavJson: { ...settings.headerNavJson, items } });
+                  }} className="ml-4 text-[11px] font-semibold text-[#0F3D24] hover:underline cursor-pointer">+ Add submenu link</button>
                 </div>
               ))}
             </div>
@@ -382,6 +417,29 @@ export const SettingsManager: React.FC = () => {
                   setSettings({ ...settings, footerJson: { ...settings.footerJson, address: e.target.value } })
                 }
                 className="w-full px-3 py-2 text-sm rounded-lg border border-[#DFD4BC]"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-[#31443A] mb-1">Footer Link Columns (JSON)</label>
+              <p className="text-[11px] text-[#68786E] mb-2">Edit the footer group names and destinations. Use site paths such as /about or /infrastructure/laboratories.</p>
+              <textarea
+                rows={12}
+                key={JSON.stringify(settings.footerJson.columns)}
+                defaultValue={JSON.stringify(settings.footerJson.columns, null, 2)}
+                onBlur={(e) => {
+                  try {
+                    const columns = JSON.parse(e.target.value);
+                    if (Array.isArray(columns) && columns.every((column) =>
+                      typeof column?.id === 'string' && typeof column?.heading === 'string' &&
+                      Array.isArray(column?.links) && column.links.every((link: { label?: unknown; url?: unknown }) => typeof link?.label === 'string' && typeof link?.url === 'string')
+                    )) {
+                      setSettings({ ...settings, footerJson: { ...settings.footerJson, columns } });
+                    }
+                  } catch {
+                    showToast('Footer link columns must be valid JSON.', 'error');
+                  }
+                }}
+                className="w-full px-3 py-2 text-xs font-mono rounded-lg border border-[#DFD4BC] bg-white"
               />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -462,7 +520,7 @@ export const SettingsManager: React.FC = () => {
               <div>
                 <label className="block text-xs font-semibold text-[#31443A] mb-1">Heading Font</label>
                 <select
-                  value={settings.typographyJson.headingFont}
+                  value="Plus Jakarta Sans"
                   onChange={(e) =>
                     setSettings({
                       ...settings,
@@ -477,7 +535,7 @@ export const SettingsManager: React.FC = () => {
               <div>
                 <label className="block text-xs font-semibold text-[#31443A] mb-1">Body Font</label>
                 <select
-                  value={settings.typographyJson.bodyFont}
+                  value="Plus Jakarta Sans"
                   onChange={(e) =>
                     setSettings({
                       ...settings,

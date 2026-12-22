@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { HERO_SLIDES, KEY_METRICS, PageId, type HeroSlide } from '../data/simsData.ts';
-import { useInView, useScroll, motion, AnimatePresence } from 'framer-motion';
+import { useInView, motion, AnimatePresence } from 'framer-motion';
+import { HighlightsTicker } from './HighlightsTicker.tsx';
 import {
   ParallaxFrame,
   RevealText,
@@ -53,27 +54,43 @@ export function HomeHero({ onNavigate, onEnquire, cmsContent }: HomeHeroProps) {
   const [index, setIndex] = useState(0);
   const stage = React.useRef<HTMLDivElement>(null);
   const visible = useInView(stage);
-  const { scrollYProgress } = useScroll({ target: stage, offset: ['start start', 'end start'] });
   const [keyboardFocus, setKeyboardFocus] = useState(false);
   const reduced = useReducedMotion();
 
   const safeIndex = index % activeSlides.length;
   const slide = activeSlides[safeIndex]!;
   const accentAt = slide.titleAccent ? slide.title.indexOf(slide.titleAccent) : -1;
+  const nextImage = activeSlides[(safeIndex + 1) % activeSlides.length]!.image;
+
+  useLayoutEffect(() => {
+    const element = stage.current;
+    if (!element) return;
+    const ticker = element.parentElement?.querySelector('.sims-ticker-shell');
+    const measure = () => {
+      const offset = Math.max(0, element.getBoundingClientRect().top + window.scrollY);
+      element.style.setProperty('--hero-top-offset', `${offset}px`);
+      element.style.setProperty('--hero-ticker-height', `${ticker?.getBoundingClientRect().height ?? 0}px`);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    const header = document.querySelector('.site-header');
+    if (header) observer.observe(header);
+    if (header?.previousElementSibling) observer.observe(header.previousElementSibling);
+    if (ticker) observer.observe(ticker);
+    window.addEventListener('resize', measure);
+    return () => { observer.disconnect(); window.removeEventListener('resize', measure); };
+  }, []);
 
   useEffect(() => {
-    if (keyboardFocus || !visible || reduced || activeSlides.length < 2) return;
+    if (keyboardFocus || !visible || activeSlides.length < 2) return;
     const next = new Image();
-    next.src = activeSlides[(safeIndex + 1) % activeSlides.length]!.image;
+    next.src = nextImage;
     const timer = window.setTimeout(
       () => setIndex((i) => (i + 1) % activeSlides.length),
       SLIDE_DELAY_MS
     );
     return () => window.clearTimeout(timer);
-  }, [safeIndex, reduced, keyboardFocus, visible, activeSlides]);
-
-  const move = (step: number) =>
-    setIndex((i) => (i + step + activeSlides.length) % activeSlides.length);
+  }, [safeIndex, keyboardFocus, visible, activeSlides.length, nextImage]);
 
   return (
     <section className="text-white">
@@ -116,10 +133,7 @@ export function HomeHero({ onNavigate, onEnquire, cmsContent }: HomeHeroProps) {
         <div className="home-hero-shade pointer-events-none absolute inset-0 -z-10" />
         <div aria-hidden className="hero-vertical-sheen pointer-events-none absolute inset-0 -z-10 opacity-70" />
         <div aria-hidden className="mesh" />
-        <div aria-hidden className="hero-line">
-          <motion.div style={{ scaleY: scrollYProgress }} />
-        </div>
-        <div className="mx-auto flex min-h-[inherit] max-w-[1440px] flex-col justify-end px-5 pb-20 pt-24 sm:px-10 sm:pb-16 lg:px-16 lg:pb-20">
+        <div className="home-hero-content mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 sm:px-10 lg:px-16">
           <div className="home-hero-copy max-w-[820px]">
             <GoldRule className="mb-4" />
             <p
@@ -173,41 +187,8 @@ export function HomeHero({ onNavigate, onEnquire, cmsContent }: HomeHeroProps) {
             </motion.div>
           </div>
         </div>
-        <div className="absolute inset-x-5 bottom-4 mx-auto flex max-w-[1312px] items-center justify-between sm:inset-x-10 lg:inset-x-16">
-          <div className="flex items-center gap-2" aria-label="Choose a banner">
-            {activeSlides.map((item, i) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-label={`Show banner ${i + 1}`}
-                aria-current={i === safeIndex ? 'true' : undefined}
-                onClick={() => setIndex(i)}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
-                  i === safeIndex ? 'w-9 bg-[#F0DC9E]' : 'w-2 bg-white/60 hover:bg-white'
-                }`}
-              />
-            ))}
-          </div>
-          <div className="hero-arrows flex gap-2">
-            <button
-              type="button"
-              aria-label="Previous banner"
-              onClick={() => move(-1)}
-              className="hero-control cursor-pointer"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              aria-label="Next banner"
-              onClick={() => move(1)}
-              className="hero-control cursor-pointer"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
-        </div>
       </div>
+      <HighlightsTicker />
       <div className="metrics border-y border-[#D2AC58]/35">
         <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-6 px-5 py-9 sm:px-8 lg:grid-cols-4">
           {activeMetrics.map((metric, i) => (

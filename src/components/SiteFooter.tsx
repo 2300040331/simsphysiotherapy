@@ -4,21 +4,29 @@ import { useCms } from '../lib/cmsContext.tsx';
 import { sanitizeSafeUrl } from '../lib/cmsTypes.ts';
 import './SiteFooter.css';
 
-const quickLinks: { label: string; page: PageId }[] = [
-  { label: 'About Us', page: 'about' },
-  { label: 'Programs', page: 'programs' },
-  { label: 'Infrastructure', page: 'infrastructure' },
-  { label: 'Campus Life', page: 'news' },
-  { label: 'Placements', page: 'placements' },
-  { label: 'Contact', page: 'contact' },
+type FooterLink = { label: string; page: PageId; hash?: string; section?: string };
+const exploreLinks: FooterLink[] = [
+  { label: 'Home', page: 'home' },
+  { label: 'About the College', page: 'about' },
+  { label: 'MoUs', page: 'mous' },
+  { label: 'Admissions', page: 'admissions' },
+  { label: 'Contact Us', page: 'contact' },
 ];
-
-const academicLinks: { label: string; page: PageId; hash?: string }[] = [
-  { label: 'BPT Program', page: 'programs', hash: '#/programs/bpt' },
-  { label: 'MPT Program', page: 'programs', hash: '#/programs/mpt' },
-  { label: 'Electrotherapy Lab', page: 'infrastructure' },
-  { label: 'Research & CPD', page: 'research' },
-  { label: '83+ Campus Events', page: 'news' },
+const academicLinks: FooterLink[] = [
+  { label: 'BPT', page: 'programs', hash: '#/programs/bpt' },
+  { label: 'MPT', page: 'programs', hash: '#/programs/mpt' },
+  { label: 'Results', page: 'results' },
+  { label: 'Research', page: 'research' },
+];
+const infrastructureLinks: FooterLink[] = [
+  { label: 'Laboratories', page: 'infrastructure', section: 'laboratories' },
+  { label: 'Classrooms', page: 'infrastructure', section: 'classrooms' },
+  { label: 'Clinical Facilities', page: 'infrastructure', section: 'clinical-facilities' },
+  { label: 'Equipment', page: 'infrastructure', section: 'equipment' },
+];
+const studentLinks: FooterLink[] = [
+  { label: 'Events & News', page: 'news' },
+  { label: 'Placements', page: 'placements' },
 ];
 
 export function SiteFooter({
@@ -39,17 +47,26 @@ export function SiteFooter({
     f?.copyrightText ||
     '© 2026 SIMS College of Physiotherapy · SIMS Group of Institutions. All Rights Reserved.';
   const logoUrl = sanitizeSafeUrl(settings?.logoUrl, SIMS_CREST_LOGO);
+  const footerColumns = (f?.columns?.length ?? 0) >= 4 ? f!.columns : [
+    { id: 'explore', heading: 'Explore', links: exploreLinks.map(({ label, page, section, hash }) => ({ label, url: hash ?? (section ? `/infrastructure/${section}` : page === 'home' ? '/' : `/${page}`) })) },
+    { id: 'academics', heading: 'Academics', links: academicLinks.map(({ label, page, hash }) => ({ label, url: hash ?? `/${page}` })) },
+    { id: 'infrastructure', heading: 'Infrastructure', links: infrastructureLinks.map(({ label, section }) => ({ label, url: `/infrastructure/${section}` })) },
+    { id: 'student-corner', heading: 'Student Corner', links: studentLinks.map(({ label, page }) => ({ label, url: `/${page}` })) },
+  ];
 
-  const renderLinks = (links: typeof academicLinks) => (
+  const renderLinks = (links: FooterLink[]) => (
     <ul className="site-footer__links">
-      {links.map(({ label, page, hash }) => (
+      {links.map(({ label, page, hash, section }) => (
         <li key={label}>
           <a
-            href={hash ?? `#/${page}`}
+            href={hash ?? (section ? `#/infrastructure/${section}` : page === 'home' ? '#/' : `#/${page}`)}
             onClick={(event) => {
               if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               event.preventDefault();
               onNavigate(page);
+              if (section) {
+                window.location.hash = `/infrastructure/${section}`;
+              }
               if (hash) {
                 window.history.replaceState(null, '', hash);
                 const degree = hash.endsWith('bpt') ? 'bpt' : 'mpt';
@@ -80,14 +97,24 @@ export function SiteFooter({
             <p className="site-footer__tagline">{tagline}</p>
             <address>{address}</address>
           </div>
-          <nav aria-label="Footer quick links">
-            <h3>Quick Links</h3>
-            {renderLinks(quickLinks)}
-          </nav>
-          <nav aria-label="Footer academics">
-            <h3>Academics & Hub</h3>
-            {renderLinks(academicLinks)}
-          </nav>
+          {footerColumns.map((column) => <nav key={column.id} aria-label={column.heading}>
+            <h3>{column.heading}</h3>
+            <ul className="site-footer__links">{column.links.map((link) => {
+              const raw = link.url;
+              const section = /\/infrastructure\/([^/?#]+)/i.exec(raw)?.[1];
+              const degree = /\/programs\/(bpt|mpt)/i.exec(raw)?.[1];
+              const page = (raw.replace(/^#?\/?/, '').split('/')[0] || 'home') as PageId;
+              const href = raw.startsWith('#') ? raw : raw === '/' ? '#/' : raw.startsWith('/') ? `#${raw}` : `#/${raw}`;
+              return <li key={link.label}><a href={href} onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                if (/^(https?:|mailto:|tel:)/i.test(raw)) return;
+                event.preventDefault();
+                if (section) window.location.hash = `/infrastructure/${section}`;
+                else if (degree) window.location.hash = `/programs/${degree}`;
+                else onNavigate(page);
+              }}>{link.label}<ArrowUpRight size={13} aria-hidden="true" /></a></li>;
+            })}</ul>
+          </nav>)}
           <div className="site-footer__contact">
             <h3>Contact & Desk</h3>
             <div className="site-footer__contact-group">

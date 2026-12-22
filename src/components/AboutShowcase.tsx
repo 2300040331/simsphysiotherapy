@@ -12,6 +12,7 @@ import { ArrowDown, Award, Landmark, Maximize2 } from 'lucide-react';
 import { INSTITUTION_DETAILS } from '../data/simsData';
 import { SafeImage } from './MotionPrimitives';
 import './AboutShowcase.css';
+import { useSectionContent } from '../lib/useNativeContent';
 
 // Preserve the gallery's identity and the existing clinical lightbox in App.tsx.
 export const clinicalGallery = [
@@ -26,9 +27,6 @@ export const clinicalGallery = [
 ];
 
 // Highlight the original words without changing any of the institutional copy.
-const copyParts = INSTITUTION_DETAILS.about.split(
-  /(physiotherapy education, clinical training & research|over three decades)/gi,
-);
 const ease = [0.22, 1, 0.36, 1] as const;
 const depthSpring = { stiffness: 100, damping: 24, mass: 0.85 };
 const lensSpring = { stiffness: 145, damping: 23, mass: 0.7 };
@@ -52,6 +50,14 @@ function useFinePointer() {
 const clampUnit = (value: number) => Math.max(-1, Math.min(1, value));
 
 export function AboutShowcase({ onOpen }: { onOpen: () => void }) {
+  const cms = useSectionContent('home', 'about_showcase');
+  const body = typeof cms.body === 'string' ? cms.body : INSTITUTION_DETAILS.about;
+  const copyParts = body.split(/(physiotherapy education, clinical training & research|over three decades)/gi);
+  const displayTitle = typeof cms.displayTitle === 'string' ? cms.displayTitle : 'About SIMS College|of Physiotherapy';
+  const titleParts = displayTitle.split('|');
+  const photo = typeof cms.image === 'string' ? cms.image : clinicalGallery[0].src;
+  const photoAlt = typeof cms.imageAlt === 'string' ? cms.imageAlt : 'SIMS instructor demonstrating manual physiotherapy while students observe';
+  const badgeLabels = Array.isArray(cms.badges) ? cms.badges.filter((item): item is string => typeof item === 'string') : badges.map(item => item.label);
   const section = useRef<HTMLElement>(null);
   const visual = useRef<HTMLDivElement>(null);
   const focal = useRef<HTMLDivElement>(null);
@@ -170,12 +176,12 @@ export function AboutShowcase({ onOpen }: { onOpen: () => void }) {
         <h2 id="sims-about-title" className="sims-cinematic-about__title">
           <span className="sims-cinematic-about__line-mask">
             <motion.span {...reveal(0.2)} className="sims-cinematic-about__line">
-              About SIMS College
+              {titleParts[0]}
             </motion.span>
           </span>{' '}
           <span className="sims-cinematic-about__line-mask">
             <motion.span {...reveal(0.32)} className="sims-cinematic-about__line">
-              of <span className="sims-cinematic-about__gold">Physiotherapy</span>
+              <span className="sims-cinematic-about__gold">{titleParts[1] || ''}</span>
             </motion.span>
           </span>
         </h2>
@@ -187,7 +193,9 @@ export function AboutShowcase({ onOpen }: { onOpen: () => void }) {
 
         {/* Stage 4 — staggered gold-accented credentials. */}
         <div className="sims-cinematic-about__badges">
-          {badges.map(({ icon: Icon, label }, i) => (
+          {badgeLabels.map((label, i) => {
+            const Icon = badges[i % badges.length]!.icon;
+            return (
             <motion.span
               key={label}
               className="sims-cinematic-about__badge"
@@ -201,7 +209,8 @@ export function AboutShowcase({ onOpen }: { onOpen: () => void }) {
               <Icon aria-hidden="true" size={18} strokeWidth={1.65} />
               <span>{label}</span>
             </motion.span>
-          ))}
+            );
+          })}
         </div>
       </motion.div>
 
@@ -224,8 +233,8 @@ export function AboutShowcase({ onOpen }: { onOpen: () => void }) {
               transition={timing(0.8, 0.7)}
             >
               <SafeImage
-                src={clinicalGallery[0].src}
-                alt="SIMS instructor demonstrating manual physiotherapy while students observe"
+                src={photo}
+                alt={photoAlt}
                 width={856}
                 height={591}
                 decoding="async"

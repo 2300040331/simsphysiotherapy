@@ -38,6 +38,8 @@ import {
 } from './components/CampusAndOutreachPages.tsx';
 import { SectionRenderer } from './components/cms/SectionRenderer.tsx';
 import { AdminApp } from './components/admin/AdminApp.tsx';
+import { InfrastructureGalleryPage } from './components/InfrastructureGalleryPage';
+import { isInfrastructureSection } from './data/infrastructureGallery';
 
 const VALID_PAGES = new Set<string>(ALL_PAGES.map((p) => p.id));
 
@@ -48,6 +50,10 @@ function readRouteFromLocation(): { isAdmin: boolean; slug: string } {
     return { isAdmin: true, slug: '/admin' };
   }
   const rawHash = window.location.hash.replace(/^#\/?/, '').trim().toLowerCase();
+  if (window.location.hash.startsWith('#/') && !rawHash) return { isAdmin: false, slug: '/' };
+  if (!rawHash && /^\/infrastructure\/(laboratories|classrooms|clinical-facilities|equipment)\/?$/.test(pathname)) {
+    return { isAdmin: false, slug: pathname.replace(/\/$/, '') };
+  }
   if (rawHash === 'admin' || rawHash.startsWith('admin/')) {
     return { isAdmin: true, slug: '/admin' };
   }
@@ -147,7 +153,9 @@ function PublicWebsiteShell() {
     return <AdminApp onExitToSite={() => navigateSlug('/')} />;
   }
 
-  const pageIdCandidate = route.slug.replace(/^\/+/, '');
+  const infrastructureSection = route.slug.match(/^\/infrastructure\/([^/]+)\/?$/)?.[1];
+  const pageIdCandidate = infrastructureSection && isInfrastructureSection(infrastructureSection)
+    ? 'infrastructure' : route.slug.replace(/^\/+/, '');
   const activePage: PageId = VALID_PAGES.has(pageIdCandidate)
     ? (pageIdCandidate as PageId)
     : 'home';
@@ -220,6 +228,9 @@ function PublicWebsiteShell() {
   };
 
   const renderPageContent = () => {
+    if (infrastructureSection && isInfrastructureSection(infrastructureSection)) {
+      return <InfrastructureGalleryPage section={infrastructureSection} />;
+    }
     // Brand-new custom CMS page (not one of the original static page IDs)
     if (route.slug !== '/' && !VALID_PAGES.has(pageIdCandidate)) {
       if (cmsPage && cmsSections.length > 0) {
@@ -321,7 +332,7 @@ function PublicWebsiteShell() {
         onNavigate={handleNavigate}
         onOpenEnquiry={() => handleOpenEnquiry()}
       />
-      <HighlightsTicker />
+      {route.slug !== '/' && <HighlightsTicker />}
       <main key={route.slug} className="flex-1">
         {renderPageContent()}
       </main>

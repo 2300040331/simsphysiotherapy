@@ -25,15 +25,6 @@ const CmsContext = createContext<CmsContextValue>({
   getSectionsForPage: () => [],
 });
 
-const FONT_CSS_MAP: Record<string, string> = {
-  'Playfair Display': '"Playfair Display", Georgia, serif',
-  'Fraunces': '"Fraunces", Georgia, serif',
-  'Cormorant Garamond': '"Cormorant Garamond", Georgia, serif',
-  'Plus Jakarta Sans': '"Plus Jakarta Sans", system-ui, sans-serif',
-  'DM Sans': '"DM Sans", system-ui, sans-serif',
-  'Manrope': '"Manrope", system-ui, sans-serif',
-};
-
 function applyThemeTokens(settings: SiteSettingsDTO | null) {
   if (!settings || typeof document === 'undefined') return;
   const root = document.documentElement;
@@ -47,14 +38,6 @@ function applyThemeTokens(settings: SiteSettingsDTO | null) {
   if (c.espresso) root.style.setProperty('--color-espresso', c.espresso);
   if (c.ink) root.style.setProperty('--color-ink', c.ink);
 
-  const headingFont = settings.typographyJson?.headingFont;
-  const bodyFont = settings.typographyJson?.bodyFont;
-  if (headingFont && FONT_CSS_MAP[headingFont]) {
-    root.style.setProperty('--font-heading', FONT_CSS_MAP[headingFont]);
-  }
-  if (bodyFont && FONT_CSS_MAP[bodyFont]) {
-    root.style.setProperty('--font-body', FONT_CSS_MAP[bodyFont]);
-  }
 }
 
 export const CmsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {

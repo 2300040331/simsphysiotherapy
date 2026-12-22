@@ -144,13 +144,13 @@ export interface FaqItem {
 export const SIMS_CREST_LOGO = '/assets/sims/branding/sims-crest.webp';
 
 export const PAGE_BANNERS: Record<Exclude<PageId, 'home'>, string> = {
-  about: '/assets/sims/physio/a1e99abe6f9092f5c532cee7724031da.jpg',
+  about: '/assets/sims/physio/2e2073250ba8e87bf91ef6cc9c256a06.jpg',
   programs: '/assets/sims/physio/8342cb8b1b7511b7df111c52a9e1d4f8.jpg',
-  infrastructure: '/assets/sims/physio/fea07a58a53824a444afbc4f7f4b420b.jpg',
+  infrastructure: '/assets/sims/physio/16989369942.jpg',
   admissions: '/assets/sims/physio/3a838d34fd1c6da50b3c985885777014.jpg',
   results: '/assets/sims/physio/abb73f7d90044cfa84a168d79d73faf7.jpg',
   placements: '/assets/sims/physio/707bc0df2b7f8481b3d2e9d018e0a3ee.jpg',
-  mous: '/assets/sims/physio/be28f6f884fc1c27aa3ff52e875877d4.jpg',
+  mous: '/assets/sims/physio/3a3c125899d4b4ee76e8e545cd6c8c9d.png',
   research: '/assets/sims/physio/3d74cfa753450ca6f2c2e92eebbf7e48.jpg',
   news: '/assets/sims/physio/331fbc39108e340e802752f10aa3cf81.jpeg',
   outreach: '/assets/sims/physio/b976ff1f5f469d1ef71adffdd56e5166.jpg',
@@ -279,6 +279,13 @@ export const FOUNDER_DATA = {
   story: [
     'Every significant breakthrough owes its birth to somebody with undaunted belief and dedication. For SIMS, that visionary was Late Ln. B.R. Prasad, who began his career modestly as an ITI Diesel Mechanic before founding his own Indian ITI and Asian ITI.',
     'Stepping forward into healthcare education, he launched the SIMS Nursing Institute and nurtured it into a multidisciplinary group of premier colleges across Pharmacy, Physiotherapy, Nursing, Education, and Life Sciences. An active Lions Club leader who served as Vice Governor-elect, he believed educating people is the truest foundation for building a developed nation.',
+  ],
+  journey: [
+    { year: '1978', title: 'Founding Vision', description: 'Late Ln. B.R. Prasad began as an ITI Diesel Mechanic before founding Indian and Asian ITI.' },
+    { title: 'Healthcare Expansion', description: 'He launched SIMS Nursing Institute, marking the group’s entry into healthcare education.' },
+    { year: '1996', title: 'Physiotherapy Education', description: 'SIMS College of Physiotherapy opened as the first physiotherapy college in Andhra Pradesh.' },
+    { title: 'Multidisciplinary Legacy', description: 'The group grew across Pharmacy, Physiotherapy, Nursing, Education and Life Sciences.' },
+    { title: 'Community Leadership', description: 'As a Lions Club leader and Vice Governor-elect, he believed education was the foundation of a developed nation.' },
   ],
 };
 

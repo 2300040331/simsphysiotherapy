@@ -1,0 +1,156 @@
+/* One type system for public pages, overlays, and the editor. */
+html, body, #root, #root * {
+  font-family: var(--font-body) !important;
+}
+
+#root h1 {
+  font-size: clamp(2.25rem, 4vw, 3.25rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -.025em !important;
+  text-wrap: balance;
+}
+
+#root h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.02em !important;
+  text-wrap: balance;
+}
+
+#root h3, #root h4 {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.015em !important;
+  text-wrap: balance;
+}
+
+#root p {
+  font-size: .95rem !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+}
+
+#root :is(button, nav a) {
+  font-size: .875rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+
+#root :is(.editorial-eyebrow, .editorial-crest__kicker, .editorial-crest__breadcrumb, p.uppercase) {
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+  letter-spacing: .09em !important;
+  text-transform: uppercase;
+}
+
+#root #founder-heading {
+  font-size: .875rem !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  letter-spacing: .09em !important;
+}
+
+#root .site-footer h3 {
+  font-size: .875rem !important;
+  letter-spacing: .07em !important;
+}
+
+#root :is(h1, h2, h3, h4) :is(em, .editorial-accent),
+#root .editorial-accent, #root .sims-cinematic-about__gold {
+  font-style: normal;
+}
+
+#root .mou-lift h3, #root .legacy-parchment h2 {
+  font-size: 1.25rem !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.015em !important;
+  text-wrap: balance;
+}
+
+#root p.font-serif, #root .mou-constellation .font-serif {
+  text-wrap: balance;
+}
+
+#root .mou-page { padding-bottom: 6rem; }
+#root .mou-page .mou-lift { height: 100%; display: flex; flex-direction: column; }
+#root .mou-page .mou-lift h3 { margin-bottom: .75rem; }
+
+@media (max-width: 767px) {
+  #root h3, #root h4, #root .mou-lift h3, #root .legacy-parchment h2 { font-size: 1.125rem !important; }
+}
+
+/* Shared inner page banner. */
+.editorial-crest {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0b3a26;
+  color: #faf8f3;
+  border-block: 1px solid #c9a24b;
+  padding: clamp(5rem, 8vw, 7rem) 1.25rem;
+}
+
+.editorial-crest__photo, .editorial-crest__tint, .editorial-crest__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.editorial-crest__photo { z-index: -4; }
+.editorial-crest__tint { z-index: -3; background: rgba(11, 58, 38, .82); }
+.editorial-crest__vignette {
+  z-index: -2;
+  background: radial-gradient(ellipse at center, transparent 15%, rgba(3, 28, 17, .38) 100%);
+}
+.editorial-crest__watermark {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(180px, 25vw, 340px);
+  height: auto;
+  opacity: .07;
+  pointer-events: none;
+}
+
+.editorial-crest__content { max-width: 850px; margin: auto; text-align: center; }
+#root .editorial-crest__breadcrumb {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  color: #f0dc9e;
+  margin-bottom: .9rem;
+}
+#root .editorial-crest__kicker { color: #f0dc9e; margin: 0 0 .5rem; }
+#root .editorial-crest h1 {
+  color: #fcf9f2;
+  font-size: clamp(2rem, 3.5vw, 2.75rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.015em !important;
+  line-height: 1.2 !important;
+  margin: 0;
+}
+.editorial-crest__rule {
+  width: 4rem;
+  height: 2px;
+  background: #c9a24b;
+  margin: 1rem auto;
+  transform-origin: center;
+}
+#root .editorial-crest__subtitle {
+  max-width: 42rem;
+  margin: 0 auto;
+  color: #f4efe2;
+  font-size: .875rem !important;
+  line-height: 1.6 !important;
+}
+@media (min-width: 768px) {
+  #root .editorial-crest__subtitle { font-size: 1rem !important; }
+}

@@ -1,22 +1,18 @@
 import { motion, useReducedMotion, useSpring } from 'framer-motion';
-import { FOUNDER_DATA as founder } from '../data/simsData';
+import { FOUNDER_DATA } from '../data/simsData';
 import './FounderMessage.css';
 import { CINEMATIC_EASE, CINEMATIC_VIEWPORT, useMotionDistance } from './MotionPrimitives';
 import { CurvedImageCarousel, type CurvedGalleryItem } from './CurvedImageCarousel';
-
-const items: CurvedGalleryItem[] = [
-  { year: '1978', title: 'Founding Vision', description: 'Late Ln. B.R. Prasad began as an ITI Diesel Mechanic before founding Indian and Asian ITI.' },
-  { title: 'Healthcare Expansion', description: 'He launched SIMS Nursing Institute, marking the group’s entry into healthcare education.' },
-  { year: '1996', title: 'Physiotherapy Education', description: 'SIMS College of Physiotherapy opened as the first physiotherapy college in Andhra Pradesh.' },
-  { title: 'Multidisciplinary Legacy', description: 'The group grew across Pharmacy, Physiotherapy, Nursing, Education and Life Sciences.' },
-  { title: 'Community Leadership', description: 'As a Lions Club leader and Vice Governor-elect, he believed education was the foundation of a developed nation.' },
-];
+import { useSectionContent } from '../lib/useNativeContent';
 
 function Rivets() {
   return <span aria-hidden className="founder-rivets"><i/><i/><i/><i/></span>;
 }
 
-export function FounderMessage() {
+export function FounderMessage({ compact = false }: { compact?: boolean }) {
+  const founderContent = useSectionContent('home', 'founder_message');
+  const founder = { ...FOUNDER_DATA, ...founderContent } as typeof FOUNDER_DATA;
+  const journeyItems = founder.journey as CurvedGalleryItem[];
   const reduced = !!useReducedMotion();
   const distance = useMotionDistance();
   const rotateX = useSpring(0, {stiffness:145, damping:26});
@@ -64,7 +60,7 @@ export function FounderMessage() {
           </div>
           <figcaption className="founder-plaque relative -mt-2 px-2 py-3 text-center">
             <strong className="block font-serif text-xl xl:text-2xl">{founder.name}</strong>
-            <span className="block text-[11px]">{founder.role}</span>
+            {!compact && <span className="block text-[11px]">{founder.role}</span>}
           </figcaption>
         </motion.figure>
         <motion.div initial={reduced?false:{opacity:0,x:distance}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:"some"}} transition={{duration:reduced?0:.82,delay:reduced?0:.12,ease:CINEMATIC_EASE}} className="min-w-0">
@@ -78,10 +74,12 @@ export function FounderMessage() {
               Founder’s Journey
             </motion.span>
           </h2>
-          <blockquote className="founder-quote mt-6 mb-2 font-serif text-2xl leading-[1.22] font-semibold text-[#F4E1AC] md:text-[clamp(1.85rem,2.7vw,2.55rem)]">
-            {founder.quote}
-          </blockquote>
-          <CurvedImageCarousel label="Founder’s Journey" items={items} textOnly />
+          {!compact && <>
+            <blockquote className="founder-quote mt-6 mb-4 font-serif text-2xl leading-[1.35] font-semibold text-[#F4E1AC] md:text-[clamp(1.65rem,2.5vw,2.4rem)]">
+              {founder.quote}
+            </blockquote>
+            <CurvedImageCarousel label="Founder’s Journey" items={journeyItems} textOnly />
+          </>}
         </motion.div>
       </div>
       </div>

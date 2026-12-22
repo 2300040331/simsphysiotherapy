@@ -24,6 +24,8 @@ function isImageFieldKey(key: string): boolean {
     lower === 'image' ||
     lower === 'src' ||
     lower === 'portrait' ||
+    lower === 'thumbnail' ||
+    lower === 'campusphoto' ||
     lower === 'logo' ||
     lower.endsWith('image') ||
     lower.endsWith('url') && (lower.includes('img') || lower.includes('logo') || lower.includes('banner') || lower.includes('icon'))
@@ -217,7 +219,7 @@ export const DynamicSectionForm: React.FC<DynamicSectionFormProps> = ({
     }
 
     if (Array.isArray(value)) {
-      const isCollapsed = Boolean(collapsedArrays[pathId]);
+      const isCollapsed = collapsedArrays[pathId] ?? value.length > 5;
       const moveItem = (idx: number, dir: -1 | 1) => {
         const nextIdx = idx + dir;
         if (nextIdx < 0 || nextIdx >= value.length) return;

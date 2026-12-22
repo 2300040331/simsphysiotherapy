@@ -4,6 +4,7 @@ import { Check, Maximize2 } from 'lucide-react';
 import { FACILITIES } from '../data/simsData';
 import { LightboxImage, SafeImage, useReducedMotion } from './MotionPrimitives';
 import './InfrastructureMosaic.css';
+import { useNativeContent } from '../lib/useNativeContent';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 // Image order follows the archive. These indices associate each photo with its related highlight.
@@ -18,6 +19,8 @@ const photoHighlights: Record<string, number[]> = {
 export function InfrastructureMosaic({ onOpenLightbox }: {
   onOpenLightbox: (images: LightboxImage[], index: number) => void;
 }) {
+  const native = useNativeContent('infrastructure');
+  const facilities = Array.isArray(native.facilities) ? native.facilities as typeof FACILITIES : FACILITIES;
   const [active, setActive] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const section = useRef<HTMLDivElement>(null);
@@ -27,7 +30,7 @@ export function InfrastructureMosaic({ onOpenLightbox }: {
   const { scrollYProgress } = useScroll({ target: section, offset: ['start end', 'end start'] });
   const leftY = useTransform(scrollYProgress, [0, 1], [18, -18]);
   const rightY = useTransform(scrollYProgress, [0, 1], [10, -10]);
-  const facility = FACILITIES[active];
+  const facility = facilities[Math.min(active, facilities.length - 1)] ?? FACILITIES[0];
   const titleBreak = facility.title.lastIndexOf(' ');
   const links = photoHighlights[facility.id] || [];
   const split = Math.min(2, Math.ceil(facility.images.length / 2));
@@ -60,7 +63,7 @@ export function InfrastructureMosaic({ onOpenLightbox }: {
     <div ref={section} className="lab-mosaic">
       <LayoutGroup id={id}>
         <div className="lab-mosaic-tabs" role="tablist" aria-label="Infrastructure and labs">
-          {FACILITIES.map((item, index) => (
+                {facilities.map((item, index) => (
             <button key={item.id} ref={el => { tabRefs.current[index] = el; }}
               type="button" role="tab" id={`${id}-tab-${index}`}
               aria-selected={active === index} aria-controls={`${id}-panel`}
@@ -69,10 +72,10 @@ export function InfrastructureMosaic({ onOpenLightbox }: {
               onClick={() => { setActive(index); setHoveredIndex(null); }}
               onKeyDown={e => {
                 let next = index;
-                if (e.key === 'ArrowRight') next = (index + 1) % FACILITIES.length;
-                else if (e.key === 'ArrowLeft') next = (index - 1 + FACILITIES.length) % FACILITIES.length;
+                if (e.key === 'ArrowRight') next = (index + 1) % facilities.length;
+                else if (e.key === 'ArrowLeft') next = (index - 1 + facilities.length) % facilities.length;
                 else if (e.key === 'Home') next = 0;
-                else if (e.key === 'End') next = FACILITIES.length - 1;
+                else if (e.key === 'End') next = facilities.length - 1;
                 else return;
                 e.preventDefault();
                 setActive(next);

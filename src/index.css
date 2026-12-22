@@ -1,38 +1,73 @@
 @import "tailwindcss";
 
 :root {
-  --font-heading: "Playfair Display", Georgia, serif;
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
-/* The crest sits directly on the header, alongside the two-line wordmark. */
+/* Ivory header and its antique gold edge. */
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, #b8860b, #e9ca68 28%, #f3d97e 50%, #c59b27 78%, #b8860b);
+  pointer-events: none;
+}
+.site-brand { gap: clamp(6px, .7vw, 10px); align-items: center; flex-shrink: 0; }
+.site-brand__crest {
+  width: clamp(36px, 3.6vw, 48px);
+  height: clamp(36px, 3.6vw, 48px);
+  mix-blend-mode: multiply;
+}
+.site-brand__divider {
+  flex: 0 0 1.5px;
+  height: clamp(28px, 2.7vw, 38px);
+  background: linear-gradient(180deg, transparent, #c59b27 18%, #f3d97e 48%, #b8860b 80%, transparent);
+}
 .site-brand__name { display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-width: 0; }
 .site-brand__title {
   font-family: var(--font-heading);
-  font-size: clamp(1.65rem, 2.6vw, 2.25rem);
-  font-weight: 500;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 600;
   line-height: 1;
-  color: #0f3d24;
+  letter-spacing: -.045em;
+  color: #0a2e1d;
 }
 .site-brand__subtitle {
+  position: relative;
   font-family: var(--font-body);
-  font-size: clamp(.55rem, .9vw, .75rem);
-  font-weight: 700;
+  font-size: clamp(.46rem, .65vw, .58rem);
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: .1em;
   text-transform: uppercase;
   text-align: center;
   white-space: nowrap;
-  padding: 4px 9px;
+  padding: 3px clamp(5px, .55vw, 8px);
   border-radius: 2px;
-  background: linear-gradient(110deg, #0a3020, #17472e 50%, #0a3020);
+  background: linear-gradient(135deg, #0a2e1d, #13442c);
   color: #f5d98e;
-  background-clip: border-box;
-  box-shadow: inset 0 1px 0 rgba(245, 217, 142, .25);
+  box-shadow: 0 3px 7px rgba(10, 46, 29, .18);
+}
+.site-brand__subtitle::before,
+.site-brand__subtitle::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background-image: linear-gradient(90deg, #c59b27, #f3d97e 50%, #b8860b), linear-gradient(90deg, #c59b27, #f3d97e 50%, #b8860b);
+  background-size: 100% 1px;
+  background-position: top, bottom;
+  background-repeat: no-repeat;
+}
+.site-brand__subtitle::before { inset: 0; }
+.site-brand__subtitle::after { inset: 2px 3px; opacity: .7; }
+.site-brand__subtitle > span {
+  position: relative;
 }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .site-brand__subtitle > span {
-    background: linear-gradient(180deg, #fff0b7 0%, #e6bd59 48%, #f9df92 72%, #d6a83f 100%);
+    background: linear-gradient(180deg, #f5e29c 0%, #d4af37 55%, #f5e29c 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -221,7 +256,12 @@
 }
 
 .home-hero {
-  min-height: clamp(560px, 74vh, 850px);
+  display: flex;
+  flex-direction: column;
+  min-height: max(480px, calc(100svh - var(--hero-top-offset, 150px) - var(--hero-ticker-height, 42px)));
+}
+.home-hero-content {
+  padding-block: clamp(40px, 7vh, 100px);
 }
 
 .home-hero-shade {
@@ -856,13 +896,6 @@ main { min-width: 0; overflow-x: hidden; }
 }
 main article h2 { font-size:clamp(1.25rem,1.8vw,1.6rem); line-height:1.25; font-weight:600; }
 .sims-ticker-shell { isolation:isolate; overflow:hidden; }
-.sims-ticker-shell::after {
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background:linear-gradient(110deg, transparent 35%, #D2AC581c 50%, transparent 65%);
-  transform:translateX(-110%); animation:sims-ticker-shimmer 12s linear infinite;
-}
-@keyframes sims-ticker-shimmer { 45%,100% { transform:translateX(110%); } }
-@media(prefers-reduced-motion:reduce) { .sims-ticker-shell::after { animation:none; } }
 @media(prefers-reduced-motion:no-preference) {
   .sims-dialog-enter { animation:sims-dialog-in .42s var(--sims-ease) both; }
   .sims-dropdown-enter { animation:sims-dropdown-in .24s var(--sims-ease) both; transform-origin:top; }
@@ -886,7 +919,6 @@ html, body { overflow-x: hidden; }
 @supports (overflow: clip) {
   html, body { overflow-x: clip; }
 }
-.sims-ticker-shell:has(.marquee--automatic[data-paused="true"])::after { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   [data-sims-motion] { transition: none !important; }
 }

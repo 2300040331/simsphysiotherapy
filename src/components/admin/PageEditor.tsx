@@ -31,6 +31,14 @@ import {
 } from '../../lib/cmsTypes.ts';
 import { ConfirmModal, useToast } from './AdminUiPrimitives.tsx';
 import { DynamicSectionForm } from './DynamicSectionForm.tsx';
+import { withNativeDefaults, withSectionDefaults } from '../../data/nativeContent.ts';
+
+function prepareSection(section: SectionDTO): SectionDTO {
+  const contentJson = section.sectionType === 'native_page_content'
+    ? withNativeDefaults(section.contentJson ?? {})
+    : withSectionDefaults(section.sectionType, section.contentJson ?? {});
+  return { ...section, contentJson };
+}
 
 export const PageEditor: React.FC<{
   pageId: number;
@@ -71,7 +79,7 @@ export const PageEditor: React.FC<{
         return;
       }
       setPage(data.page);
-      const secs: SectionDTO[] = Array.isArray(data.sections) ? data.sections : [];
+      const secs: SectionDTO[] = Array.isArray(data.sections) ? data.sections.map(prepareSection) : [];
       setSections(secs);
       const targetId = keepSelectedId ?? selectedId ?? secs[0]?.id ?? null;
       const found = secs.find((s) => s.id === targetId) ?? secs[0] ?? null;

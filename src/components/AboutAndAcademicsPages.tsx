@@ -1,12 +1,10 @@
 import { GoldRule, MotionGrid, MotionList, EditorialTitle } from './MotionPrimitives';
-import { FounderMessage } from './FounderMessage';
+import { LegacyTimelineShowcase } from './LegacyTimelineShowcase';
 import { InfrastructureMosaic } from './InfrastructureMosaic';
 import { motion } from 'framer-motion';
-import { Pill } from './MotionPrimitives';
 import React, { useState } from 'react';
 import { EligibilityChecker, EmergingSpecialties, ClinicalFacilities } from './InstitutionDetails';
 import {
-  ArrowUpRight,
   Award,
   BookOpen,
   Check,
@@ -16,22 +14,21 @@ import {
   Maximize2,
 } from 'lucide-react';
 import {
-  ABOUT_TABS,
-  APPROVALS,
   CPD_WORKSHOPS,
   DISTINCTION_RECORDS,
   FAQS,
-  LEADERSHIP_TEAM,
+  FACILITIES,
+  INSTITUTION_DETAILS,
   MOUS,
   NIRF_DISCLOSURES,
   PageId,
   PROGRAMS,
-  QUALITY_POLICY,
   SIMS_CREST_LOGO,
-  SISTER_INSTITUTIONS,
 } from '../data/simsData';
 import { LightboxImage, Reveal, SafeImage, TiltCard } from './MotionPrimitives';
 import { PageSubHeader } from './PageSubHeader';
+import { infrastructureGalleries } from '../data/infrastructureGallery';
+import { useNativeContent } from '../lib/useNativeContent';
 
 interface SharedPageProps {
   onNavigate: (page: PageId) => void;
@@ -46,8 +43,6 @@ export const AboutPage: React.FC<SharedPageProps> = ({
   onNavigate,
   onOpenLightbox,
 }) => {
-  const [activeTab, setActiveTab] = useState(ABOUT_TABS[0].id);
-  const currentTab = ABOUT_TABS.find((t) => t.id === activeTab) || ABOUT_TABS[0];
 
   return (
     <div>
@@ -58,191 +53,8 @@ export const AboutPage: React.FC<SharedPageProps> = ({
         subtitle="Three decades of value-based education, clinical mentorship, and global physiotherapy vision in Guntur."
       />
 
-      {/* Interactive Narrative + All Four Pillars */}
-      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
-          {/* Interactive Focus View */}
-          <Reveal delay={70} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5">
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenLightbox(
-                    ABOUT_TABS.map((t) => ({
-                      src: t.image,
-                      caption: `${t.title} — ${t.heading}`,
-                    })),
-                    ABOUT_TABS.findIndex((t) => t.id === currentTab.id)
-                  )
-                }
-                className="group relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-[#0F3D24]/15 bg-[#0F3D24] text-left cursor-pointer"
-              >
-                <SafeImage
-                  src={currentTab.image}
-                  alt={currentTab.heading}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F3D24]/80 via-transparent to-transparent" />
-                <span className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#FAF8F3]/90 text-[#0F3D24] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Maximize2 className="w-4 h-4" />
-                </span>
-                <div className="absolute bottom-4 left-4 right-4">
-                  <p className="text-xs font-semibold text-[#F0DC9E]">{currentTab.index} · {currentTab.title}</p>
-                  <p className="font-serif text-xl font-semibold text-[#FAF8F3] mt-0.5">{currentTab.heading}</p>
-                </div>
-              </button>
-            </div>
+      <LegacyTimelineShowcase onOpenLightbox={onOpenLightbox} />
 
-            <div className="lg:col-span-7 space-y-6">
-              <div className="flex flex-wrap gap-2 border-b border-[#0F3D24]/12 pb-3">
-                {ABOUT_TABS.map((tab) => {
-                  const active = tab.id === activeTab;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setActiveTab(tab.id)}
-                      aria-pressed={active} className={`switch-pill relative isolate rounded-full px-4 py-3 text-xs sm:text-sm font-semibold ${active ? "text-white" : "bg-[#EFE8D8] text-[#0F3D24]"}`}>
-                      {active && <Pill id="tab" />}
-                      {tab.index}. {tab.title}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="space-y-4">
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24]">
-                  <EditorialTitle text={currentTab.heading} />
-                </h2>
-                {currentTab.paragraphs.map((p) => (
-                  <p key={p.slice(0, 28)} className="text-base text-[#36453C]/85 leading-relaxed max-w-prose">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Complete 4-Chapter Editorial Breakdown */}
-          <Reveal delay={70} className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 border-t border-[#0F3D24]/12">
-            {ABOUT_TABS.map((tab) => (
-              <div
-                key={tab.id}
-                className="rounded-2xl bg-white border border-[#0F3D24]/12 p-7 space-y-3"
-              >
-                <GoldRule className="mb-3" />
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#0F3D24]">
-                  {tab.index} · {tab.title}
-                </p>
-                <h3 className="font-serif text-2xl font-semibold text-[#0F3D24]">
-                  <EditorialTitle text={tab.heading} />
-                </h3>
-                {tab.paragraphs.map((p) => (
-                  <p key={p.slice(0, 24)} className="text-sm text-[#36453C]/80 leading-relaxed">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            ))}
-          </Reveal>
-
-          {/* Quality Policy & Objectives */}
-          <Reveal delay={70} className="emerald-panel-mesh rounded-2xl text-[#FAF8F3] p-8 sm:p-10 border border-[#E6C87E]/30 shadow-[0_20px_50px_-14px_rgba(6,28,16,0.38)]">
-            <MotionGrid className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-5 space-y-3">
-                <GoldRule className="mb-3" />
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F0DC9E]">
-                  {QUALITY_POLICY.isoNote}
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF8F3]">
-                  <EditorialTitle text={QUALITY_POLICY.title} />
-                </h2>
-                <p className="text-sm text-[#FAF8F3]/80 leading-relaxed">
-                  SIMS College of Physiotherapy integrates statutory compliance, evidence-based clinical teaching, and community service into every academic year.
-                </p>
-              </div>
-              <ul className="lg:col-span-7 space-y-3">
-                {QUALITY_POLICY.objectives.map((obj) => (
-                  <li key={obj} className="flex items-start gap-3 text-sm text-[#FAF8F3]/90 leading-relaxed">
-                    <Check className="w-4 h-4 text-[#D2AC58] mt-1 shrink-0" />
-                    <span>{obj}</span>
-                  </li>
-                ))}
-              </ul>
-            </MotionGrid>
-          </Reveal>
-        </div>
-      </section>
-
-      <FounderMessage />
-
-      {/* Leadership, Approvals & Sister Institutions */}
-      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
-          <Reveal delay={70}>
-            <GoldRule className="mb-3" />
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24] mb-8">
-              Academic & <em className="editorial-accent">Institutional Leadership</em>
-            </h2>
-            <MotionGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {LEADERSHIP_TEAM.map((l) => (
-                <div key={l.name} className="p-6 rounded-2xl bg-white border border-[#0F3D24]/12">
-                  <p className="text-xs font-semibold text-[#0F3D24]">{l.role}</p>
-                  <h3 className="font-serif text-2xl font-semibold text-[#0F3D24] mt-1">{l.name}</h3>
-                  <p className="text-sm text-[#36453C]/80 mt-2.5 leading-relaxed">{l.note}</p>
-                </div>
-              ))}
-            </MotionGrid>
-          </Reveal>
-
-          <Reveal delay={70}>
-            <GoldRule className="mb-3" />
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24] mb-6">
-              Statutory Approvals <em className="editorial-accent">& Affiliations</em>
-            </h2>
-            <MotionGrid className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-              {APPROVALS.map((ap) => (
-                <div key={ap.shortName} className="p-4 rounded-xl bg-white border border-[#0F3D24]/12 flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-lg bg-[#FAF8F3] p-1 border border-[#0F3D24]/10 shrink-0">
-                    <SafeImage src={ap.logo} alt={ap.name} className="w-full h-full object-contain" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#0F3D24]">{ap.shortName}</p>
-                    <p className="text-[11px] text-[#36453C] truncate">{ap.name}</p>
-                  </div>
-                </div>
-              ))}
-            </MotionGrid>
-          </Reveal>
-
-          <Reveal delay={70}>
-            <GoldRule className="mb-3" />
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#0F3D24] mb-6">
-              SIMS Group of Institutions <em className="editorial-accent">(Est. 1978)</em>
-            </h2>
-            <MotionGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {SISTER_INSTITUTIONS.map((inst, idx) => (
-                <a
-                  key={inst.name}
-                  href={inst.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group p-5 rounded-xl bg-white border border-[#0F3D24]/12 hover:border-[#D2AC58] transition-all"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#0F3D24] tabular-nums">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-[#0F3D24]/45 group-hover:text-[#0F3D24]" />
-                  </div>
-                  <h3 className="font-serif text-xl font-semibold text-[#0F3D24] mt-2">{inst.name}</h3>
-                  <p className="text-xs text-[#36453C] mt-1">{inst.focus}</p>
-                </a>
-              ))}
-            </MotionGrid>
-          </Reveal>
-        </div>
-      </section>
     </div>
   );
 };
@@ -255,6 +67,8 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
   onOpenEnquiry,
   onOpenLightbox,
 }) => {
+  const native = useNativeContent('programs');
+  const programItems = Array.isArray(native.programs) ? native.programs as typeof PROGRAMS : PROGRAMS;
   const [selectedSpecialtyIdx, setSelectedSpecialtyIdx] = useState(0);
   React.useEffect(() => {
     const degree = window.location.hash.match(/^#\/programs\/(bpt|mpt)$/i)?.[1];
@@ -263,8 +77,8 @@ export const ProgramsPage: React.FC<SharedPageProps> = ({
     heading?.focus({ preventScroll: true });
     heading?.scrollIntoView({ block: 'start', behavior: 'instant' });
   }, []);
-  const bpt = PROGRAMS[0];
-  const mpt = PROGRAMS[1];
+  const bpt = programItems[0] ?? PROGRAMS[0];
+  const mpt = programItems[1] ?? PROGRAMS[1];
 
   return (
     <div>
@@ -474,6 +288,11 @@ export const InfrastructurePage: React.FC<SharedPageProps> = ({
   onNavigate,
   onOpenLightbox,
 }) => {
+  const native = useNativeContent('infrastructure');
+  const facilities = Array.isArray(native.facilities) ? native.facilities as typeof FACILITIES : FACILITIES;
+  const infrastructureCopy = Array.isArray(native.infrastructure) ? native.infrastructure as string[] : INSTITUTION_DETAILS.infrastructure;
+  const galleries = native.galleries && typeof native.galleries === 'object'
+    ? native.galleries as typeof infrastructureGalleries : infrastructureGalleries;
 
   return (
     <div>
@@ -484,11 +303,37 @@ export const InfrastructurePage: React.FC<SharedPageProps> = ({
         subtitle="Well-equipped Out-Patient Department, Andhra Pradesh’s first Electrotherapy Lab, Exercise Therapy & Gait Lab, Anatomy Museum & Physiology Labs per Dr. NTRUHS norms, and Central Library."
       />
 
-      <ClinicalFacilities />
+      <nav aria-label="Infrastructure galleries" className="fanned-page">
+        <div className="fanned-page__inner">
+          <h2 className="text-center text-[#0B3A26] mb-5">Explore Infrastructure</h2>
+          <div className="fanned-page__sections">
+              {Object.entries(galleries).map(([key, gallery]) => (
+              <a key={key} href={`#/infrastructure/${key}`}>{gallery.title}</a>
+            ))}
+          </div>
+        </div>
+      </nav>
 
-      <section className="py-10 sm:py-14 ivory-subtle-grain overflow-x-hidden">
+      <div id="clinical-facilities" tabIndex={-1}><ClinicalFacilities /></div>
+
+      <section id="laboratories" tabIndex={-1} className="py-10 sm:py-14 ivory-subtle-grain overflow-x-hidden">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-serif text-3xl font-semibold text-[#0F3D24] mb-6">Laboratories</h2>
           <InfrastructureMosaic onOpenLightbox={onOpenLightbox} />
+        </div>
+      </section>
+      <section className="bg-[#FAF8F3] py-10 sm:py-14">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 grid gap-6 md:grid-cols-2">
+          <article id="classrooms" tabIndex={-1} className="rounded-2xl border border-[#D8C7A0] bg-white p-7">
+            <h2 className="font-serif text-3xl font-semibold text-[#0F3D24] mb-3">Classrooms</h2>
+            <p className="text-[#36453C]">{infrastructureCopy[0]}</p>
+          </article>
+          <article id="equipment" tabIndex={-1} className="rounded-2xl border border-[#D8C7A0] bg-white p-7">
+            <h2 className="font-serif text-3xl font-semibold text-[#0F3D24] mb-3">Equipment</h2>
+            <ul className="space-y-2 text-[#36453C]">
+              {facilities.find(f => f.id === 'electrotherapy')?.highlights.map(item => <li key={item}>{item}</li>)}
+            </ul>
+          </article>
         </div>
       </section>
     </div>
@@ -503,6 +348,8 @@ export const AdmissionsPage: React.FC<SharedPageProps> = ({
   onOpenEnquiry,
 }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const native = useNativeContent('admissions');
+  const faqItems = Array.isArray(native.faqs) ? native.faqs as typeof FAQS : FAQS;
 
   return (
     <div>
@@ -553,7 +400,7 @@ export const AdmissionsPage: React.FC<SharedPageProps> = ({
               Admissions Frequently <em className="editorial-accent">Asked Questions</em>
             </h2>
             <div className="divide-y divide-[#0F3D24]/12 rounded-2xl bg-white border border-[#0F3D24]/12 overflow-hidden">
-              {FAQS.map((faq, idx) => {
+              {faqItems.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
                   <motion.div layout="position" transition={{type:"spring",stiffness:340,damping:32}} key={faq.question}>
@@ -587,6 +434,9 @@ export const AdmissionsPage: React.FC<SharedPageProps> = ({
    5. RESULTS & NIRF PAGE (results.php + NIRF Disclosures)
    ============================================================================ */
 export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
+  const native = useNativeContent('results');
+  const records = Array.isArray(native.distinctions) ? native.distinctions as typeof DISTINCTION_RECORDS : DISTINCTION_RECORDS;
+  const nirf = native.nirf && typeof native.nirf === 'object' ? native.nirf as typeof NIRF_DISCLOSURES : NIRF_DISCLOSURES;
   return (
     <div>
       <PageSubHeader
@@ -608,7 +458,7 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                 </h2>
               </div>
               <span className="text-xs text-[#F0DC9E] tabular-nums">
-                {DISTINCTION_RECORDS.length} Official PDF Archives
+                {records.length} Official PDF Archives
               </span>
             </div>
 
@@ -623,7 +473,7 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#0F3D24]/10 text-sm">
-                  {DISTINCTION_RECORDS.map((rec, i) => (
+                  {records.map((rec, i) => (
                     <tr key={rec.year} className="hover:bg-[#FAF8F3]">
                       <td className="py-4 px-6 text-xs text-[#36453C] tabular-nums">
                         {String(i + 1).padStart(2, '0')}
@@ -663,7 +513,7 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                   Sanctioned Intake, Research, Sustainability & <em className="editorial-accent">Faculty Disclosures</em>
                 </h2>
                 <MotionList className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-                  {NIRF_DISCLOSURES.highlights.map((item) => (
+                  {nirf.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2 text-sm text-[#FAF8F3]/85">
                       <Check className="w-4 h-4 text-[#D2AC58] mt-0.5 shrink-0" />
                       <span>{item}</span>
@@ -674,7 +524,7 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
 
               <div className="lg:col-span-5 flex flex-col gap-3">
                 <a
-                  href={NIRF_DISCLOSURES.driveUrl}
+                  href={nirf.driveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-between gap-3 px-6 py-4 rounded-xl bg-[#D2AC58] text-[#0F3D24] text-sm font-semibold hover:bg-[#F0DC9E] transition-colors"
@@ -683,7 +533,7 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                   <ExternalLink className="w-4 h-4 shrink-0" />
                 </a>
                 <a
-                  href={NIRF_DISCLOSURES.pdfUrl}
+                  href={nirf.pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-between gap-3 px-6 py-4 rounded-xl bg-[#082415]/80 border border-[#E6C87E]/40 text-[#F0DC9E] text-sm font-semibold hover:bg-[#134A2C] hover:border-[#F0DC9E]/70 transition-colors"
@@ -704,6 +554,8 @@ export const ResultsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
    6. MOUs & PARTNERSHIPS PAGE (mous.php)
    ============================================================================ */
 export const MousPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
+  const native = useNativeContent('mous');
+  const mouItems = Array.isArray(native.mous) ? native.mous as typeof MOUS : MOUS;
   return (
     <div>
       <PageSubHeader
@@ -713,20 +565,20 @@ export const MousPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
         subtitle="We believe in constructive partnerships and collaborations to provide the best possible exposure and diverse learning experience for our students."
       />
 
-      <section className="py-10 sm:py-14 bg-[#FAF8F3]">
+      <section className="mou-page py-10 sm:py-14 pb-24 bg-[#FAF8F3]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <Reveal delay={70} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {MOUS.map((mou, idx) => (
-              <Reveal key={mou.partner} delay={idx * 60}>
-                <TiltCard className="mou-lift h-full rounded-2xl bg-white border border-[#0F3D24]/12 p-7 flex flex-col justify-between">
+            {mouItems.map((mou, idx) => (
+              <Reveal key={mou.partner} delay={idx * 60} className="h-full">
+                <TiltCard className="mou-lift h-full rounded-2xl bg-white border border-[#0F3D24]/12 p-7 lg:p-8 flex flex-col">
                   <div>
                     <GoldRule className="mb-3" />
                     <p className="text-xs font-semibold uppercase tracking-wider text-[#0F3D24] mb-2">
                       {mou.type}
                     </p>
-                    <h2 className="font-serif text-2xl font-semibold text-[#0F3D24] mb-3">
+                    <h3 className="font-serif text-2xl font-semibold text-[#0F3D24] mb-3">
                       {mou.partner}
-                    </h2>
+                    </h3>
                     <p className="text-sm text-[#36453C]/80 leading-relaxed">
                       {mou.description}
                     </p>

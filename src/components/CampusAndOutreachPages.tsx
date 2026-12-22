@@ -29,6 +29,7 @@ import {
 } from '../data/syncedArchive';
 import { AnimatedCounter, LightboxImage, Reveal, SafeImage, TiltCard } from './MotionPrimitives';
 import { PageSubHeader } from './PageSubHeader';
+import { useNativeContent } from '../lib/useNativeContent';
 
 interface SharedPageProps {
   onNavigate: (page: PageId) => void;
@@ -40,6 +41,9 @@ interface SharedPageProps {
    7. RESEARCH & CPD PAGE (research.php)
    ============================================================================ */
 export const ResearchPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
+  const native = useNativeContent('research');
+  const domains = Array.isArray(native.domains) ? native.domains as typeof RESEARCH_DOMAINS : RESEARCH_DOMAINS;
+  const workshops = Array.isArray(native.workshops) ? native.workshops as typeof CPD_WORKSHOPS : CPD_WORKSHOPS;
   return (
     <div>
       <PageSubHeader
@@ -71,7 +75,7 @@ export const ResearchPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                   Faculty and students actively publish diversified research across ten core rehabilitation domains:
                 </p>
                 <MotionList className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs text-[#FAF8F3]/90">
-                  {RESEARCH_DOMAINS.map((d) => (
+                  {domains.map((d) => (
                     <li key={d} className="py-1 border-b border-[#D2AC58]/20">
                       {d}
                     </li>
@@ -87,7 +91,7 @@ export const ResearchPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                     Recent CPD Workshops & CMEs
                   </span>
                   <span className="text-xs text-[#F0DC9E] tabular-nums">
-                    {CPD_WORKSHOPS.length} Recorded Sessions
+                    {workshops.length} Recorded Sessions
                   </span>
                 </div>
                 <div className="overflow-x-auto">
@@ -101,7 +105,7 @@ export const ResearchPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#0F3D24]/10 text-sm">
-                      {CPD_WORKSHOPS.map((w) => (
+                      {workshops.map((w) => (
                         <tr key={w.sl} className="hover:bg-[#FAF8F3]">
                           <td className="py-3.5 px-4 text-xs text-[#36453C] tabular-nums">
                             {String(w.sl).padStart(2, '0')}
@@ -129,6 +133,9 @@ export const ResearchPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
    8. PLACEMENTS & CAREER ASSISTANCE PAGE (placements.php)
    ============================================================================ */
 export const PlacementsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
+  const native = useNativeContent('placements');
+  const partners = Array.isArray(native.partners) ? native.partners as typeof PLACEMENT_PARTNERS : PLACEMENT_PARTNERS;
+  const destinations = Array.isArray(native.destinations) ? native.destinations as typeof GLOBAL_DESTINATIONS : GLOBAL_DESTINATIONS;
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -193,7 +200,7 @@ export const PlacementsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                     Leading Indian Healthcare Recruiters
                   </h3>
                   <p className="text-sm text-[#36453C] mt-2 leading-relaxed">
-                    {PLACEMENT_PARTNERS.join(' · ')}
+                    {partners.join(' · ')}
                   </p>
                 </div>
                 <div className="pt-4 border-t border-[#0F3D24]/10">
@@ -201,7 +208,7 @@ export const PlacementsPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                     Global Placement & Study Destinations
                   </h3>
                   <p className="text-sm text-[#36453C] mt-2 leading-relaxed">
-                    {GLOBAL_DESTINATIONS.join(' · ')}
+                    {destinations.join(' · ')}
                   </p>
                 </div>
               </div>
@@ -383,13 +390,15 @@ export const NewsPage: React.FC<SharedPageProps> = ({
   onNavigate,
   onOpenLightbox,
 }) => {
+  const native = useNativeContent('news');
+  const pressEvents = Array.isArray(native.pressArchive) ? native.pressArchive as typeof SYNCED_PRESS_EVENTS : SYNCED_PRESS_EVENTS;
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<'All' | PressCategory>('All');
   const [yearFilter, setYearFilter] = useState<string>('All');
   const [visibleCount, setVisibleCount] = useState(18);
 
   const filtered = useMemo(() => {
-    return SYNCED_PRESS_EVENTS.filter((item) => {
+    return pressEvents.filter((item) => {
       if (categoryFilter !== 'All' && item.category !== categoryFilter) return false;
       if (yearFilter !== 'All') {
         if (yearFilter === '2023 & Earlier') {
@@ -408,7 +417,7 @@ export const NewsPage: React.FC<SharedPageProps> = ({
       }
       return true;
     });
-  }, [categoryFilter, yearFilter, searchQuery]);
+  }, [categoryFilter, yearFilter, searchQuery, pressEvents]);
 
   const displayed = filtered.slice(0, visibleCount);
 
@@ -426,7 +435,7 @@ export const NewsPage: React.FC<SharedPageProps> = ({
         pageId="news"
         kicker="Complete Campus Archive · 2020–2026"
         title="News, Events & Celebrations"
-        subtitle={`Synced archive of all ${SYNCED_PRESS_EVENTS.length} campus events, workshops, convocation ceremonies, awareness rallies, and MoU signings with multi-photo galleries.`}
+        subtitle={`Synced archive of all ${pressEvents.length} campus events, workshops, convocation ceremonies, awareness rallies, and MoU signings with multi-photo galleries.`}
       />
 
       <section className="py-10 sm:py-14 bg-[#FAF8F3]">
@@ -595,6 +604,8 @@ export const OutreachPage: React.FC<SharedPageProps> = ({
   onNavigate,
   onOpenLightbox,
 }) => {
+  const native = useNativeContent('outreach');
+  const outreachPrograms = Array.isArray(native.outreachArchive) ? native.outreachArchive as typeof SYNCED_OUTREACH_PROGRAMS : SYNCED_OUTREACH_PROGRAMS;
   const openProgramGallery = (prog: SyncedOutreachProgram) => {
     onOpenLightbox(
       prog.gallery.map((src) => ({
@@ -631,14 +642,14 @@ export const OutreachPage: React.FC<SharedPageProps> = ({
                   <AnimatedCounter target={2500} suffix="+" />
                 </div>
                 <p className="text-xs text-[#FAF8F3]/80 mt-1">
-                  Approximate Beneficiaries Across {SYNCED_OUTREACH_PROGRAMS.length} Outreach Initiatives
+                  Approximate Beneficiaries Across {outreachPrograms.length} Outreach Initiatives
                 </p>
               </div>
             </MotionGrid>
           </Reveal>
 
           <Reveal delay={70} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SYNCED_OUTREACH_PROGRAMS.map((prog, idx) => (
+            {outreachPrograms.map((prog, idx) => (
               <Reveal key={prog.id} delay={(idx % 3) * 50}>
                 <TiltCard className="h-full rounded-2xl bg-white border border-[#0F3D24]/12 overflow-hidden flex flex-col">
                   <button
@@ -687,6 +698,8 @@ export const OutreachPage: React.FC<SharedPageProps> = ({
    11. ALUMNI PAGE (alumni.php)
    ============================================================================ */
 export const AlumniPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
+  const native = useNativeContent('alumni');
+  const destinations = Array.isArray(native.destinations) ? native.destinations as typeof GLOBAL_DESTINATIONS : GLOBAL_DESTINATIONS;
   const [name, setName] = useState('');
   const [batch, setBatch] = useState('');
   const [email, setEmail] = useState('');
@@ -726,7 +739,7 @@ export const AlumniPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                 Approximately 100 SIMS Physiotherapy graduates have been admitted to Masters programs globally and serve as practicing physiotherapists across:
               </p>
               <div className="flex flex-wrap gap-2">
-                {GLOBAL_DESTINATIONS.map((c) => (
+                {destinations.map((c) => (
                   <span
                     key={c}
                     className="px-3.5 py-2 rounded-lg bg-white border border-[#0F3D24]/12 text-xs font-semibold text-[#0F3D24]"
@@ -828,6 +841,8 @@ export const AlumniPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
    12. CONTACT & LOCATION PAGE (contactus.php + location.php)
    ============================================================================ */
 export const ContactPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
+  const native = useNativeContent('contact');
+  const contact = native.contact && typeof native.contact === 'object' ? native.contact as typeof CONTACT_INFO : CONTACT_INFO;
   const [cFirst, setCFirst] = useState('');
   const [cLast, setCLast] = useState('');
   const [cEmail, setCEmail] = useState('');
@@ -864,7 +879,7 @@ export const ContactPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                 <div>
                   <p className="text-xs font-semibold text-[#0F3D24]">Campus Address</p>
                   <p className="text-sm text-[#36453C] mt-1 leading-relaxed">
-                    {CONTACT_INFO.address}
+                    {contact.address}
                   </p>
                 </div>
               </div>
@@ -874,7 +889,7 @@ export const ContactPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                 <div>
                   <p className="text-xs font-semibold text-[#0F3D24]">Mobile Contacts</p>
                   <p className="text-sm text-[#36453C] mt-1 tabular-nums">
-                    Phone: {CONTACT_INFO.phones.join(' · ')}
+                    Phone: {contact.phones.join(' · ')}
                   </p>
                 </div>
               </div>
@@ -884,7 +899,7 @@ export const ContactPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
                 <div>
                   <p className="text-xs font-semibold text-[#0F3D24]">Official Email</p>
                   <p className="text-sm text-[#36453C] mt-1">
-                    {CONTACT_INFO.emails.join(' · ')}
+                    {contact.emails.join(' · ')}
                   </p>
                 </div>
               </div>
@@ -979,7 +994,7 @@ export const ContactPage: React.FC<SharedPageProps> = ({ onNavigate }) => {
           <Reveal delay={70} className="rounded-2xl overflow-hidden border border-[#0F3D24]/15 bg-white shadow-sm">
             <iframe
               title="SIMS College of Physiotherapy Campus Map"
-              src={CONTACT_INFO.mapEmbedUrl}
+              src={contact.mapEmbedUrl}
               className="w-full h-[380px] border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
